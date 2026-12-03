@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GBV Awareness Quiz</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #E6E6FA;
+            font-family: Arial, sans-serif;
+            color: #333333;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        nav {
+            background-color: #800080;
+            color: white;
+            padding: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            color: #800080;
+            text-align: center;
+            font-size: 30px;
+        }
+
+        h2 {
+            color: #800080;
+            font-size: 22px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #555555;
+            margin-bottom: 30px;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            font-weight: bold;
+            color: #800080;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background-color: #E6E6FA;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #800080;
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+
+        .answer-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            background-color: #F5EEFA;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 16px;
+            color: #333333;
+            line-height: 1.5;
+            transition: background-color 0.2s;
+        }
+
+        .answer-btn:hover:not(:disabled) {
+            background-color: #E6E6FA;
+            border-color: #800080;
+        }
+
+        .answer-btn:disabled {
+            cursor: default;
+            color: #333333;
+        }
+
+        .correct {
+            background-color: #C8E6C9;
+            border-color: #388E3C;
+        }
+
+        .incorrect {
+            background-color: #FFCDD2;
+            border-color: #C62828;
+        }
+
+        #feedback {
+            font-size: 16px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .correct-feedback {
+            color: #246A38;
+        }
+
+        .incorrect-feedback {
+            color: #A12636;
+        }
+
+        .control-btn {
+            background-color: #800080;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        .control-btn:hover:not(:disabled) {
+            background-color: #6A287E;
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        #restart {
+            background-color: white;
+            color: #800080;
+            border: 2px solid #800080;
+        }
+
+        #restart:hover {
+            background-color: #F5EEFA;
+        }
+
+        #result {
+            text-align: center;
+        }
+
+        .final-score {
+            font-size: 48px;
+            color: #800080;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .support-link {
+            color: #800080;
+            font-weight: bold;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #4B204E;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 600px) {
+
+            main {
+                margin: 15px auto;
+                padding: 12px;
+            }
+
+            .quiz-container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            h2 {
+                font-size: 19px;
+            }
+
+            .answer-btn {
+                font-size: 15px;
+            }
+
+            .control-btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+        GBV Awareness
+    </nav>
+
+    <main>
+
+        <section class="quiz-container">
+
+            <h1>How Much Do You Know About GBV?</h1>
+
+            <p class="intro">
+                Test your understanding of gender-based violence,
+                its causes, different forms, effects and ways to
+                support others.
+            </p>
+
+            <div id="quiz-content">
+
+                <div class="quiz-info">
+
+                    <p id="progress"></p>
+
+                    <p id="score"></p>
+
+                </div>
+
+                <div class="progress-container">
+                    <div id="progress-bar"></div>
+                </div>
+
+                <h2 id="question" tabindex="-1"></h2>
+
+                <div id="answers"></div>
+
+                <p id="feedback" aria-live="polite"></p>
+
+            </div>
+
+            <div id="result" aria-live="polite"></div>
+
+            <div class="button-container">
+
+                <button class="control-btn" id="next">
+                    Next Question
+                </button>
+
+                <button class="control-btn" id="restart">
+                    Restart Quiz
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        // Store the quiz questions, answers and explanations
+
+        const questions = [
+
+            {
+                question: "What best describes gender-based violence?",
+
+                answers: [
+                    "Any disagreement between two people",
+                    "Harm directed at someone based on their gender or linked to gender inequality",
+                    "Violence that only occurs in romantic relationships",
+                    "Physical violence between strangers"
+                ],
+
+                correct: 1,
+
+                explanation:
+                    "GBV includes different forms of harm connected to gender and gender inequality. It is not limited to physical violence or romantic relationships."
+            },
+
+            {
+                question: "How can gender stereotypes contribute to GBV?",
+
+                answers: [
+                    "By encouraging equal opportunities",
+                    "By promoting mutual respect",
+                    "By normalising unequal power and harmful expectations",
+                    "By encouraging freedom of expression"
+                ],
+
+                correct: 2,
+
+                explanation:
+                    "Harmful gender stereotypes can reinforce unequal power, discrimination and attitudes that normalise abusive behaviour."
+            },
+
+            {
+                question: "A student receives unwanted sexual comments at school. What form of GBV could this be?",
+
+                answers: [
+                    "Sexual harassment",
+                    "Financial abuse",
+                    "Healthy communication",
+                    "Physical violence"
+                ],
+
+                correct: 0,
+
+                explanation:
+                    "Unwanted sexual comments can constitute sexual harassment. GBV can occur in schools, workplaces, public spaces and other environments."
+            },
+
+            {
+                question: "Which situation is an example of digital GBV?",
+
+                answers: [
+                    "Sharing educational resources",
+                    "Disagreeing respectfully online",
+                    "Blocking an unwanted account",
+                    "Sending someone threatening messages because of their gender"
+                ],
+
+                correct: 3,
+
+                explanation:
+                    "Digital GBV can include gender-based threats, harassment and other harmful behaviour through social media or online platforms."
+            },
+
+            {
+                question: "Which statement about consent is correct?",
+
+                answers: [
+                    "Consent cannot be withdrawn",
+                    "Silence always means consent",
+                    "Consent must be freely given and can be withdrawn",
+                    "Consent is unnecessary between partners"
+                ],
+
+                correct: 2,
+
+                explanation:
+                    "Consent must be voluntary and can be withdrawn at any time. Everyone has the right to make decisions about their own body and personal boundaries."
+            },
+
+            {
+                question: "How can GBV affect a young person's education?",
+
+                answers: [
+                    "It only affects their physical health",
+                    "It may affect concentration, attendance and academic performance",
+                    "It has no effect outside their home",
+                    "It always improves their independence"
+                ],
+
+                correct: 1,
+
+                explanation:
+                    "Experiences of GBV can affect emotional wellbeing, concentration, school attendance and academic performance."
+            },
+
+            {
+                question: "Who can experience gender-based violence?",
+
+                answers: [
+                    "People of any gender, although women and girls are disproportionately affected",
+                    "Only adult women",
+                    "Only people in romantic relationships",
+                    "Only people experiencing poverty"
+                ],
+
+                correct: 0,
+
+                explanation:
+                    "Anyone can experience gender-based violence. However, women and girls are disproportionately affected, often because of gender inequality and unequal power."
+            },
+
+            {
+                question: "What is an appropriate way to support someone experiencing GBV?",
+
+                answers: [
+                    "Share their experience publicly",
+                    "Pressure them to confront the perpetrator",
+                    "Ignore the situation",
+                    "Listen without judgement and help them access trusted support"
+                ],
+
+                correct: 3,
+
+                explanation:
+                    "Listening without judgement, respecting the person's choices and helping them access safe and trusted support are important ways to help."
+            }
+
+        ];
+
+
+        // Variables that track the quiz
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+
+        // Connect JavaScript to the HTML elements
+
+        const questionElement =
+            document.getElementById("question");
+
+        const answersElement =
+            document.getElementById("answers");
+
+        const feedbackElement =
+            document.getElementById("feedback");
+
+        const scoreElement =
+            document.getElementById("score");
+
+        const progressElement =
+            document.getElementById("progress");
+
+        const progressBar =
+            document.getElementById("progress-bar");
+
+        const nextButton =
+            document.getElementById("next");
+
+        const restartButton =
+            document.getElementById("restart");
+
+        const resultElement =
+            document.getElementById("result");
+
+        const quizContent =
+            document.getElementById("quiz-content");
+
+
+        // Randomise the order of the questions
+
+        function shuffleQuestions() {
+
+            for (let i = questions.length - 1; i > 0; i--) {
+
+                const j =
+                    Math.floor(Math.random() * (i + 1));
+
+                [questions[i], questions[j]] =
+                    [questions[j], questions[i]];
+
+            }
+
+        }
+
+
+        // Display the current question
+
+        function showQuestion() {
+
+            answered = false;
+
+            const question = questions[currentQuestion];
+
+            questionElement.textContent = question.question;
+
+            answersElement.innerHTML = "";
+
+            feedbackElement.textContent = "";
+
+            feedbackElement.className = "";
+
+            progressElement.textContent =
+                "Question " + (currentQuestion + 1) +
+                " of " + questions.length;
+
+            scoreElement.textContent =
+                "Score: " + score;
+
+            progressBar.style.width =
+                (currentQuestion / questions.length * 100) + "%";
+
+            nextButton.disabled = true;
+
+            if (currentQuestion === questions.length - 1) {
+
+                nextButton.textContent = "View Results";
+
+            } else {
+
+                nextButton.textContent = "Next Question";
+
+            }
+
+
+            // Create a button for each answer
+
+            question.answers.forEach((answer, index) => {
+
+                const button =
+                    document.createElement("button");
+
+                button.textContent = answer;
+
+                button.className = "answer-btn";
+
+                button.addEventListener("click", function() {
+
+                    checkAnswer(index, button);
+
+                });
+
+                answersElement.appendChild(button);
+
+            });
+
+        }
+
+
+        // Check whether the selected answer is correct
+
+        function checkAnswer(index, button) {
+
+            if (answered) {
+                return;
+            }
+
+            answered = true;
+
+            const question = questions[currentQuestion];
+
+            if (index === question.correct) {
+
+                score++;
+
+                button.classList.add("correct");
+
+                feedbackElement.textContent =
+                    "Correct! " + question.explanation;
+
+                feedbackElement.className =
+                    "correct-feedback";
+
+            } else {
+
+                button.classList.add("incorrect");
+
+                feedbackElement.textContent =
+                    "Not quite. The correct answer is: " +
+                    question.answers[question.correct] +
+                    ". " + question.explanation;
+
+                feedbackElement.className =
+                    "incorrect-feedback";
+
+            }
+
+
+            // Highlight the correct answer and disable all buttons
+
+            const answerButtons =
+                answersElement.querySelectorAll(".answer-btn");
+
+            answerButtons.forEach((answerButton, answerIndex) => {
+
+                if (answerIndex === question.correct) {
+
+                    answerButton.classList.add("correct");
+
+                }
+
+                answerButton.disabled = true;
+
+            });
+
+
+            // Update the score and progress bar
+
+            scoreElement.textContent =
+                "Score: " + score;
+
+            progressBar.style.width =
+                ((currentQuestion + 1) /
+                questions.length * 100) + "%";
+
+            nextButton.disabled = false;
+
+            nextButton.focus();
+
+        }
+
+
+        // Move to the next question
+
+        nextButton.addEventListener("click", function() {
+
+            if (!answered) {
+                return;
+            }
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+
+                showQuestion();
+
+                questionElement.focus();
+
+            } else {
+
+                showResult();
+
+            }
+
+        });
+
+
+        // Display the final result
+
+        function showResult() {
+
+            quizContent.style.display = "none";
+
+            nextButton.style.display = "none";
+
+            const percentage =
+                Math.round(score / questions.length * 100);
+
+            let message = "";
+
+            if (percentage === 100) {
+
+                message =
+                    "Excellent work! You demonstrated a strong understanding of gender-based violence.";
+
+            } else if (percentage >= 75) {
+
+                message =
+                    "Well done! You have a good understanding of GBV. Keep learning to strengthen your knowledge.";
+
+            } else if (percentage >= 50) {
+
+                message =
+                    "Good effort! Review the information on the website to improve your understanding.";
+
+            } else {
+
+                message =
+                    "Every opportunity to learn matters. Explore the website and try the quiz again when you are ready.";
+
+            }
+
+            resultElement.innerHTML = `
+                <h2>Quiz Completed!</h2>
+
+                <p class="final-score">${percentage}%</p>
+
+                <h3>
+                    You scored ${score} out of ${questions.length}
+                </h3>
+
+                <p>${message}</p>
+
+                <p>
+                    Understanding GBV is an important step towards
+                    challenging harmful attitudes and creating
+                    safer and more respectful communities.
+                </p>
+
+                <p>
+                    If this topic has raised any concerns,
+                    you can visit our
+                    <a href="help.html" class="support-link">
+                        Get Help page
+                    </a>.
+                </p>
+            `;
+
+            restartButton.focus();
+
+        }
+
+
+        // Restart the quiz
+
+        function restartQuiz() {
+
+            currentQuestion = 0;
+
+            score = 0;
+
+            answered = false;
+
+            resultElement.innerHTML = "";
+
+            quizContent.style.display = "block";
+
+            nextButton.style.display = "inline-block";
+
+            shuffleQuestions();
+
+            showQuestion();
+
+        }
+
+
+        // Connect the restart button to the function
+
+        restartButton.addEventListener("click", function() {
+
+            restartQuiz();
+
+            questionElement.focus();
+
+        });
+
+
+        // Start the quiz when the page loads
+
+        restartQuiz();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recognising GBV</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F5EEFA;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: #800080;
+            padding: 22px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        h1, h2, h3 {
+            color: #800080;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 42px;
+        }
+
+        .warning-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .warning-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border-top: 5px solid #800080;
+        }
+
+        .scenario {
+            background: white;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 15px;
+        }
+
+        .quiz-container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .progress-track {
+            height: 12px;
+            background: #E6D9F0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #800080;
+            transition: width 0.3s ease;
+        }
+
+        .answer-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            background: #F5EEFA;
+            border: 2px solid #D8BCE8;
+            border-radius: 10px;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .answer-btn:hover {
+            background: #E6D9F0;
+        }
+
+        .correct {
+            background: #DDF3DF;
+            border-color: #388E3C;
+        }
+
+        .incorrect {
+            background: #FCE0E0;
+            border-color: #C62828;
+        }
+
+        .control-button {
+            background: #800080;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 22px;
+            cursor: pointer;
+        }
+
+        #next {
+            display: none;
+        }
+
+        #restart {
+            display: none;
+        }
+
+        footer {
+            background: #800080;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="understanding.html">Understanding</a>
+    <a href="recognising.html">Recognising</a>
+    <a href="effects.html">Effects</a>
+    <a href="help.html">Get Help</a>
+</nav>
+
+<main>
+
+    <h1>Recognising GBV</h1>
+
+    <p>
+        Recognising harmful behaviour is an important
+        step towards challenging gender-based violence.
+    </p>
+
+    <h2>Recognise the warning signs</h2>
+
+    <section class="warning-grid">
+        <div class="warning-card">
+            <h3>Controlling Behaviour</h3>
+            <p>Trying to control another person's choices.</p>
+        </div>
+
+        <div class="warning-card">
+            <h3>Harassment</h3>
+            <p>Unwanted comments, messages or behaviour.</p>
+        </div>
+
+        <div class="warning-card">
+            <h3>Discrimination</h3>
+            <p>Treating someone unfairly because of their gender.</p>
+        </div>
+
+        <div class="warning-card">
+            <h3>Ignoring Boundaries</h3>
+            <p>Refusing to respect someone's decisions or consent.</p>
+        </div>
+    </section>
+
+    <section class="scenario">
+        <h2>Think about this situation</h2>
+
+        <p>
+            A student receives repeated unwanted sexual
+            comments from classmates.
+        </p>
+
+        <p>
+            This can be sexual harassment. Harmful behaviour
+            should not be dismissed as a joke.
+        </p>
+    </section>
+
+    <section class="quiz-container" id="quiz">
+
+        <h2>Test Your Knowledge</h2>
+
+        <p id="progress"></p>
+        <p id="score">Score: 0</p>
+
+        <div class="progress-track">
+            <div id="progress-bar"></div>
+        </div>
+
+        <div id="quiz-content">
+            <h3 id="question"></h3>
+            <div id="answers"></div>
+            <p id="feedback" aria-live="polite"></p>
+
+            <button class="control-button" id="next">
+                Next Question
+            </button>
+        </div>
+
+        <div id="result" aria-live="polite"></div>
+
+        <button class="control-button" id="restart">
+            Restart Quiz
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    Recognise it. Challenge it. Change it.
+</footer>
+
+<script>
+    const questions = [
+        {
+            question: "What is gender-based violence?",
+            answers: [
+                "Any disagreement",
+                "Harm linked to gender or gender inequality",
+                "Only physical violence"
+            ],
+            correct: 1,
+            explanation: "GBV includes different forms of harm connected to gender."
+        },
+        {
+            question: "Which is an example of digital GBV?",
+            answers: [
+                "Sharing homework",
+                "Respectful discussion",
+                "Gender-based threats online"
+            ],
+            correct: 2,
+            explanation: "Gender-based threats online can be digital violence."
+        },
+        {
+            question: "What does consent mean?",
+            answers: [
+                "Freely given agreement",
+                "Remaining silent",
+                "Being pressured to agree"
+            ],
+            correct: 0,
+            explanation: "Consent must be freely given and can be withdrawn."
+        },
+        {
+            question: "Who can experience GBV?",
+            answers: [
+                "Only adults",
+                "People of any gender",
+                "Only people in relationships"
+            ],
+            correct: 1,
+            explanation: "Anyone can experience GBV."
+        },
+        {
+            question: "How can you support someone?",
+            answers: [
+                "Share their experience publicly",
+                "Ignore the situation",
+                "Listen and help them find trusted support"
+            ],
+            correct: 2,
+            explanation: "Listening without judgement can help someone access support."
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    const questionElement = document.getElementById("question");
+    const answersElement = document.getElementById("answers");
+    const feedbackElement = document.getElementById("feedback");
+    const nextButton = document.getElementById("next");
+    const restartButton = document.getElementById("restart");
+
+    function shuffleQuestions() {
+        questions.sort(() => Math.random() - 0.5);
+    }
+
+    function showQuestion() {
+
+        answered = false;
+
+        const question = questions[currentQuestion];
+
+        questionElement.textContent = question.question;
+        answersElement.innerHTML = "";
+        feedbackElement.textContent = "";
+
+        nextButton.style.display = "none";
+
+        document.getElementById("progress").textContent =
+            `Question ${currentQuestion + 1} of ${questions.length}`;
+
+        document.getElementById("progress-bar").style.width =
+            `${currentQuestion / questions.length * 100}%`;
+
+        question.answers.forEach((answer, index) => {
+
+            const button = document.createElement("button");
+
+            button.textContent = answer;
+            button.className = "answer-btn";
+
+            button.addEventListener("click", () => {
+                checkAnswer(index, button);
+            });
+
+            answersElement.appendChild(button);
+        });
+    }
+
+    function checkAnswer(index, button) {
+
+        if (answered) return;
+
+        const question = questions[currentQuestion];
+
+        if (index === question.correct) {
+            score++;
+            button.classList.add("correct");
+            feedbackElement.textContent =
+                "Correct! " + question.explanation;
+        } else {
+            button.classList.add("incorrect");
+            feedbackElement.textContent =
+                question.explanation;
+        }
+
+        document.getElementById("score").textContent =
+            "Score: " + score;
+
+        button.disabled = true;
+
+        nextButton.style.display = "inline-block";
+    }
+
+    nextButton.addEventListener("click", () => {
+
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            showQuestion();
+        } else {
+            showResults();
+        }
+    });
+
+    function showResults() {
+
+        document.getElementById("quiz-content").style.display =
+            "none";
+
+        const percentage =
+            Math.round(score / questions.length * 100);
+
+        document.getElementById("result").textContent =
+            `You scored ${score}/${questions.length} (${percentage}%)`;
+
+        restartButton.style.display = "inline-block";
+    }
+
+    restartButton.addEventListener("click", () => {
+
+        currentQuestion = 0;
+        score = 0;
+
+        document.getElementById("result").textContent = "";
+
+        document.getElementById("quiz-content").style.display =
+            "block";
+
+        restartButton.style.display = "none";
+
+        shuffleQuestions();
+        showQuestion();
+    });
+
+    shuffleQuestions();
+    showQuestion();
+
+</script>
+
+</body>
+</html>

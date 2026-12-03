@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effects of GBV</title>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F5EEFA;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: #800080;
+            padding: 22px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        h1, h2, h3 {
+            color: #800080;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 300px;
+            object-fit: fill;
+            border-radius: 15px;
+        }
+
+        .effects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .effect-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .effect-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .effect-card svg {
+            width: 40px;
+            height: 40px;
+            color: #800080;
+        }
+
+        .recovery {
+            background: #800080;
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-top: 35px;
+        }
+
+        .recovery h2 {
+            color: white;
+        }
+
+        .support-link:hover {
+            background: #F6A65B;
+            color: #333333;
+        }
+
+        .support-link:link {
+            background: white;
+            color: #800080;
+        }
+
+        .support-link {
+            display: inline-block;
+            padding: 14px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        a:focus {
+            outline: none;
+        }
+
+        footer {
+            background: #800080;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        @media (max-width: 750px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="understanding.html">Understanding</a>
+    <a href="recognising.html">Recognising</a>
+    <a href="effects.html">Effects</a>
+    <a href="help.html">Get Help</a>
+</nav>
+
+<main>
+
+    <section class="hero">
+        <div>
+            <h1>The Effects of GBV</h1>
+            <p>
+                Gender-based violence can affect many
+                aspects of a person's life. Its effects
+                may continue beyond the immediate experience.
+            </p>
+        </div>
+
+        <img src="images/effects.png"
+             alt="Illustration representing emotional wellbeing">
+    </section>
+
+    <h2>Understanding the impact</h2>
+
+    <section class="effects-grid">
+
+        <article class="effect-card">
+            <i data-lucide="heart-pulse"></i>
+            <h3>Physical Effects</h3>
+            <p>
+                Injuries, pain, sleep difficulties
+                and other health complications.
+            </p>
+        </article>
+
+        <article class="effect-card">
+            <i data-lucide="brain"></i>
+            <h3>Emotional Effects</h3>
+            <p>
+                Anxiety, fear, distress and reduced
+                confidence or self-esteem.
+            </p>
+        </article>
+
+        <article class="effect-card">
+            <i data-lucide="users"></i>
+            <h3>Social Effects</h3>
+            <p>
+                Isolation, difficulties trusting others
+                and changes in relationships.
+            </p>
+        </article>
+
+        <article class="effect-card">
+            <i data-lucide="graduation-cap"></i>
+            <h3>Educational Effects</h3>
+            <p>
+                Difficulties concentrating, reduced
+                attendance and challenges with learning.
+            </p>
+        </article>
+
+    </section>
+
+    <section class="recovery">
+        <h2>Recovery and Support</h2>
+
+        <p>
+            Access to trusted support, professional
+            services and safe environments can help
+            people recover and rebuild their confidence.
+        </p>
+
+        <a href="help.html" class="support-link">
+            Find Support →
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    Everyone deserves safety and respect.
+</footer>
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+</body>
+</html>

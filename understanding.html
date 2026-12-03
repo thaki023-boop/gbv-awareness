@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding GBV</title>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F5EEFA;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: #800080;
+            padding: 22px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1, h2, h3 {
+            color: #800080;
+        }
+
+        h1 {
+            font-size: 42px;
+        }
+
+        .definition {
+            background: white;
+            border-left: 6px solid #800080;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .type-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: background-color 0.3s ease;
+        }
+
+        .type-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .icon {
+            background: #F5EEFA;
+            color: #800080;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .causes {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .causes img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+        }
+
+        .button {
+            display: inline-block;
+            background: #800080;
+            color: white;
+            text-decoration: none;
+            padding: 14px 24px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        footer {
+            background: #800080;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="understanding.html">Understanding</a>
+    <a href="recognising.html">Recognising</a>
+    <a href="effects.html">Effects</a>
+    <a href="help.html">Get Help</a>
+</nav>
+
+<main>
+
+    <section class="intro">
+        <h1>Understanding GBV</h1>
+        <p>Knowledge is the first step towards change.</p>
+    </section>
+
+    <section class="definition">
+        <h2>What is gender-based violence?</h2>
+        <p>
+            Gender-based violence refers to harmful acts
+            directed at someone because of their gender
+            or connected to gender inequality.
+        </p>
+    </section>
+
+    <h2>Different forms of GBV</h2>
+
+    <section class="types-grid">
+
+        <article class="type-card">
+            <div class="icon">
+                <i data-lucide="shield-alert"></i>
+            </div>
+            <h3>Physical Violence</h3>
+            <p>Behaviour that causes physical harm or injury.</p>
+        </article>
+
+        <article class="type-card">
+            <div class="icon">
+                <i data-lucide="brain"></i>
+            </div>
+            <h3>Emotional Violence</h3>
+            <p>
+                Intimidation, humiliation, manipulation
+                or threatening behaviour.
+            </p>
+        </article>
+
+        <article class="type-card">
+            <div class="icon">
+                <i data-lucide="hand"></i>
+            </div>
+            <h3>Sexual Violence</h3>
+            <p>
+                Unwanted sexual behaviour or contact
+                without freely given consent.
+            </p>
+        </article>
+
+        <article class="type-card">
+            <div class="icon">
+                <i data-lucide="wallet"></i>
+            </div>
+            <h3>Economic Violence</h3>
+            <p>
+                Controlling someone's access to money,
+                education or financial independence.
+            </p>
+        </article>
+
+        <article class="type-card">
+            <div class="icon">
+                <i data-lucide="smartphone"></i>
+            </div>
+            <h3>Digital Violence</h3>
+            <p>
+                Gender-based harassment, threats or abuse
+                through digital platforms.
+            </p>
+        </article>
+
+    </section>
+
+    <section class="causes">
+        <h2>What contributes to GBV?</h2>
+
+        <img src="images/understanding.png"
+             alt="Illustration representing gender inequality">
+
+        <p>
+            Gender inequality, harmful stereotypes,
+            discrimination and unequal power relationships
+            can contribute to gender-based violence.
+        </p>
+
+        <h2>Who can experience GBV?</h2>
+
+        <p>
+            People of any gender can experience GBV,
+            although women and girls are disproportionately
+            affected.
+        </p>
+    </section>
+
+    <a href="recognising.html" class="button">
+        Recognising GBV →
+    </a>
+
+</main>
+
+<footer>
+    Knowledge creates change.
+</footer>
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+</body>
+</html>

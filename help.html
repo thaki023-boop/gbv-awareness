@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Help | GBV Awareness</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F5EEFA;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: #800080;
+            padding: 22px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        h1, h2, h3 {
+            color: #800080;
+        }
+
+        .intro {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .support-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .support-card img {
+            width: 100%;
+            height: auto;
+        }
+
+        .resources {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .resource-button {
+            display: inline-block;
+            background: #800080;
+            color: white;
+            padding: 14px 22px;
+            text-decoration: none;
+            border-radius: 10px;
+            margin: 10px 0;
+            transition: background 0.3s ease;
+        }
+
+        .resource-button:hover {
+            background: #9D339D;
+        }
+
+        .faq {
+            margin-top: 35px;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px;
+            background: white;
+            color: #800080;
+            border: none;
+            font-size: 17px;
+            font-weight: bold;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 20px 20px;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        .faq-question:focus-visible {
+            outline: 3px solid #800080;
+            outline-offset: -4px;
+        }
+
+        footer {
+            background: #800080;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 800px) {
+            .support-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="understanding.html">Understanding</a>
+    <a href="recognising.html">Recognising</a>
+    <a href="effects.html">Effects</a>
+    <a href="help.html">Get Help</a>
+</nav>
+
+<main>
+
+    <section class="intro">
+        <h1>You are not alone.</h1>
+        <p>
+            Everyone deserves to feel safe and supported.
+            Reaching out to someone you trust can be
+            an important first step.
+        </p>
+    </section>
+
+    <section class="support-grid">
+
+        <article class="support-card">
+            <h3>Talk to Someone</h3>
+            <p>
+                Consider speaking to a trusted adult,
+                teacher or school counsellor.
+            </p>
+        </article>
+
+        <article class="support-card">
+            <h3>Find Professional Support</h3>
+            <p>
+                A specialist support organisation can
+                provide information and guidance.
+            </p>
+        </article>
+
+        <article class="support-card">
+            <h3>Prioritise Safety</h3>
+            <p>
+                If you are in immediate danger,
+                contact your local emergency services.
+            </p>
+        </article>
+
+    </section>
+
+    <section class="resources">
+        <h2>Support and Information</h2>
+
+        <h3>147 — Pro Juventute</h3>
+
+        <p>
+            Counselling and support for children
+            and young people in Switzerland.
+        </p>
+
+        <a class="resource-button"
+           href="https://www.147.ch/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Visit 147
+        </a>
+
+        <h3>Victim Support Switzerland</h3>
+
+        <p>
+            Information about support services
+            for people affected by violence.
+        </p>
+
+        <a class="resource-button"
+           href="https://www.opferhilfe-schweiz.ch/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Find Victim Support
+        </a>
+
+    </section>
+
+    <section class="faq">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+
+            <button class="faq-question"
+                    aria-expanded="false">
+                Who can I talk to? +
+            </button>
+
+            <div class="faq-answer">
+                A trusted adult, teacher, counsellor
+                or professional support organisation.
+            </div>
+
+        </div>
+
+        <div class="faq-item">
+
+            <button class="faq-question"
+                    aria-expanded="false">
+                How can I support a friend? +
+            </button>
+
+            <div class="faq-answer">
+                Listen without judgement, respect their
+                privacy and encourage them to seek
+                appropriate support.
+            </div>
+
+        </div>
+
+        <div class="faq-item">
+
+            <button class="faq-question"
+                    aria-expanded="false">
+                Can I ask for help if I am unsure? +
+            </button>
+
+            <div class="faq-answer">
+                Yes. You do not need to have everything
+                figured out before speaking to someone
+                you trust.
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Equality. Safety. Respect.
+</footer>
+
+<script>
+    const faqButtons = document.querySelectorAll(".faq-question");
+
+    faqButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const item = button.parentElement;
+
+            item.classList.toggle("open");
+
+            button.setAttribute("aria-expanded", "true");
+
+            if (item.classList.contains("open")) {
+                button.textContent =
+                    button.textContent.replace("+", "−");
+            } else {
+                button.textContent =
+                    button.textContent.replace("−", "+");
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
