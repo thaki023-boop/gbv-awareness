@@ -1,251 +1,884 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Understanding GBV</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GBV Awareness | Understanding</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800&display=swap"
+          rel="stylesheet">
 
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
+
+        /* COLOUR PALETTE */
+
+        :root {
+            --purple: #800080;
+            --lavender: #F5EEFA;
+            --soft-purple: #B89BD9;
+            --orange: #F6A65B;
+            --peach: #FCE4CB;
+            --white: #FFFFFF;
+            --text: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #F5EEFA;
-            color: #333333;
-            line-height: 1.6;
+            background: var(--lavender);
+            color: var(--text);
+            font-family: Inter, Arial, sans-serif;
+            line-height: 1.7;
         }
+
+        h1, h2, h3 {
+            font-family: Poppins, Arial, sans-serif;
+            color: var(--purple);
+            line-height: 1.3;
+        }
+
+
+        /* NAVIGATION */
 
         nav {
-            background: #800080;
-            padding: 22px;
+            background: var(--purple);
+            padding: 20px 5%;
             display: flex;
-            justify-content: center;
+            align-items: center;
+            justify-content: space-between;
             flex-wrap: wrap;
-            gap: 25px;
+            gap: 20px;
         }
 
-        nav a {
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: bold;
             color: white;
             text-decoration: none;
         }
 
+        .logo svg {
+            width: 32px;
+            height: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        [aria-current="page"] {
+            text-decoration: underline !important;
+            text-underline-offset: 6px;
+        }
+
+        .nav-links .help-link {
+            background: var(--orange);
+            color: #333;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+
+        /* MAIN CONTENT */
+
         main {
-            width: 100%;
-            max-width: 1100px;
+            max-width: 1250px;
             margin: auto;
             padding: 30px;
         }
 
-        .intro {
-            text-align: center;
-            margin-bottom: 40px;
-        }
 
-        h1, h2, h3 {
-            color: #800080;
-        }
+        /* HERO SECTION */
 
-        h1 {
-            font-size: 42px;
-        }
-
-        .definition {
-            background: white;
-            border-left: 6px solid #800080;
-            padding: 25px;
-            border-radius: 12px;
-        }
-
-        .types-grid {
+        .hero {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
+            grid-template-columns: 1.1fr 1fr;
+            align-items: center;
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 5vw, 4rem);
+            margin: 15px 0;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .label {
+            color: var(--purple);
+            font-size: 13px !important;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 550px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+        }
+
+
+        /* CONTENT SECTIONS */
+
+        .panel,
+        .split {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
             margin: 30px 0;
         }
 
-        .type-card {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            transition: background-color 0.3s ease;
-        }
-
-        .type-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
-
-        .icon {
-            background: #F5EEFA;
-            color: #800080;
-            width: 65px;
-            height: 65px;
-            border-radius: 50%;
-            display: flex;
+        .split {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
             align-items: center;
-            justify-content: center;
+            gap: 40px;
         }
 
-        .icon svg {
+        .content-image {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+        }
+
+        .center {
+            text-align: center;
+            margin: 45px 0 20px;
+        }
+
+
+        /* EDUCATIONAL CARDS */
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: 22px;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            border-top: 4px solid var(--purple);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease;
+        }
+
+        .card:nth-child(even) {
+            border-color: var(--orange);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card svg {
+            color: var(--purple);
             width: 32px;
             height: 32px;
         }
 
-        .causes {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            margin-top: 30px;
+        .card h3 {
+            margin: 12px 0;
         }
 
-        .causes img {
-            width: 100%;
-            max-width: 400px;
-            height: auto;
+        .notice {
+            font-size: 14px;
+            color: #555;
+        }
+
+
+        /* NEXT PAGE BANNER */
+
+        .banner {
+            background: var(--purple);
+            color: white;
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .banner h2 {
+            color: white;
         }
 
         .button {
             display: inline-block;
-            background: #800080;
+            background: var(--purple);
             color: white;
-            text-decoration: none;
-            padding: 14px 24px;
             border-radius: 10px;
-            margin-top: 25px;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-weight: 600;
         }
 
-        footer {
-            background: #800080;
-            color: white;
-            padding: 25px;
-            text-align: center;
+        .banner .button {
+            background: var(--orange);
+            color: #333;
         }
+
+        .button:hover {
+            opacity: 0.9;
+        }
+
+        a {
+            color: var(--purple);
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: var(--purple);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h2 {
+            color: white;
+        }
+
+        footer a {
+            color: #FFD0A0;
+            margin: 8px;
+            display: inline-block;
+        }
+
+
+        /* ACCESSIBILITY */
+
+        a:focus-visible {
+            outline: 3px solid #A05AB0;
+            outline-offset: 4px;
+        }
+
+        nav a:focus-visible,
+        footer a:focus-visible {
+            outline-color: white;
+        }
+
+        .skip {
+            position: absolute;
+            top: -100px;
+            background: white;
+            padding: 10px;
+            z-index: 10;
+        }
+
+        .skip:focus {
+            top: 10px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .card {
+                transition: none;
+            }
+
+            .card:hover {
+                transform: none;
+            }
+        }
+
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 800px) {
+
+            .hero,
+            .split {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .hero {
+                text-align: center;
+                padding: 30px 0;
+            }
+
+            .hero-image {
+                max-width: 450px;
+            }
+
+            nav,
+            .nav-links {
+                justify-content: center;
+            }
+
+            .panel,
+            .split {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            main {
+                padding: 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
     </style>
+
 </head>
 
 <body>
 
-<nav>
-    <a href="index.html">Home</a>
-    <a href="understanding.html">Understanding</a>
-    <a href="recognising.html">Recognising</a>
-    <a href="effects.html">Effects</a>
-    <a href="help.html">Get Help</a>
-</nav>
-
-<main>
-
-    <section class="intro">
-        <h1>Understanding GBV</h1>
-        <p>Knowledge is the first step towards change.</p>
-    </section>
-
-    <section class="definition">
-        <h2>What is gender-based violence?</h2>
-        <p>
-            Gender-based violence refers to harmful acts
-            directed at someone because of their gender
-            or connected to gender inequality.
-        </p>
-    </section>
-
-    <h2>Different forms of GBV</h2>
-
-    <section class="types-grid">
-
-        <article class="type-card">
-            <div class="icon">
-                <i data-lucide="shield-alert"></i>
-            </div>
-            <h3>Physical Violence</h3>
-            <p>Behaviour that causes physical harm or injury.</p>
-        </article>
-
-        <article class="type-card">
-            <div class="icon">
-                <i data-lucide="brain"></i>
-            </div>
-            <h3>Emotional Violence</h3>
-            <p>
-                Intimidation, humiliation, manipulation
-                or threatening behaviour.
-            </p>
-        </article>
-
-        <article class="type-card">
-            <div class="icon">
-                <i data-lucide="hand"></i>
-            </div>
-            <h3>Sexual Violence</h3>
-            <p>
-                Unwanted sexual behaviour or contact
-                without freely given consent.
-            </p>
-        </article>
-
-        <article class="type-card">
-            <div class="icon">
-                <i data-lucide="wallet"></i>
-            </div>
-            <h3>Economic Violence</h3>
-            <p>
-                Controlling someone's access to money,
-                education or financial independence.
-            </p>
-        </article>
-
-        <article class="type-card">
-            <div class="icon">
-                <i data-lucide="smartphone"></i>
-            </div>
-            <h3>Digital Violence</h3>
-            <p>
-                Gender-based harassment, threats or abuse
-                through digital platforms.
-            </p>
-        </article>
-
-    </section>
-
-    <section class="causes">
-        <h2>What contributes to GBV?</h2>
-
-        <img src="images/understanding.png"
-             alt="Illustration representing gender inequality">
-
-        <p>
-            Gender inequality, harmful stereotypes,
-            discrimination and unequal power relationships
-            can contribute to gender-based violence.
-        </p>
-
-        <h2>Who can experience GBV?</h2>
-
-        <p>
-            People of any gender can experience GBV,
-            although women and girls are disproportionately
-            affected.
-        </p>
-    </section>
-
-    <a href="recognising.html" class="button">
-        Recognising GBV →
+    <a class="skip" href="#main-content">
+        Skip to main content
     </a>
 
-</main>
 
-<footer>
-    Knowledge creates change.
-</footer>
+    <!-- NAVIGATION -->
 
-<script>
-    if (window.lucide) {
-        lucide.createIcons();
-    }
-</script>
+    <nav aria-label="Main navigation">
+
+        <a class="logo" href="index.html">
+
+            <svg viewBox="0 0 100 120"
+                 aria-hidden="true">
+
+                <path d="M30 57
+                C-2 0 102 -8 70 57
+                L27 115 L10 97 L60 35
+                C72 12 28 12 40 35
+                L90 97 L70 115 Z"
+                fill="white"/>
+
+            </svg>
+
+            GBV Awareness
+
+        </a>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                <i data-lucide="house"
+                   aria-hidden="true"></i>
+                Home
+            </a>
+
+            <a href="understanding.html"
+               aria-current="page">
+                <i data-lucide="book-open"
+                   aria-hidden="true"></i>
+                Understanding
+            </a>
+
+            <a href="recognising.html">
+                <i data-lucide="eye"
+                   aria-hidden="true"></i>
+                Recognising
+            </a>
+
+            <a href="effects.html">
+                <i data-lucide="heart-pulse"
+                   aria-hidden="true"></i>
+                Effects
+            </a>
+
+            <a href="help.html" class="help-link">
+                <i data-lucide="info"
+                   aria-hidden="true"></i>
+                Get Help
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <main id="main-content">
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div>
+
+                <p class="label">
+                    KNOWLEDGE CREATES CHANGE
+                </p>
+
+                <h1>Understanding GBV</h1>
+
+                <p>
+                    Learn what gender-based violence
+                    means, why it happens and how it
+                    can appear in everyday life.
+                </p>
+
+            </div>
+
+            <img src="images/understanding.png"
+                 class="hero-image"
+                 alt="Teenagers learning together around a book"
+                 decoding="async"
+                 fetchpriority="high">
+
+        </section>
+
+
+        <!-- DEFINITION -->
+
+        <section class="panel">
+
+            <p class="label">
+                START WITH THE BASICS
+            </p>
+
+            <h2>What is gender-based violence?</h2>
+
+            <p>
+                Gender-based violence (GBV) is harmful
+                behaviour directed at someone because
+                of their gender, or violence that
+                disproportionately affects people
+                of a particular gender.
+            </p>
+
+            <p>
+                It is often connected to unequal power,
+                discrimination and harmful gender norms.
+            </p>
+
+            <p>
+                Anyone can experience GBV, although
+                women and girls are disproportionately
+                affected. Responsibility always lies
+                with the person causing harm.
+            </p>
+
+        </section>
+
+
+        <!-- FORMS OF GBV -->
+
+        <div class="center">
+
+            <p class="label">
+                BEYOND PHYSICAL VIOLENCE
+            </p>
+
+            <h2>Different forms of GBV</h2>
+
+            <p>
+                Gender-based violence can take many
+                forms, and these can overlap.
+            </p>
+
+        </div>
+
+        <div class="grid">
+
+
+            <article class="card">
+
+                <i data-lucide="shield-alert"
+                   aria-hidden="true"></i>
+
+                <h3>Physical violence</h3>
+
+                <p>
+                    Using physical force to hurt someone.
+                </p>
+
+                <p>
+                    <strong>Example:</strong>
+                    Hitting, pushing or restraining
+                    a person against their will.
+                </p>
+
+            </article>
+
+
+            <article class="card">
+
+                <i data-lucide="message-circle"
+                   aria-hidden="true"></i>
+
+                <h3>Emotional and psychological abuse</h3>
+
+                <p>
+                    Threats, humiliation, manipulation
+                    or isolation used to control someone.
+                </p>
+
+                <p>
+                    <strong>Example:</strong>
+                    Repeatedly insulting someone because
+                    they do not meet gender expectations.
+                </p>
+
+            </article>
+
+
+            <article class="card">
+
+                <i data-lucide="hand"
+                   aria-hidden="true"></i>
+
+                <h3>Sexual violence</h3>
+
+                <p>
+                    Sexual acts or contact without
+                    freely given consent, including
+                    coercion and unwanted sexual touching.
+                </p>
+
+                <p>
+                    <strong>Remember:</strong>
+                    Consent can be withdrawn at any time.
+                </p>
+
+            </article>
+
+
+            <article class="card">
+
+                <i data-lucide="wallet"
+                   aria-hidden="true"></i>
+
+                <h3>Economic abuse</h3>
+
+                <p>
+                    Controlling access to money,
+                    education or employment to limit
+                    someone's independence.
+                </p>
+
+                <p>
+                    <strong>Example:</strong>
+                    Preventing a partner from working
+                    or controlling all their money.
+                </p>
+
+            </article>
+
+
+            <article class="card">
+
+                <i data-lucide="smartphone"
+                   aria-hidden="true"></i>
+
+                <h3>Digital violence</h3>
+
+                <p>
+                    Gender-based harassment through
+                    technology and online platforms.
+                </p>
+
+                <p>
+                    <strong>Example:</strong>
+                    Sending gender-based threats or
+                    sharing intimate images without consent.
+                </p>
+
+            </article>
+
+
+            <article class="card">
+
+                <i data-lucide="users"
+                   aria-hidden="true"></i>
+
+                <h3>Harmful gender norms</h3>
+
+                <p>
+                    Discrimination and stereotypes
+                    can enable gender-based violence.
+                </p>
+
+                <p>
+                    <strong>Example:</strong>
+                    Treating controlling behaviour
+                    as acceptable because of someone's gender.
+                </p>
+
+            </article>
+
+        </div>
+
+
+        <!-- CAUSES OF GBV -->
+
+        <section class="split">
+
+            <div>
+
+                <p class="label">
+                    UNDERSTANDING THE CAUSES
+                </p>
+
+                <h2>Why does GBV happen?</h2>
+
+                <p>
+                    Unequal power, harmful stereotypes
+                    and social acceptance of abuse
+                    can contribute to GBV.
+                </p>
+
+                <p>
+                    For example, believing that one
+                    gender should control another
+                    can normalise coercion and
+                    harmful behaviour.
+                </p>
+
+                <p>
+                    These factors do not excuse
+                    anyone's actions.
+                </p>
+
+            </div>
+
+            <img src="images/women-empowerment.webp"
+                 class="content-image"
+                 alt="Women raising their fists in solidarity"
+                 loading="lazy"
+                 decoding="async">
+
+        </section>
+
+
+        <!-- INTIMIDATION -->
+
+        <section class="split">
+
+            <div>
+
+                <p class="label">
+                    RECOGNISING HARM
+                </p>
+
+                <h2>Recognising intimidation</h2>
+
+                <p class="notice">
+                    Content notice: illustration
+                    depicting threatening behaviour.
+                </p>
+
+                <p>
+                    Threatening someone or using
+                    body language to make them feel
+                    unsafe can be intimidation,
+                    even without physical contact.
+                </p>
+
+                <p>
+                    Violence is not always visible.
+                    Fear and threats can also be
+                    used to control someone.
+                </p>
+
+            </div>
+
+            <img src="images/physical-abuse.png"
+                 class="content-image"
+                 alt="Illustration depicting threatening behaviour"
+                 loading="lazy"
+                 decoding="async">
+
+        </section>
+
+
+        <!-- CHALLENGING STEREOTYPES -->
+
+        <section class="split">
+
+            <div>
+
+                <p class="label">
+                    CREATING CHANGE
+                </p>
+
+                <h2>Challenging stereotypes</h2>
+
+                <p>
+                    Respect people's choices,
+                    challenge harmful jokes safely
+                    and promote equal opportunities.
+                </p>
+
+                <p>
+                    Small actions can help build
+                    a culture where violence
+                    is not accepted.
+                </p>
+
+                <p>
+                    Equality means that everyone
+                    deserves the same respect,
+                    rights and opportunities,
+                    regardless of their gender.
+                </p>
+
+            </div>
+
+            <img src="images/gender-equality.png"
+                 class="content-image"
+                 alt="Women protesting for gender equality"
+                 loading="lazy"
+                 decoding="async">
+
+        </section>
+
+
+        <!-- FURTHER READING -->
+
+        <section class="panel">
+
+            <h2>Further reading</h2>
+
+            <p>
+                Learn more from trusted
+                international organisations.
+            </p>
+
+            <p>
+                <a href="https://www.who.int/news-room/fact-sheets/detail/violence-against-women"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    World Health Organization:
+                    Violence against women
+                </a>
+            </p>
+
+            <p>
+                <a href="https://www.unwomen.org/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    UN Women
+                </a>
+            </p>
+
+        </section>
+
+
+        <!-- NEXT PAGE -->
+
+        <section class="banner">
+
+            <h2>What are the warning signs?</h2>
+
+            <p>
+                Explore how harmful behaviour
+                can be recognised.
+            </p>
+
+            <a class="button"
+               href="recognising.html">
+                Recognising GBV →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>
+            Awareness begins with understanding.
+        </h2>
+
+        <a href="index.html">Home</a>
+
+        <a href="understanding.html">Understanding</a>
+
+        <a href="recognising.html">Recognising</a>
+
+        <a href="effects.html">Effects</a>
+
+        <a href="help.html">Get Help</a>
+
+        <p>
+            GBV Awareness | Year 11 Personal Project 2026
+        </p>
+
+        <p>
+            Educational information, not a substitute
+            for professional support.
+        </p>
+
+    </footer>
+
+
+    <!-- ACTIVATE ICONS -->
+
+    <script>
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+    </script>
 
 </body>
+
 </html>
