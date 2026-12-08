@@ -1,411 +1,1424 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recognising GBV</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GBV Awareness | Recognising</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
+
+        /* COLOUR PALETTE */
+
+        :root {
+            --purple: #800080;
+            --lavender: #F5EEFA;
+            --soft-purple: #B89BD9;
+            --orange: #F6A65B;
+            --peach: #FCE4CB;
+            --white: #FFFFFF;
+            --text: #333333;
+        }
+
         * {
             box-sizing: border-box;
         }
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #F5EEFA;
-            color: #333333;
-            line-height: 1.6;
+            background: var(--lavender);
+            color: var(--text);
+            font-family: Inter, Arial, sans-serif;
+            line-height: 1.7;
         }
+
+        h1, h2, h3 {
+            font-family: Poppins, Arial, sans-serif;
+            color: var(--purple);
+            line-height: 1.3;
+        }
+
+
+        /* NAVIGATION */
 
         nav {
-            background: #800080;
-            padding: 22px;
+            background: var(--purple);
+            padding: 20px 5%;
             display: flex;
-            justify-content: center;
+            align-items: center;
+            justify-content: space-between;
             flex-wrap: wrap;
-            gap: 25px;
+            gap: 20px;
         }
 
-        nav a {
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: bold;
             color: white;
             text-decoration: none;
         }
 
+        .logo svg {
+            width: 32px;
+            height: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        [aria-current="page"] {
+            text-decoration: underline !important;
+            text-underline-offset: 6px;
+        }
+
+        .nav-links .help-link {
+            background: var(--orange);
+            color: #333;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+
+        /* MAIN CONTENT */
+
         main {
-            max-width: 1100px;
+            max-width: 1250px;
             margin: auto;
-            padding: 25px;
-        }
-
-        h1, h2, h3 {
-            color: #800080;
-        }
-
-        h1 {
-            text-align: center;
-            font-size: 42px;
-        }
-
-        .warning-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
-
-        .warning-card {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            border-top: 5px solid #800080;
-        }
-
-        .scenario {
-            background: white;
-            padding: 25px;
-            margin: 30px 0;
-            border-radius: 15px;
-        }
-
-        .quiz-container {
-            max-width: 750px;
-            margin: 40px auto;
             padding: 30px;
+        }
+
+
+        /* HERO SECTION */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            align-items: center;
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 5vw, 4rem);
+            margin: 15px 0;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .label {
+            color: var(--purple);
+            font-size: 13px !important;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 550px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+        }
+
+
+        /* CONTENT SECTIONS */
+
+        .panel,
+        .split {
             background: white;
-            border-radius: 18px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
         }
 
-        .progress-track {
-            height: 12px;
-            background: #E6D9F0;
+        .split {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .content-image {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+        }
+
+        .center {
+            text-align: center;
+            margin: 45px 0 20px;
+        }
+
+        .notice {
+            font-size: 14px;
+            color: #555;
+        }
+
+
+        /* WARNING SIGN CARDS */
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: 22px;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            border-top: 4px solid var(--purple);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease;
+        }
+
+        .card:nth-child(even) {
+            border-color: var(--orange);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card svg {
+            color: var(--purple);
+            width: 32px;
+            height: 32px;
+        }
+
+        .card h3 {
+            margin: 12px 0;
+        }
+
+
+        /* HEALTHY AND UNHEALTHY RELATIONSHIPS */
+
+        .peach {
+            background: var(--peach);
+        }
+
+        .healthy-card {
+            border-top: 4px solid #438A5E;
+        }
+
+        .unhealthy-card {
+            border-top: 4px solid #C76540 !important;
+        }
+
+        .healthy-card svg {
+            color: #438A5E;
+        }
+
+        .unhealthy-card svg {
+            color: #C76540;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+
+        /* BUTTONS */
+
+        .button,
+        button {
+            display: inline-block;
+            background: var(--purple);
+            color: white;
+            border: 2px solid var(--purple);
             border-radius: 10px;
-            overflow: hidden;
+            padding: 12px 20px;
+            text-decoration: none;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
         }
 
-        #progress-bar {
-            width: 0%;
-            height: 100%;
-            background: #800080;
-            transition: width 0.3s ease;
+        .button:hover,
+        button:hover {
+            background: #9D339D;
         }
 
-        .answer-btn {
+
+        /* INTERACTIVE QUIZ */
+
+        #quiz {
+            border: 2px solid var(--soft-purple);
+            scroll-margin-top: 25px;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-header svg {
+            width: 45px;
+            height: 45px;
+            color: var(--purple);
+        }
+
+        #progress-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--purple);
+        }
+
+        progress {
+            width: 100%;
+            height: 15px;
+            accent-color: var(--purple);
+        }
+
+        #question {
+            font-size: 22px;
+            margin: 25px 0;
+        }
+
+        .answer {
             display: block;
             width: 100%;
-            padding: 15px;
-            margin: 12px 0;
-            background: #F5EEFA;
-            border: 2px solid #D8BCE8;
-            border-radius: 10px;
             text-align: left;
-            cursor: pointer;
+            background: var(--lavender);
+            color: #333;
+            border: 2px solid var(--soft-purple);
+            margin: 12px 0;
+            padding: 16px;
+            font-weight: 500;
+            transition: background 0.2s ease;
         }
 
-        .answer-btn:hover {
-            background: #E6D9F0;
+        .answer:hover:not(:disabled) {
+            background: #E8D9F3;
         }
 
-        .correct {
-            background: #DDF3DF;
-            border-color: #388E3C;
+        .answer:disabled {
+            cursor: default;
+            opacity: 1;
         }
 
-        .incorrect {
-            background: #FCE0E0;
-            border-color: #C62828;
+        .answer.correct {
+            background: #E2F0E5;
+            border-color: #245C32;
+            color: #245C32;
         }
 
-        .control-button {
-            background: #800080;
-            color: white;
-            border: none;
+        .answer.wrong {
+            background: #FCE4CB;
+            border-color: #A54B15;
+            color: #783B13;
+        }
+
+        #feedback {
+            padding: 18px;
+            margin: 20px 0;
+            background: var(--lavender);
+            border-left: 4px solid var(--purple);
             border-radius: 8px;
-            padding: 12px 22px;
-            cursor: pointer;
         }
 
-        #next {
+        #feedback:empty {
             display: none;
         }
 
-        #restart {
-            display: none;
+        #result {
+            text-align: center;
+            padding: 30px 15px;
         }
+
+        #score {
+            font-size: 35px;
+            color: var(--purple);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+
+        /* NEXT PAGE BANNER */
+
+        .banner {
+            background: var(--purple);
+            color: white;
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .banner h2 {
+            color: white;
+        }
+
+        .banner .button {
+            background: var(--orange);
+            color: #333;
+            border-color: var(--orange);
+        }
+
+        a {
+            color: var(--purple);
+        }
+
+
+        /* FOOTER */
 
         footer {
-            background: #800080;
+            background: var(--purple);
             color: white;
-            padding: 25px;
             text-align: center;
+            padding: 35px 20px;
         }
+
+        footer h2 {
+            color: white;
+        }
+
+        footer a {
+            color: #FFD0A0;
+            margin: 8px;
+            display: inline-block;
+        }
+
+
+        /* ACCESSIBILITY */
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #A05AB0;
+            outline-offset: 4px;
+        }
+
+        nav a:focus-visible,
+        footer a:focus-visible {
+            outline-color: white;
+        }
+
+        .skip {
+            position: absolute;
+            top: -100px;
+            background: white;
+            padding: 10px;
+            z-index: 10;
+        }
+
+        .skip:focus {
+            top: 10px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                transition: none !important;
+            }
+
+            .card:hover {
+                transform: none;
+            }
+        }
+
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 800px) {
+
+            .hero,
+            .split {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .hero {
+                text-align: center;
+                padding: 30px 0;
+            }
+
+            .hero-image {
+                max-width: 450px;
+            }
+
+            nav,
+            .nav-links {
+                justify-content: center;
+            }
+
+            .panel,
+            .split {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            main {
+                padding: 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            #question {
+                font-size: 19px;
+            }
+
+            .answer {
+                font-size: 14px;
+            }
+        }
+
     </style>
+
 </head>
 
 <body>
 
-<nav>
-    <a href="index.html">Home</a>
-    <a href="understanding.html">Understanding</a>
-    <a href="recognising.html">Recognising</a>
-    <a href="effects.html">Effects</a>
-    <a href="help.html">Get Help</a>
-</nav>
+    <a class="skip" href="#main-content">
+        Skip to main content
+    </a>
 
-<main>
 
-    <h1>Recognising GBV</h1>
+    <!-- NAVIGATION -->
 
-    <p>
-        Recognising harmful behaviour is an important
-        step towards challenging gender-based violence.
-    </p>
+    <nav aria-label="Main navigation">
 
-    <h2>Recognise the warning signs</h2>
+        <a class="logo" href="index.html">
 
-    <section class="warning-grid">
-        <div class="warning-card">
-            <h3>Controlling Behaviour</h3>
-            <p>Trying to control another person's choices.</p>
+            <svg viewBox="0 0 100 120"
+                 aria-hidden="true">
+
+                <path d="M30 57
+                C-2 0 102 -8 70 57
+                L27 115
+                L10 97
+                L60 35
+                C72 12 28 12 40 35
+                L90 97
+                L70 115 Z"
+                fill="white"/>
+
+            </svg>
+
+            GBV Awareness
+
+        </a>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                <i data-lucide="house"
+                   aria-hidden="true"></i>
+                Home
+            </a>
+
+            <a href="understanding.html">
+                <i data-lucide="book-open"
+                   aria-hidden="true"></i>
+                Understanding
+            </a>
+
+            <a href="recognising.html"
+               aria-current="page">
+                <i data-lucide="eye"
+                   aria-hidden="true"></i>
+                Recognising
+            </a>
+
+            <a href="effects.html">
+                <i data-lucide="heart-pulse"
+                   aria-hidden="true"></i>
+                Effects
+            </a>
+
+            <a href="help.html" class="help-link">
+                <i data-lucide="info"
+                   aria-hidden="true"></i>
+                Get Help
+            </a>
+
         </div>
 
-        <div class="warning-card">
-            <h3>Harassment</h3>
-            <p>Unwanted comments, messages or behaviour.</p>
+    </nav>
+
+
+    <main id="main-content">
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div>
+
+                <p class="label">
+                    RECOGNISE THE UNSEEN
+                </p>
+
+                <h1>Recognising GBV</h1>
+
+                <p>
+                    Learn to identify warning signs,
+                    understand personal boundaries
+                    and distinguish respectful behaviour
+                    from harmful behaviour.
+                </p>
+
+                <p>
+                    Recognising the signs is an important
+                    step towards creating safer environments.
+                </p>
+
+                <a href="#quiz" class="button">
+                    Test Your Knowledge →
+                </a>
+
+            </div>
+
+            <img src="images/recognising.png"
+                 class="hero-image"
+                 alt="Teenager identifying warning signs"
+                 decoding="async"
+                 fetchpriority="high">
+
+        </section>
+
+
+        <!-- RECOGNISING EMOTIONAL ABUSE -->
+
+        <section class="split">
+
+            <div>
+
+                <p class="label">
+                    BEYOND WHAT IS VISIBLE
+                </p>
+
+                <h2>Not all abuse is visible</h2>
+
+                <p class="notice">
+                    Content notice: illustration
+                    depicting controlling behaviour.
+                </p>
+
+                <p>
+                    Emotional abuse can involve
+                    humiliation, threats, isolation,
+                    manipulation or monitoring.
+                </p>
+
+                <p>
+                    These behaviours can be linked
+                    to unequal gendered power
+                    and discrimination.
+                </p>
+
+                <p>
+                    Harmful behaviour may develop
+                    gradually, making it difficult
+                    for someone to recognise
+                    what is happening.
+                </p>
+
+            </div>
+
+            <img src="images/emotional-abuse.png"
+                 class="content-image"
+                 alt="Illustration symbolising silencing
+                 and controlling behaviour"
+                 loading="lazy"
+                 decoding="async">
+
+        </section>
+
+
+        <!-- WARNING SIGNS -->
+
+        <div class="center">
+
+            <p class="label">
+                KNOW THE WARNING SIGNS
+            </p>
+
+            <h2>What should you look out for?</h2>
+
+            <p>
+                Recognising unhealthy behaviour
+                can help us understand when
+                personal boundaries are being ignored.
+            </p>
+
         </div>
 
-        <div class="warning-card">
-            <h3>Discrimination</h3>
-            <p>Treating someone unfairly because of their gender.</p>
+        <div class="grid">
+
+            <article class="card">
+
+                <i data-lucide="lock"
+                   aria-hidden="true"></i>
+
+                <h3>Controlling behaviour</h3>
+
+                <p>
+                    Demanding passwords, controlling
+                    someone's clothing or deciding
+                    who they can speak to.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <i data-lucide="message-circle"
+                   aria-hidden="true"></i>
+
+                <h3>Humiliation</h3>
+
+                <p>
+                    Repeated insults, degrading jokes
+                    or public embarrassment that
+                    undermine someone's confidence.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <i data-lucide="users"
+                   aria-hidden="true"></i>
+
+                <h3>Isolation</h3>
+
+                <p>
+                    Pressuring someone to stop
+                    seeing their friends or family,
+                    making them increasingly dependent.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <i data-lucide="alert-triangle"
+                   aria-hidden="true"></i>
+
+                <h3>Threats and intimidation</h3>
+
+                <p>
+                    Using fear, guilt or threats
+                    to pressure someone into agreeing
+                    or behaving in a particular way.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <i data-lucide="hand"
+                   aria-hidden="true"></i>
+
+                <h3>Ignoring boundaries</h3>
+
+                <p>
+                    Continuing unwanted contact
+                    or pressure after someone
+                    has expressed discomfort or said no.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <i data-lucide="smartphone"
+                   aria-hidden="true"></i>
+
+                <h3>Digital monitoring</h3>
+
+                <p>
+                    Tracking someone's location
+                    without permission or threatening
+                    to share private information.
+                </p>
+
+            </article>
+
         </div>
 
-        <div class="warning-card">
-            <h3>Ignoring Boundaries</h3>
-            <p>Refusing to respect someone's decisions or consent.</p>
-        </div>
-    </section>
 
-    <section class="scenario">
-        <h2>Think about this situation</h2>
+        <!-- HEALTHY VS UNHEALTHY -->
+
+        <section class="panel peach">
+
+            <p class="label">
+                UNDERSTANDING RELATIONSHIPS
+            </p>
+
+            <h2>Healthy versus unhealthy behaviour</h2>
+
+            <p>
+                Healthy relationships are built
+                on respect, trust, equality
+                and personal independence.
+            </p>
+
+            <div class="grid">
+
+                <article class="card healthy-card">
+
+                    <i data-lucide="check-circle"
+                       aria-hidden="true"></i>
+
+                    <h3>Healthy behaviour</h3>
+
+                    <ul>
+
+                        <li>Respects privacy and consent.</li>
+
+                        <li>Accepts disagreement.</li>
+
+                        <li>Supports friendships.</li>
+
+                        <li>Encourages independence.</li>
+
+                        <li>Communicates without threats.</li>
+
+                        <li>Respects personal boundaries.</li>
+
+                    </ul>
+
+                </article>
+
+                <article class="card unhealthy-card">
+
+                    <i data-lucide="alert-circle"
+                       aria-hidden="true"></i>
+
+                    <h3>Unhealthy behaviour</h3>
+
+                    <ul>
+
+                        <li>Uses jealousy to justify control.</li>
+
+                        <li>Pressures someone to agree.</li>
+
+                        <li>Uses threats or humiliation.</li>
+
+                        <li>Controls friendships.</li>
+
+                        <li>Demands access to private messages.</li>
+
+                        <li>Ignores personal boundaries.</li>
+
+                    </ul>
+
+                </article>
+
+            </div>
+
+            <p>
+                A warning sign is a reason to pay
+                attention, not a requirement to
+                prove abuse before seeking help.
+            </p>
+
+        </section>
+
+
+        <!-- INTERACTIVE QUIZ -->
+
+        <section class="panel" id="quiz">
+
+            <div class="quiz-header">
+
+                <i data-lucide="brain"
+                   aria-hidden="true"></i>
+
+                <p class="label">
+                    CHALLENGE YOUR KNOWLEDGE
+                </p>
+
+                <h2>Can you recognise the warning signs?</h2>
+
+                <p>
+                    Read each fictional scenario
+                    and select the most appropriate answer.
+                </p>
+
+                <p>
+                    Each question includes an explanation
+                    to help you develop your understanding.
+                    No personal information is collected.
+                </p>
+
+            </div>
+
+            <div id="quiz-body">
+
+                <p id="progress-label"></p>
+
+                <progress id="progress"
+                          max="8"
+                          value="0"
+                          aria-label="Quiz progress">
+                </progress>
+
+                <h3 id="question" tabindex="-1"></h3>
+
+                <div id="answers"></div>
+
+                <div id="feedback"
+                     role="status"
+                     aria-live="polite">
+                </div>
+
+                <button id="next" hidden>
+                    Next question →
+                </button>
+
+            </div>
+
+            <div id="result" hidden>
+
+                <h3 id="score" tabindex="-1"></h3>
+
+                <p id="result-message"></p>
+
+                <button id="restart">
+                    Try again
+                </button>
+
+            </div>
+
+            <noscript>
+                Please enable JavaScript
+                to complete the interactive quiz.
+            </noscript>
+
+        </section>
+
+
+        <!-- FURTHER READING -->
+
+        <section class="panel">
+
+            <h2>Further reading</h2>
+
+            <p>
+                <a href="https://www.who.int/news-room/fact-sheets/detail/violence-against-women"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    World Health Organization
+                </a>
+            </p>
+
+            <p>
+                <a href="https://www.unwomen.org/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    UN Women
+                </a>
+            </p>
+
+        </section>
+
+
+        <!-- NEXT PAGE -->
+
+        <section class="banner">
+
+            <h2>Understand the impact</h2>
+
+            <p>
+                Discover how gender-based violence
+                can affect different areas of a person's life.
+            </p>
+
+            <a href="effects.html" class="button">
+                Explore the Effects →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>Awareness begins with understanding.</h2>
+
+        <a href="index.html">Home</a>
+
+        <a href="understanding.html">Understanding</a>
+
+        <a href="recognising.html">Recognising</a>
+
+        <a href="effects.html">Effects</a>
+
+        <a href="help.html">Get Help</a>
 
         <p>
-            A student receives repeated unwanted sexual
-            comments from classmates.
+            GBV Awareness | Year 11 Personal Project 2026
         </p>
 
         <p>
-            This can be sexual harassment. Harmful behaviour
-            should not be dismissed as a joke.
+            Educational information, not a substitute
+            for professional support.
         </p>
-    </section>
 
-    <section class="quiz-container" id="quiz">
+    </footer>
 
-        <h2>Test Your Knowledge</h2>
 
-        <p id="progress"></p>
-        <p id="score">Score: 0</p>
+    <!-- JAVASCRIPT -->
 
-        <div class="progress-track">
-            <div id="progress-bar"></div>
-        </div>
+    <script>
 
-        <div id="quiz-content">
-            <h3 id="question"></h3>
-            <div id="answers"></div>
-            <p id="feedback" aria-live="polite"></p>
+        /* ACTIVATE ICONS */
 
-            <button class="control-button" id="next">
-                Next Question
-            </button>
-        </div>
-
-        <div id="result" aria-live="polite"></div>
-
-        <button class="control-button" id="restart">
-            Restart Quiz
-        </button>
-
-    </section>
-
-</main>
-
-<footer>
-    Recognise it. Challenge it. Change it.
-</footer>
-
-<script>
-    const questions = [
-        {
-            question: "What is gender-based violence?",
-            answers: [
-                "Any disagreement",
-                "Harm linked to gender or gender inequality",
-                "Only physical violence"
-            ],
-            correct: 1,
-            explanation: "GBV includes different forms of harm connected to gender."
-        },
-        {
-            question: "Which is an example of digital GBV?",
-            answers: [
-                "Sharing homework",
-                "Respectful discussion",
-                "Gender-based threats online"
-            ],
-            correct: 2,
-            explanation: "Gender-based threats online can be digital violence."
-        },
-        {
-            question: "What does consent mean?",
-            answers: [
-                "Freely given agreement",
-                "Remaining silent",
-                "Being pressured to agree"
-            ],
-            correct: 0,
-            explanation: "Consent must be freely given and can be withdrawn."
-        },
-        {
-            question: "Who can experience GBV?",
-            answers: [
-                "Only adults",
-                "People of any gender",
-                "Only people in relationships"
-            ],
-            correct: 1,
-            explanation: "Anyone can experience GBV."
-        },
-        {
-            question: "How can you support someone?",
-            answers: [
-                "Share their experience publicly",
-                "Ignore the situation",
-                "Listen and help them find trusted support"
-            ],
-            correct: 2,
-            explanation: "Listening without judgement can help someone access support."
+        if (window.lucide) {
+            lucide.createIcons();
         }
-    ];
 
-    let currentQuestion = 0;
-    let score = 0;
-    let answered = false;
 
-    const questionElement = document.getElementById("question");
-    const answersElement = document.getElementById("answers");
-    const feedbackElement = document.getElementById("feedback");
-    const nextButton = document.getElementById("next");
-    const restartButton = document.getElementById("restart");
+        /* QUIZ QUESTIONS */
 
-    function shuffleQuestions() {
-        questions.sort(() => Math.random() - 0.5);
-    }
+        const questions = [
 
-    function showQuestion() {
+            {
+                question:
+                    "A partner demands passwords, saying that trust means having no privacy. What is the best interpretation?",
 
-        answered = false;
+                answers: [
+                    "A normal way to build trust",
+                    "A possible sign of coercive control",
+                    "A harmless joke in every situation",
+                    "Proof that the relationship is healthy"
+                ],
 
-        const question = questions[currentQuestion];
+                correct: 1,
 
-        questionElement.textContent = question.question;
-        answersElement.innerHTML = "";
-        feedbackElement.textContent = "";
+                explanation:
+                    "Trust does not require surrendering privacy. Pressure and monitoring can be warning signs of controlling behaviour."
+            },
 
-        nextButton.style.display = "none";
+            {
+                question:
+                    "A student repeatedly receives unwanted sexual comments from classmates. They say it is only a joke. What is the most accurate response?",
 
-        document.getElementById("progress").textContent =
-            `Question ${currentQuestion + 1} of ${questions.length}`;
+                answers: [
+                    "It is acceptable because it happens at school",
+                    "It is harmless unless physical contact occurs",
+                    "It may be sexual harassment even if described as a joke",
+                    "It only matters if everyone finds it offensive"
+                ],
 
-        document.getElementById("progress-bar").style.width =
-            `${currentQuestion / questions.length * 100}%`;
+                correct: 2,
 
-        question.answers.forEach((answer, index) => {
+                explanation:
+                    "Unwanted sexual comments can constitute sexual harassment. Calling something a joke does not remove its harmful impact."
+            },
 
-            const button = document.createElement("button");
+            {
+                question:
+                    "Someone agrees to physical affection but later changes their mind. What should happen?",
 
-            button.textContent = answer;
-            button.className = "answer-btn";
+                answers: [
+                    "Their decision should be respected immediately",
+                    "They must continue because they already agreed",
+                    "Their partner should persuade them",
+                    "Consent cannot be withdrawn"
+                ],
 
-            button.addEventListener("click", () => {
-                checkAnswer(index, button);
+                correct: 0,
+
+                explanation:
+                    "Consent must be freely given and can be withdrawn at any time. Previous agreement does not remove the right to change your mind."
+            },
+
+            {
+                question:
+                    "A teenager receives threatening messages because they do not conform to gender stereotypes. Which form of GBV does this illustrate?",
+
+                answers: [
+                    "Economic abuse only",
+                    "Physical violence only",
+                    "A normal disagreement",
+                    "Digital gender-based violence"
+                ],
+
+                correct: 3,
+
+                explanation:
+                    "Gender-based threats through technology are a form of digital violence and may also cause psychological harm."
+            },
+
+            {
+                question:
+                    "A student experiencing harassment begins missing lessons and struggling to concentrate. What does this demonstrate?",
+
+                answers: [
+                    "GBV has no connection to education",
+                    "GBV can affect educational performance and wellbeing",
+                    "The student is simply unmotivated",
+                    "Only physical injuries affect school attendance"
+                ],
+
+                correct: 1,
+
+                explanation:
+                    "Fear, stress and emotional distress can affect concentration, attendance, confidence and academic performance."
+            },
+
+            {
+                question:
+                    "A boy is repeatedly humiliated because others believe boys should never show emotion. Why might this be connected to GBV?",
+
+                answers: [
+                    "Harmful gender expectations can be used to justify abuse",
+                    "Only girls can experience GBV",
+                    "Emotional abuse does not count as violence",
+                    "Gender stereotypes are always harmless"
+                ],
+
+                correct: 0,
+
+                explanation:
+                    "People of any gender can experience gender-based violence. Harmful stereotypes can contribute to discrimination and abuse."
+            },
+
+            {
+                question:
+                    "Someone prevents their partner from working and controls all their money. Which form of abuse is most directly demonstrated?",
+
+                answers: [
+                    "Digital violence",
+                    "Physical violence",
+                    "Economic abuse",
+                    "Healthy financial planning"
+                ],
+
+                correct: 2,
+
+                explanation:
+                    "Economic abuse involves controlling financial resources or opportunities in ways that restrict someone's independence."
+            },
+
+            {
+                question:
+                    "A friend tells you they are experiencing controlling behaviour. What is the most supportive response?",
+
+                answers: [
+                    "Demand proof before believing them",
+                    "Confront the person responsible alone",
+                    "Share their story with everyone",
+                    "Listen without judgement and help them access trusted support"
+                ],
+
+                correct: 3,
+
+                explanation:
+                    "Support begins with listening, taking concerns seriously and helping someone access appropriate assistance without placing them at greater risk."
+            }
+
+        ];
+
+
+        /* QUIZ VARIABLES */
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        const questionElement =
+            document.getElementById("question");
+
+        const answersElement =
+            document.getElementById("answers");
+
+        const feedbackElement =
+            document.getElementById("feedback");
+
+        const progressElement =
+            document.getElementById("progress");
+
+        const progressLabel =
+            document.getElementById("progress-label");
+
+        const nextButton =
+            document.getElementById("next");
+
+        const restartButton =
+            document.getElementById("restart");
+
+        const quizBody =
+            document.getElementById("quiz-body");
+
+        const resultElement =
+            document.getElementById("result");
+
+
+        /* DISPLAY QUESTION */
+
+        function showQuestion(moveFocus = false) {
+
+            answered = false;
+
+            const question = questions[currentQuestion];
+
+            questionElement.textContent = question.question;
+
+            answersElement.innerHTML = "";
+
+            feedbackElement.textContent = "";
+
+            nextButton.hidden = true;
+
+            progressElement.max = questions.length;
+
+            progressElement.value = currentQuestion;
+
+            progressLabel.textContent =
+                `Question ${currentQuestion + 1} of ${questions.length}`;
+
+            question.answers.forEach((answer, index) => {
+
+                const button = document.createElement("button");
+
+                button.className = "answer";
+
+                button.type = "button";
+
+                button.textContent = answer;
+
+                button.addEventListener("click", () => {
+                    selectAnswer(index);
+                });
+
+                answersElement.appendChild(button);
+
             });
 
-            answersElement.appendChild(button);
+            if (moveFocus) {
+                questionElement.focus();
+            }
+
+        }
+
+
+        /* CHECK ANSWER */
+
+        function selectAnswer(selectedIndex) {
+
+            if (answered) {
+                return;
+            }
+
+            answered = true;
+
+            const question = questions[currentQuestion];
+
+            const buttons =
+                answersElement.querySelectorAll(".answer");
+
+            buttons.forEach((button, index) => {
+
+                button.disabled = true;
+
+                if (index === question.correct) {
+
+                    button.classList.add("correct");
+
+                    button.textContent += " — Correct answer";
+
+                }
+
+                if (
+                    index === selectedIndex &&
+                    index !== question.correct
+                ) {
+
+                    button.classList.add("wrong");
+
+                    button.textContent += " — Your answer";
+
+                }
+
+            });
+
+            if (selectedIndex === question.correct) {
+
+                score++;
+
+                feedbackElement.textContent =
+                    "Correct! " + question.explanation;
+
+            } else {
+
+                feedbackElement.textContent =
+                    "Not quite. " + question.explanation;
+
+            }
+
+            progressElement.value = currentQuestion + 1;
+
+            nextButton.hidden = false;
+
+            if (currentQuestion === questions.length - 1) {
+
+                nextButton.textContent = "See your results →";
+
+            } else {
+
+                nextButton.textContent = "Next question →";
+
+            }
+
+        }
+
+
+        /* NEXT QUESTION */
+
+        nextButton.addEventListener("click", () => {
+
+            if (!answered) {
+                return;
+            }
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+
+                showQuestion(true);
+
+            } else {
+
+                showResults();
+
+            }
+
         });
-    }
 
-    function checkAnswer(index, button) {
 
-        if (answered) return;
+        /* FINAL SCORE */
 
-        const question = questions[currentQuestion];
+        function showResults() {
 
-        if (index === question.correct) {
-            score++;
-            button.classList.add("correct");
-            feedbackElement.textContent =
-                "Correct! " + question.explanation;
-        } else {
-            button.classList.add("incorrect");
-            feedbackElement.textContent =
-                question.explanation;
+            quizBody.hidden = true;
+
+            resultElement.hidden = false;
+
+            const percentage = Math.round(
+                (score / questions.length) * 100
+            );
+
+            document.getElementById("score").textContent =
+                `${score}/${questions.length} — ${percentage}%`;
+
+            let message;
+
+            if (percentage === 100) {
+
+                message =
+                    "Excellent! You demonstrated a strong understanding of gender-based violence and its warning signs.";
+
+            } else if (percentage >= 75) {
+
+                message =
+                    "Well done! You have a good understanding. Review the explanations to strengthen your knowledge.";
+
+            } else {
+
+                message =
+                    "Every question is an opportunity to learn. Explore the website and try again whenever you are ready.";
+
+            }
+
+            document.getElementById(
+                "result-message"
+            ).textContent = message;
+
+            document.getElementById("score").focus();
+
         }
 
-        document.getElementById("score").textContent =
-            "Score: " + score;
 
-        button.disabled = true;
+        /* RESTART QUIZ */
 
-        nextButton.style.display = "inline-block";
-    }
+        restartButton.addEventListener("click", () => {
 
-    nextButton.addEventListener("click", () => {
+            currentQuestion = 0;
 
-        currentQuestion++;
+            score = 0;
 
-        if (currentQuestion < questions.length) {
-            showQuestion();
-        } else {
-            showResults();
-        }
-    });
+            answered = false;
 
-    function showResults() {
+            resultElement.hidden = true;
 
-        document.getElementById("quiz-content").style.display =
-            "none";
+            quizBody.hidden = false;
 
-        const percentage =
-            Math.round(score / questions.length * 100);
+            showQuestion(true);
 
-        document.getElementById("result").textContent =
-            `You scored ${score}/${questions.length} (${percentage}%)`;
+        });
 
-        restartButton.style.display = "inline-block";
-    }
 
-    restartButton.addEventListener("click", () => {
+        /* START QUIZ */
 
-        currentQuestion = 0;
-        score = 0;
-
-        document.getElementById("result").textContent = "";
-
-        document.getElementById("quiz-content").style.display =
-            "block";
-
-        restartButton.style.display = "none";
-
-        shuffleQuestions();
         showQuestion();
-    });
 
-    shuffleQuestions();
-    showQuestion();
-
-</script>
+    </script>
 
 </body>
+
 </html>
