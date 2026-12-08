@@ -1,230 +1,1145 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Effects of GBV</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GBV Awareness | Effects</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800&display=swap"
+          rel="stylesheet">
 
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
+
+        /* COLOUR PALETTE */
+
+        :root {
+            --purple: #800080;
+            --lavender: #F5EEFA;
+            --soft-purple: #B89BD9;
+            --orange: #F6A65B;
+            --peach: #FCE4CB;
+            --white: #FFFFFF;
+            --text: #333333;
+        }
+
         * {
             box-sizing: border-box;
         }
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #F5EEFA;
-            color: #333333;
-            line-height: 1.6;
-        }
-
-        nav {
-            background: #800080;
-            padding: 22px;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 25px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: auto;
-            padding: 25px;
+            background: var(--lavender);
+            color: var(--text);
+            font-family: Inter, Arial, sans-serif;
+            line-height: 1.7;
         }
 
         h1, h2, h3 {
-            color: #800080;
+            font-family: Poppins, Arial, sans-serif;
+            color: var(--purple);
+            line-height: 1.3;
         }
 
-        .hero {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
+
+        /* NAVIGATION */
+
+        nav {
+            background: var(--purple);
+            padding: 20px 5%;
+            display: flex;
             align-items: center;
-            margin-bottom: 40px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
         }
 
-        .hero img {
-            width: 100%;
-            height: 300px;
-            object-fit: fill;
-            border-radius: 15px;
-        }
-
-        .effects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 25px;
-        }
-
-        .effect-card {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            transition: transform 0.3s ease;
-        }
-
-        .effect-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .effect-card svg {
-            width: 40px;
-            height: 40px;
-            color: #800080;
-        }
-
-        .recovery {
-            background: #800080;
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: bold;
             color: white;
-            padding: 35px;
-            border-radius: 18px;
-            margin-top: 35px;
-        }
-
-        .recovery h2 {
-            color: white;
-        }
-
-        .support-link:hover {
-            background: #F6A65B;
-            color: #333333;
-        }
-
-        .support-link:link {
-            background: white;
-            color: #800080;
-        }
-
-        .support-link {
-            display: inline-block;
-            padding: 14px 22px;
             text-decoration: none;
+        }
+
+        .logo svg {
+            width: 32px;
+            height: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        [aria-current="page"] {
+            text-decoration: underline !important;
+            text-underline-offset: 6px;
+        }
+
+        .nav-links .help-link {
+            background: var(--orange);
+            color: #333;
+            padding: 10px 18px;
             border-radius: 8px;
             font-weight: bold;
         }
 
-        a:focus {
-            outline: none;
+
+        /* MAIN CONTENT */
+
+        main {
+            max-width: 1250px;
+            margin: auto;
+            padding: 30px;
         }
 
-        footer {
-            background: #800080;
-            color: white;
+
+        /* HERO SECTION */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            align-items: center;
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 5vw, 4rem);
+            margin: 15px 0;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .label {
+            color: var(--purple);
+            font-size: 13px !important;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 550px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+        }
+
+
+        /* CONTENT SECTIONS */
+
+        .panel,
+        .split {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .content-image {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+        }
+
+        .center {
+            text-align: center;
+            margin: 45px 0 20px;
+        }
+
+        .notice {
+            font-size: 14px;
+            color: #555;
+        }
+
+
+        /* EFFECTS CARDS */
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 22px;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
             padding: 25px;
+            border-top: 4px solid var(--purple);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease;
+        }
+
+        .card:nth-child(even) {
+            border-color: var(--orange);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon-container {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: var(--lavender);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card:nth-child(even) .icon-container {
+            background: var(--peach);
+        }
+
+        .card svg {
+            color: var(--purple);
+            width: 32px;
+            height: 32px;
+        }
+
+        .card h3 {
+            margin: 18px 0 12px;
+        }
+
+        .example {
+            background: var(--lavender);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+
+        /* CASE STUDY */
+
+        .case-study {
+            background: var(--peach);
+            border: 2px solid var(--orange);
+            border-radius: 20px;
+            padding: 35px;
+            margin: 40px 0;
+        }
+
+        .impact-chain {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .impact-step {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
             text-align: center;
         }
 
-        @media (max-width: 750px) {
+        .impact-step svg {
+            width: 30px;
+            height: 30px;
+            color: var(--purple);
+        }
+
+        .impact-step h3 {
+            font-size: 17px;
+        }
+
+        .impact-step p {
+            font-size: 14px;
+        }
+
+
+        /* RECOVERY SECTION */
+
+        .recovery {
+            background: white;
+            border-left: 6px solid var(--purple);
+            border-radius: 16px;
+            padding: 35px;
+            margin: 35px 0;
+        }
+
+        .recovery li {
+            margin-bottom: 10px;
+        }
+
+
+        /* BUTTONS AND BANNER */
+
+        .button {
+            display: inline-block;
+            background: var(--purple);
+            color: white;
+            border-radius: 10px;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .button:hover {
+            opacity: 0.9;
+        }
+
+        .banner {
+            background: var(--purple);
+            color: white;
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .banner h2 {
+            color: white;
+        }
+
+        .banner .button {
+            background: var(--orange);
+            color: #333;
+        }
+
+        a {
+            color: var(--purple);
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: var(--purple);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h2 {
+            color: white;
+        }
+
+        footer a {
+            color: #FFD0A0;
+            margin: 8px;
+            display: inline-block;
+        }
+
+
+        /* ACCESSIBILITY */
+
+        a:focus-visible {
+            outline: 3px solid #A05AB0;
+            outline-offset: 4px;
+        }
+
+        nav a:focus-visible,
+        footer a:focus-visible {
+            outline-color: white;
+        }
+
+        .skip {
+            position: absolute;
+            top: -100px;
+            background: white;
+            padding: 10px;
+            z-index: 10;
+        }
+
+        .skip:focus {
+            top: 10px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .card {
+                transition: none;
+            }
+
+            .card:hover {
+                transform: none;
+            }
+        }
+
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 800px) {
+
+            .hero,
+            .split {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
             .hero {
+                text-align: center;
+                padding: 30px 0;
+            }
+
+            .hero-image {
+                max-width: 450px;
+            }
+
+            nav,
+            .nav-links {
+                justify-content: center;
+            }
+
+            .panel,
+            .split,
+            .case-study,
+            .recovery {
+                padding: 25px;
+            }
+
+            .impact-chain {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            main {
+                padding: 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .impact-chain {
                 grid-template-columns: 1fr;
             }
         }
+
     </style>
+
 </head>
 
 <body>
 
-<nav>
-    <a href="index.html">Home</a>
-    <a href="understanding.html">Understanding</a>
-    <a href="recognising.html">Recognising</a>
-    <a href="effects.html">Effects</a>
-    <a href="help.html">Get Help</a>
-</nav>
+    <a class="skip" href="#main-content">
+        Skip to main content
+    </a>
 
-<main>
 
-    <section class="hero">
-        <div>
-            <h1>The Effects of GBV</h1>
-            <p>
-                Gender-based violence can affect many
-                aspects of a person's life. Its effects
-                may continue beyond the immediate experience.
-            </p>
+    <!-- NAVIGATION -->
+
+    <nav aria-label="Main navigation">
+
+        <a class="logo" href="index.html">
+
+            <svg viewBox="0 0 100 120"
+                 aria-hidden="true">
+
+                <path d="M30 57
+                C-2 0 102 -8 70 57
+                L27 115
+                L10 97
+                L60 35
+                C72 12 28 12 40 35
+                L90 97
+                L70 115 Z"
+                fill="white"/>
+
+            </svg>
+
+            GBV Awareness
+
+        </a>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                <i data-lucide="house"
+                   aria-hidden="true"></i>
+                Home
+            </a>
+
+            <a href="understanding.html">
+                <i data-lucide="book-open"
+                   aria-hidden="true"></i>
+                Understanding
+            </a>
+
+            <a href="recognising.html">
+                <i data-lucide="eye"
+                   aria-hidden="true"></i>
+                Recognising
+            </a>
+
+            <a href="effects.html"
+               aria-current="page">
+                <i data-lucide="heart-pulse"
+                   aria-hidden="true"></i>
+                Effects
+            </a>
+
+            <a href="help.html" class="help-link">
+                <i data-lucide="info"
+                   aria-hidden="true"></i>
+                Get Help
+            </a>
+
         </div>
 
-        <img src="images/effects.png"
-             alt="Illustration representing emotional wellbeing">
-    </section>
+    </nav>
 
-    <h2>Understanding the impact</h2>
 
-    <section class="effects-grid">
+    <main id="main-content">
 
-        <article class="effect-card">
-            <i data-lucide="heart-pulse"></i>
-            <h3>Physical Effects</h3>
-            <p>
-                Injuries, pain, sleep difficulties
-                and other health complications.
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div>
+
+                <p class="label">
+                    BEYOND THE VISIBLE
+                </p>
+
+                <h1>Effects of GBV</h1>
+
+                <p>
+                    Gender-based violence can affect
+                    more than a person's physical safety.
+                    Its consequences can influence
+                    emotional wellbeing, education,
+                    relationships and everyday life.
+                </p>
+
+                <p>
+                    Understanding these effects helps
+                    us recognise why prevention and
+                    support are so important.
+                </p>
+
+            </div>
+
+            <img src="images/effects.png"
+                 class="hero-image"
+                 alt="Distressed teenager receiving
+                 emotional support from friends"
+                 decoding="async"
+                 fetchpriority="high">
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="panel">
+
+            <p class="label">
+                UNDERSTANDING THE IMPACT
             </p>
-        </article>
 
-        <article class="effect-card">
-            <i data-lucide="brain"></i>
-            <h3>Emotional Effects</h3>
+            <h2>The consequences extend beyond violence</h2>
+
             <p>
-                Anxiety, fear, distress and reduced
-                confidence or self-esteem.
+                Gender-based violence can have
+                immediate and long-term consequences.
+                Some effects may be visible, while
+                others can remain unnoticed.
             </p>
-        </article>
 
-        <article class="effect-card">
-            <i data-lucide="users"></i>
-            <h3>Social Effects</h3>
             <p>
-                Isolation, difficulties trusting others
-                and changes in relationships.
+                The impact varies depending on
+                individual circumstances, the nature
+                of the violence and the support
+                available to the person affected.
             </p>
-        </article>
 
-        <article class="effect-card">
-            <i data-lucide="graduation-cap"></i>
-            <h3>Educational Effects</h3>
             <p>
-                Difficulties concentrating, reduced
-                attendance and challenges with learning.
+                No two people experience or respond
+                to violence in exactly the same way.
             </p>
-        </article>
 
-    </section>
+        </section>
 
-    <section class="recovery">
-        <h2>Recovery and Support</h2>
+
+        <!-- DIFFERENT EFFECTS -->
+
+        <div class="center">
+
+            <p class="label">
+                DIFFERENT DIMENSIONS OF HARM
+            </p>
+
+            <h2>How can GBV affect someone's life?</h2>
+
+        </div>
+
+        <div class="grid">
+
+
+            <!-- PHYSICAL EFFECTS -->
+
+            <article class="card">
+
+                <div class="icon-container">
+
+                    <i data-lucide="heart-pulse"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <h3>Physical health</h3>
+
+                <p>
+                    Physical violence may cause
+                    injuries, pain and other health
+                    complications.
+                </p>
+
+                <p>
+                    Ongoing stress can also contribute
+                    to headaches, tiredness and
+                    sleeping difficulties.
+                </p>
+
+                <p class="example">
+
+                    <strong>Example:</strong>
+
+                    A teenager experiencing violence
+                    may struggle to participate in
+                    sports or everyday activities.
+
+                </p>
+
+            </article>
+
+
+            <!-- PSYCHOLOGICAL EFFECTS -->
+
+            <article class="card">
+
+                <div class="icon-container">
+
+                    <i data-lucide="brain"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <h3>Psychological and emotional wellbeing</h3>
+
+                <p>
+                    GBV can contribute to anxiety,
+                    fear, depression, emotional
+                    distress and reduced self-esteem.
+                </p>
+
+                <p>
+                    Repeated humiliation or manipulation
+                    may cause someone to question
+                    their own judgement.
+                </p>
+
+                <p class="example">
+
+                    <strong>Example:</strong>
+
+                    A person who is repeatedly insulted
+                    may become less confident and
+                    reluctant to express their opinions.
+
+                </p>
+
+            </article>
+
+
+            <!-- EDUCATIONAL EFFECTS -->
+
+            <article class="card">
+
+                <div class="icon-container">
+
+                    <i data-lucide="graduation-cap"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <h3>Education</h3>
+
+                <p>
+                    Fear and emotional distress
+                    can affect concentration,
+                    motivation and school attendance.
+                </p>
+
+                <p>
+                    Some students may avoid particular
+                    lessons, activities or environments
+                    where they feel unsafe.
+                </p>
+
+                <p class="example">
+
+                    <strong>Example:</strong>
+
+                    A student experiencing harassment
+                    may begin missing school or
+                    struggle to complete assignments.
+
+                </p>
+
+            </article>
+
+
+            <!-- SOCIAL EFFECTS -->
+
+            <article class="card">
+
+                <div class="icon-container">
+
+                    <i data-lucide="users"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <h3>Social relationships</h3>
+
+                <p>
+                    Controlling behaviour and isolation
+                    can affect friendships, family
+                    relationships and social participation.
+                </p>
+
+                <p>
+                    Someone may withdraw from others
+                    because of fear, embarrassment
+                    or a reduced sense of trust.
+                </p>
+
+                <p class="example">
+
+                    <strong>Example:</strong>
+
+                    A teenager may stop attending
+                    social activities because their
+                    partner controls who they meet.
+
+                </p>
+
+            </article>
+
+
+            <!-- ECONOMIC EFFECTS -->
+
+            <article class="card">
+
+                <div class="icon-container">
+
+                    <i data-lucide="wallet"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <h3>Economic independence</h3>
+
+                <p>
+                    Economic abuse can restrict access
+                    to money, education, employment
+                    and essential resources.
+                </p>
+
+                <p>
+                    These restrictions may increase
+                    financial dependence and reduce
+                    future opportunities.
+                </p>
+
+                <p class="example">
+
+                    <strong>Example:</strong>
+
+                    Preventing someone from continuing
+                    their education may limit their
+                    future career choices.
+
+                </p>
+
+            </article>
+
+
+            <!-- DIGITAL EFFECTS -->
+
+            <article class="card">
+
+                <div class="icon-container">
+
+                    <i data-lucide="smartphone"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <h3>Digital wellbeing</h3>
+
+                <p>
+                    Online harassment can create
+                    fear, emotional distress and
+                    a loss of privacy.
+                </p>
+
+                <p>
+                    Harmful messages may continue
+                    outside school hours, making
+                    it difficult to feel safe.
+                </p>
+
+                <p class="example">
+
+                    <strong>Example:</strong>
+
+                    Someone receiving threatening
+                    messages may avoid social media
+                    or become anxious when receiving
+                    notifications.
+
+                </p>
+
+            </article>
+
+        </div>
+
+
+        <!-- PSYCHOLOGICAL EFFECTS -->
+
+        <section class="split">
+
+            <div>
+
+                <p class="label">
+                    THE INVISIBLE CONSEQUENCES
+                </p>
+
+                <h2>When the effects cannot be seen</h2>
+
+                <p class="notice">
+                    Content notice: illustration
+                    depicting psychological intimidation.
+                </p>
+
+                <p>
+                    Psychological abuse may leave
+                    no visible injuries, but its
+                    consequences can still be serious.
+                </p>
+
+                <p>
+                    Repeated threats, manipulation
+                    and humiliation can affect
+                    someone's confidence, identity
+                    and sense of safety.
+                </p>
+
+                <p>
+                    A person may appear fine to others
+                    while experiencing significant
+                    emotional distress.
+                </p>
+
+                <p>
+                    This is why it is important
+                    to listen without making assumptions.
+                </p>
+
+            </div>
+
+            <img src="images/psychological-abuse.png"
+                 class="content-image"
+                 alt="Illustration symbolising fear
+                 and psychological intimidation"
+                 loading="lazy"
+                 decoding="async">
+
+        </section>
+
+
+        <!-- FICTIONAL CASE STUDY -->
+
+        <section class="case-study">
+
+            <p class="label">
+                CONNECTING THE CONSEQUENCES
+            </p>
+
+            <h2>One experience, multiple effects</h2>
+
+            <p>
+
+                <strong>Fictional scenario:</strong>
+
+                A 16-year-old student experiences
+                repeated gender-based harassment
+                through social media. The messages
+                make them feel anxious and unsafe.
+
+            </p>
+
+            <p>
+                Over time, they struggle to sleep,
+                find it difficult to concentrate
+                in lessons and begin avoiding
+                social activities.
+            </p>
+
+            <div class="impact-chain">
+
+                <article class="impact-step">
+
+                    <i data-lucide="smartphone"
+                       aria-hidden="true"></i>
+
+                    <h3>Digital harassment</h3>
+
+                    <p>
+                        Repeated harmful messages.
+                    </p>
+
+                </article>
+
+                <article class="impact-step">
+
+                    <i data-lucide="brain"
+                       aria-hidden="true"></i>
+
+                    <h3>Emotional distress</h3>
+
+                    <p>
+                        Anxiety and fear.
+                    </p>
+
+                </article>
+
+                <article class="impact-step">
+
+                    <i data-lucide="moon"
+                       aria-hidden="true"></i>
+
+                    <h3>Physical wellbeing</h3>
+
+                    <p>
+                        Difficulty sleeping and tiredness.
+                    </p>
+
+                </article>
+
+                <article class="impact-step">
+
+                    <i data-lucide="school"
+                       aria-hidden="true"></i>
+
+                    <h3>Educational impact</h3>
+
+                    <p>
+                        Reduced concentration and participation.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <p>
+                This scenario demonstrates how
+                different consequences of GBV
+                can overlap and influence one another.
+                Not everyone will experience these effects.
+            </p>
+
+        </section>
+
+
+        <!-- RECOVERY AND SUPPORT -->
+
+        <section class="recovery">
+
+            <p class="label">
+                LOOKING TOWARDS RECOVERY
+            </p>
+
+            <h2>Recovery is possible</h2>
+
+            <p>
+                Experiencing GBV does not define
+                a person's identity or future.
+                Appropriate support can help people
+                rebuild confidence, safety and wellbeing.
+            </p>
+
+            <p>
+                Helpful forms of support may include:
+            </p>
+
+            <ul>
+
+                <li>
+                    Speaking to a trusted adult.
+                </li>
+
+                <li>
+                    Accessing qualified professional support.
+                </li>
+
+                <li>
+                    Receiving appropriate medical care.
+                </li>
+
+                <li>
+                    Rebuilding supportive relationships.
+                </li>
+
+                <li>
+                    Creating safer environments.
+                </li>
+
+            </ul>
+
+            <p>
+                Recovery is different for everyone
+                and does not follow a fixed timeline.
+            </p>
+
+        </section>
+
+
+        <!-- FURTHER READING -->
+
+        <section class="panel">
+
+            <h2>Further reading</h2>
+
+            <p>
+                <a href="https://www.who.int/news-room/fact-sheets/detail/violence-against-women"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    World Health Organization:
+                    Violence against women
+                </a>
+            </p>
+
+            <p>
+                <a href="https://www.unwomen.org/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    UN Women
+                </a>
+            </p>
+
+        </section>
+
+
+        <!-- NEXT PAGE -->
+
+        <section class="banner">
+
+            <h2>You do not have to face it alone.</h2>
+
+            <p>
+                Explore trusted resources and
+                discover how to support yourself
+                or someone else.
+            </p>
+
+            <a href="help.html" class="button">
+                Find Support →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>Awareness begins with understanding.</h2>
+
+        <a href="index.html">Home</a>
+
+        <a href="understanding.html">Understanding</a>
+
+        <a href="recognising.html">Recognising</a>
+
+        <a href="effects.html">Effects</a>
+
+        <a href="help.html">Get Help</a>
 
         <p>
-            Access to trusted support, professional
-            services and safe environments can help
-            people recover and rebuild their confidence.
+            GBV Awareness | Year 11 Personal Project 2026
         </p>
 
-        <a href="help.html" class="support-link">
-            Find Support →
-        </a>
-    </section>
+        <p>
+            Educational information, not a substitute
+            for professional support.
+        </p>
 
-</main>
+    </footer>
 
-<footer>
-    Everyone deserves safety and respect.
-</footer>
 
-<script>
-    if (window.lucide) {
-        lucide.createIcons();
-    }
-</script>
+    <script>
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+    </script>
 
 </body>
+
 </html>
