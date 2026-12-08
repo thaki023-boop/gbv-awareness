@@ -11,12 +11,12 @@
 
     <title>GBV Awareness | Home</title>
 
-    <!-- Google Fonts -->
+    <!-- GOOGLE FONTS -->
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800&display=swap"
           rel="stylesheet">
 
-    <!-- Lucide Icons -->
+    <!-- LUCIDE ICONS -->
 
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -31,6 +31,9 @@
             --orange: #F6A65B;
             --white: #FFFFFF;
             --text: #333333;
+            --peach: #FCE4CB;
+            --light-purple: #E8D9F3;
+            --light-orange: #FFF3E7;
         }
 
         * {
@@ -48,6 +51,11 @@
         h1, h2, h3 {
             font-family: 'Poppins', Arial, sans-serif;
             color: var(--purple);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
         }
 
 
@@ -87,11 +95,20 @@
         }
 
         .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
             color: white;
             font-size: 14px;
             font-weight: 500;
             text-decoration: none;
             transition: color 0.3s ease;
+        }
+
+        .nav-links a svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
         }
 
         .nav-links a:hover {
@@ -109,6 +126,7 @@
             padding: 10px 18px;
             border-radius: 8px;
             font-weight: bold;
+            transition: background-color 0.3s ease;
         }
 
         .nav-links .help-link:hover {
@@ -180,6 +198,7 @@
             width: 100%;
             max-width: 600px;
             height: auto;
+            object-fit: contain;
             display: block;
             margin: auto;
         }
@@ -226,7 +245,7 @@
         }
 
         .secondary-button:hover {
-            background-color: #E8D9F3;
+            background-color: var(--light-purple);
             transform: translateY(-3px);
         }
 
@@ -266,8 +285,6 @@
             padding: 50px 30px;
             text-align: center;
             margin: 25px 0;
-            position: relative;
-            overflow: hidden;
         }
 
         .awareness-banner .section-label {
@@ -308,6 +325,55 @@
             border-radius: 25px;
             padding: 8px 18px;
             font-size: 14px;
+        }
+
+
+        /* GBV STATISTICS */
+
+        .statistics {
+            background-color: white;
+            border-radius: 20px;
+            padding: 45px;
+            margin: 35px 0;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center;
+            gap: 40px;
+            border-left: 6px solid var(--purple);
+        }
+
+        .statistics h2 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin: 10px 0;
+        }
+
+        .stat-number {
+            color: var(--purple);
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .pictogram {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            display: block;
+            margin: auto;
+        }
+
+        .statistics a {
+            color: var(--purple);
+            font-size: 13px;
+            text-decoration: underline;
+        }
+
+        .statistics-caption {
+            font-size: 13px;
+            text-align: center;
+            color: #555555;
         }
 
 
@@ -359,7 +425,7 @@
         }
 
         .orange-icon {
-            background-color: #FCE4CB;
+            background-color: var(--peach);
         }
 
         .awareness-card h3 {
@@ -401,6 +467,20 @@
             border-top: 4px solid var(--purple);
         }
 
+        .everyday-card:nth-child(2) {
+            background-color: var(--peach);
+            border-top-color: #D98230;
+        }
+
+        .everyday-card:nth-child(3) {
+            background-color: var(--light-purple);
+        }
+
+        .everyday-card:nth-child(4) {
+            background-color: var(--light-orange);
+            border-top-color: #D98230;
+        }
+
         .everyday-card svg {
             width: 35px;
             height: 35px;
@@ -427,8 +507,7 @@
 
         .explore-grid {
             display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 25px;
             margin-top: 35px;
         }
@@ -438,15 +517,20 @@
             flex-direction: column;
             background-color: white;
             border-radius: 16px;
-            padding: 30px 25px;
+            padding: 25px 20px;
             text-decoration: none;
             color: var(--text);
             text-align: left;
             box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--purple);
 
             transition:
                 transform 0.3s ease,
                 box-shadow 0.3s ease;
+        }
+
+        .explore-card:nth-child(even) {
+            border-top-color: var(--orange);
         }
 
         .explore-card:hover {
@@ -454,14 +538,31 @@
             box-shadow: 0 10px 25px rgba(0,0,0,0.12);
         }
 
+
+        /* NEW: EXPLORE CARD ILLUSTRATIONS */
+
+        .card-image {
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
         .explore-card svg {
-            width: 38px;
-            height: 38px;
+            width: 32px;
+            height: 32px;
             color: var(--purple);
         }
 
         .explore-card h3 {
-            font-size: 20px;
+            font-size: 19px;
+            margin: 15px 0 5px;
+        }
+
+        .explore-card p {
+            font-size: 15px;
         }
 
         .explore-card span {
@@ -472,7 +573,7 @@
         }
 
 
-        /* MYTH OR FACT SECTION */
+        /* INTERACTIVE MYTH OR FACT */
 
         .myth-section {
             text-align: center;
@@ -484,6 +585,7 @@
             grid-template-columns: repeat(2, 1fr);
             gap: 25px;
             margin-top: 30px;
+            align-items: start;
         }
 
         .myth-card {
@@ -491,16 +593,23 @@
             border-radius: 15px;
             padding: 25px;
             text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
         }
 
         .myth-label {
             display: inline-block;
-            background-color: #FCE4CB;
+            background-color: var(--peach);
             color: #6B3500;
             padding: 5px 14px;
             border-radius: 20px;
             font-size: 13px;
             font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .true-label {
+            background-color: #E2F0E5;
+            color: #245C32;
         }
 
         .myth-statement {
@@ -520,15 +629,42 @@
             color: var(--purple);
         }
 
+        .fact p {
+            margin-bottom: 0;
+        }
+
+        .myth-card details {
+            margin-top: 15px;
+        }
+
+        .myth-card summary {
+            background-color: var(--lavender);
+            color: var(--purple);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .myth-card summary:hover {
+            background-color: var(--light-purple);
+        }
+
+        .myth-card details[open] summary {
+            margin-bottom: 15px;
+        }
+
 
         /* QUIZ BANNER */
 
         .quiz-banner {
-            background-color: var(--orange);
+            background-color: var(--peach);
             text-align: center;
             padding: 45px 25px;
             border-radius: 20px;
             margin: 30px 0;
+            border: 2px solid var(--orange);
         }
 
         .quiz-banner h2 {
@@ -543,6 +679,45 @@
 
         .quiz-banner .primary-button {
             margin-top: 15px;
+        }
+
+        .quiz-icon {
+            width: 45px;
+            height: 45px;
+            color: var(--purple);
+        }
+
+
+        /* NEW: SUPPORT SECTION WITH ILLUSTRATION */
+
+        .support-banner {
+            background-color: white;
+            border: 2px solid var(--soft-purple);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .support-banner h2 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin: 10px 0;
+        }
+
+        .support-banner p {
+            margin-bottom: 20px;
+        }
+
+        .support-image {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: auto;
         }
 
 
@@ -588,17 +763,45 @@
             margin: 20px 0;
         }
 
+        .footer-resources {
+            border-top: 1px solid #D6AEDF;
+            max-width: 900px;
+            margin: 25px auto;
+            padding-top: 15px;
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: #F5EEFA;
+        }
+
 
         /* ACCESSIBILITY */
 
-        a:focus-visible {
+        a:focus-visible,
+        summary:focus-visible {
             outline: 3px solid var(--purple);
             outline-offset: 5px;
         }
 
         nav a:focus-visible,
         footer a:focus-visible {
-            outline-color: var(--orange);
+            outline-color: white;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 15px;
+            background-color: white;
+            color: var(--purple);
+            padding: 12px 18px;
+            border-radius: 8px;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 10px;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -616,7 +819,21 @@
         }
 
 
-        /* RESPONSIVE DESIGN */
+        /* RESPONSIVE DESIGN: TABLETS */
+
+        @media (max-width: 1100px) {
+
+            .explore-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card-image {
+                height: 220px;
+            }
+        }
+
+
+        /* RESPONSIVE DESIGN: SMALL SCREENS */
 
         @media (max-width: 800px) {
 
@@ -647,6 +864,19 @@
                 grid-template-columns: 1fr;
             }
 
+            .statistics {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 30px 20px;
+                gap: 20px;
+                border-left: none;
+                border-top: 6px solid var(--purple);
+            }
+
+            .pictogram {
+                max-width: 280px;
+            }
+
             nav {
                 justify-content: center;
             }
@@ -658,7 +888,23 @@
             .everyday-section {
                 padding: 25px;
             }
+
+            .support-banner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .support-image {
+                max-width: 320px;
+            }
+
+            .card-image {
+                height: 180px;
+            }
         }
+
+
+        /* RESPONSIVE DESIGN: MOBILE PHONES */
 
         @media (max-width: 480px) {
 
@@ -670,6 +916,10 @@
                 gap: 12px;
             }
 
+            .nav-links a {
+                font-size: 12px;
+            }
+
             .hero-buttons {
                 flex-direction: column;
             }
@@ -678,8 +928,28 @@
                 font-size: 2.3rem;
             }
 
+            .hero-subtitle {
+                font-size: 20px;
+            }
+
+            .intro {
+                font-size: 16px;
+            }
+
             .awareness-banner {
                 padding: 35px 20px;
+            }
+
+            .explore-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-image {
+                height: 220px;
+            }
+
+            .support-banner {
+                padding: 25px;
             }
         }
 
@@ -689,6 +959,13 @@
 
 
 <body>
+
+    <!-- ACCESSIBILITY -->
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
 
     <!-- NAVIGATION BAR -->
 
@@ -719,22 +996,49 @@
         <div class="nav-links">
 
             <a href="index.html"
-               aria-current="page">Home</a>
+               aria-current="page">
+
+                <i data-lucide="house"
+                   aria-hidden="true"></i>
+
+                Home
+
+            </a>
 
             <a href="understanding.html">
+
+                <i data-lucide="book-open"
+                   aria-hidden="true"></i>
+
                 Understanding
+
             </a>
 
             <a href="recognising.html">
+
+                <i data-lucide="eye"
+                   aria-hidden="true"></i>
+
                 Recognising
+
             </a>
 
             <a href="effects.html">
+
+                <i data-lucide="heart-pulse"
+                   aria-hidden="true"></i>
+
                 Effects
+
             </a>
 
             <a href="help.html" class="help-link">
+
+                <i data-lucide="info"
+                   aria-hidden="true"></i>
+
                 Get Help
+
             </a>
 
         </div>
@@ -742,7 +1046,8 @@
     </nav>
 
 
-    <main>
+    <main id="main-content">
+
 
         <!-- HERO SECTION -->
 
@@ -802,8 +1107,12 @@
 
             </div>
 
+            <!-- HOMEPAGE ILLUSTRATION -->
+
             <img src="images/gbv-hero.webp"
                  class="hero-image"
+                 decoding="async"
+                 fetchpriority="high"
                  alt="Five diverse young people standing
                  together in solidarity and supporting
                  gender equality">
@@ -820,7 +1129,9 @@
                aria-hidden="true"></i>
 
             <p class="section-label">
+
                 BEYOND THE STEREOTYPES
+
             </p>
 
             <h2>
@@ -833,8 +1144,9 @@
 
                 Gender-based violence is not limited
                 to physical harm. It can also involve
-                intimidation, discrimination, harassment,
-                coercion and controlling behaviour.
+                intimidation, harassment, coercion
+                and controlling behaviour linked to
+                gender inequality.
 
             </p>
 
@@ -855,13 +1167,140 @@
         </section>
 
 
+        <!-- GBV STATISTICAL INFOGRAPHIC -->
+
+        <section class="statistics">
+
+            <div class="statistics-text">
+
+                <p class="section-label">
+
+                    THE REALITY OF GBV
+
+                </p>
+
+                <h2>
+
+                    Behind every number is a person.
+
+                </h2>
+
+                <p class="stat-number">
+
+                    Nearly 1 in 3
+
+                </p>
+
+                <p>
+
+                    women aged 15 and older worldwide
+                    have experienced physical or sexual
+                    intimate partner violence,
+                    non-partner sexual violence,
+                    or both, during their lifetime.
+
+                </p>
+
+                <p>
+
+                    This statistic highlights the scale
+                    of violence against women and the
+                    importance of education, prevention
+                    and awareness.
+
+                </p>
+
+                <a href="https://www.who.int/news-room/fact-sheets/detail/violence-against-women"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Source: World Health Organization
+
+                </a>
+
+            </div>
+
+            <div class="statistics-visual">
+
+                <svg viewBox="0 0 300 150"
+                     class="pictogram"
+                     aria-hidden="true">
+
+                    <defs>
+
+                        <g id="person">
+
+                            <circle cx="50"
+                                    cy="20"
+                                    r="15"/>
+
+                            <rect x="30"
+                                  y="40"
+                                  width="40"
+                                  height="50"
+                                  rx="10"/>
+
+                            <rect x="17"
+                                  y="43"
+                                  width="10"
+                                  height="45"
+                                  rx="5"/>
+
+                            <rect x="73"
+                                  y="43"
+                                  width="10"
+                                  height="45"
+                                  rx="5"/>
+
+                            <rect x="31"
+                                  y="85"
+                                  width="17"
+                                  height="50"
+                                  rx="6"/>
+
+                            <rect x="52"
+                                  y="85"
+                                  width="17"
+                                  height="50"
+                                  rx="6"/>
+
+                        </g>
+
+                    </defs>
+
+                    <use href="#person"
+                         fill="#F6A65B"/>
+
+                    <use href="#person"
+                         x="100"
+                         fill="#B89BD9"/>
+
+                    <use href="#person"
+                         x="200"
+                         fill="#B89BD9"/>
+
+                </svg>
+
+                <p class="statistics-caption">
+
+                    Approximately one in three women.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
         <!-- WHY AWARENESS MATTERS -->
 
         <section class="why-awareness"
                  id="why-awareness">
 
             <p class="section-label">
+
                 WHY AWARENESS MATTERS
+
             </p>
 
             <h2 class="section-heading">
@@ -962,7 +1401,9 @@
             <div class="everyday-heading">
 
                 <p class="section-label">
+
                     CLOSER THAN YOU THINK
+
                 </p>
 
                 <h2 class="section-heading">
@@ -1060,12 +1501,14 @@
         </section>
 
 
-        <!-- EXPLORE THE WEBSITE -->
+        <!-- UPDATED: ILLUSTRATED EXPLORE CARDS -->
 
         <section class="explore">
 
             <p class="section-label">
+
                 EXPLORE AND DISCOVER
+
             </p>
 
             <h2 class="section-heading">
@@ -1085,8 +1528,17 @@
             <div class="explore-grid">
 
 
+                <!-- UNDERSTANDING GBV -->
+
                 <a href="understanding.html"
                    class="explore-card">
+
+                    <img src="images/understanding.png"
+                         class="card-image"
+                         alt="Young people learning together
+                         around an awareness book"
+                         loading="lazy"
+                         decoding="async">
 
                     <i data-lucide="book-open"
                        aria-hidden="true"></i>
@@ -1106,8 +1558,17 @@
                 </a>
 
 
+                <!-- RECOGNISING GBV -->
+
                 <a href="recognising.html"
                    class="explore-card">
+
+                    <img src="images/recognising.png"
+                         class="card-image"
+                         alt="Young person establishing
+                         personal boundaries"
+                         loading="lazy"
+                         decoding="async">
 
                     <i data-lucide="eye"
                        aria-hidden="true"></i>
@@ -1127,8 +1588,17 @@
                 </a>
 
 
+                <!-- EFFECTS OF GBV -->
+
                 <a href="effects.html"
                    class="explore-card">
+
+                    <img src="images/effects.png"
+                         class="card-image"
+                         alt="Distressed teenager receiving
+                         emotional support from friends"
+                         loading="lazy"
+                         decoding="async">
 
                     <i data-lucide="heart-pulse"
                        aria-hidden="true"></i>
@@ -1148,8 +1618,17 @@
                 </a>
 
 
+                <!-- SUPPORT AND RESOURCES -->
+
                 <a href="help.html"
                    class="explore-card">
+
+                    <img src="images/solidarity.png"
+                         class="card-image"
+                         alt="Young people wearing awareness
+                         ribbons and standing together"
+                         loading="lazy"
+                         decoding="async">
 
                     <i data-lucide="hand-heart"
                        aria-hidden="true"></i>
@@ -1160,7 +1639,7 @@
 
                         Become familiar with trusted
                         organisations, available resources
-                        and sources of information.
+                        and ways to seek support.
 
                     </p>
 
@@ -1173,12 +1652,14 @@
         </section>
 
 
-        <!-- MYTHS AND FACTS -->
+        <!-- INTERACTIVE MYTH OR FACT -->
 
         <section class="myth-section">
 
             <p class="section-label">
+
                 QUESTION WHAT YOU KNOW
+
             </p>
 
             <h2 class="section-heading">
@@ -1192,14 +1673,17 @@
                 Common misconceptions can prevent people
                 from fully understanding gender-based violence.
 
+                Think about each statement before
+                revealing the answer.
+
             </p>
 
             <div class="myth-grid">
 
 
-                <article class="myth-card">
+                <!-- STATEMENT 1 -->
 
-                    <span class="myth-label">MYTH</span>
+                <article class="myth-card">
 
                     <p class="myth-statement">
 
@@ -1207,26 +1691,79 @@
 
                     </p>
 
-                    <div class="fact">
+                    <details>
 
-                        <strong>FACT</strong>
+                        <summary>Reveal answer</summary>
 
-                        <p>
+                        <span class="myth-label">MYTH</span>
 
-                            GBV can also involve emotional,
-                            sexual, economic and digital
-                            forms of harm.
+                        <div class="fact">
 
-                        </p>
+                            <strong>EXPLANATION</strong>
 
-                    </div>
+                            <p>
+
+                                GBV can also involve emotional,
+                                sexual, economic and digital
+                                forms of harm.
+
+                                The absence of physical injuries
+                                does not mean that a person
+                                is not experiencing violence.
+
+                            </p>
+
+                        </div>
+
+                    </details>
 
                 </article>
 
 
+                <!-- STATEMENT 2 -->
+
                 <article class="myth-card">
 
-                    <span class="myth-label">MYTH</span>
+                    <p class="myth-statement">
+
+                        GBV can affect a person's education.
+
+                    </p>
+
+                    <details>
+
+                        <summary>Reveal answer</summary>
+
+                        <span class="myth-label true-label">
+                            FACT
+                        </span>
+
+                        <div class="fact">
+
+                            <strong>EXPLANATION</strong>
+
+                            <p>
+
+                                Experiencing gender-based violence
+                                can affect concentration,
+                                confidence, school attendance
+                                and academic performance.
+
+                                Its consequences can extend
+                                into many areas of everyday life.
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                </article>
+
+
+                <!-- STATEMENT 3 -->
+
+                <article class="myth-card">
 
                     <p class="myth-statement">
 
@@ -1234,26 +1771,38 @@
 
                     </p>
 
-                    <div class="fact">
+                    <details>
 
-                        <strong>FACT</strong>
+                        <summary>Reveal answer</summary>
 
-                        <p>
+                        <span class="myth-label">MYTH</span>
 
-                            People of any gender can experience
-                            GBV, although women and girls
-                            are disproportionately affected.
+                        <div class="fact">
 
-                        </p>
+                            <strong>EXPLANATION</strong>
 
-                    </div>
+                            <p>
+
+                                People of any gender can experience
+                                GBV, although women and girls
+                                are disproportionately affected.
+
+                                Harmful gender expectations can
+                                also prevent people from
+                                recognising abuse or seeking help.
+
+                            </p>
+
+                        </div>
+
+                    </details>
 
                 </article>
 
 
-                <article class="myth-card">
+                <!-- STATEMENT 4 -->
 
-                    <span class="myth-label">MYTH</span>
+                <article class="myth-card">
 
                     <p class="myth-statement">
 
@@ -1261,27 +1810,80 @@
 
                     </p>
 
-                    <div class="fact">
+                    <details>
 
-                        <strong>FACT</strong>
+                        <summary>Reveal answer</summary>
 
-                        <p>
+                        <span class="myth-label">MYTH</span>
 
-                            Gender-based online harassment
-                            can cause emotional distress
-                            and affect a person's wellbeing
-                            and sense of safety.
+                        <div class="fact">
 
-                        </p>
+                            <strong>EXPLANATION</strong>
 
-                    </div>
+                            <p>
+
+                                Gender-based online harassment
+                                can cause emotional distress
+                                and affect a person's wellbeing
+                                and sense of safety.
+
+                                Its effects can continue even
+                                when the person is offline.
+
+                            </p>
+
+                        </div>
+
+                    </details>
 
                 </article>
 
 
+                <!-- STATEMENT 5 -->
+
                 <article class="myth-card">
 
-                    <span class="myth-label">MYTH</span>
+                    <p class="myth-statement">
+
+                        Respecting personal boundaries is
+                        part of a healthy relationship.
+
+                    </p>
+
+                    <details>
+
+                        <summary>Reveal answer</summary>
+
+                        <span class="myth-label true-label">
+                            FACT
+                        </span>
+
+                        <div class="fact">
+
+                            <strong>EXPLANATION</strong>
+
+                            <p>
+
+                                Healthy relationships involve
+                                mutual respect, trust, consent
+                                and personal independence.
+
+                                Nobody should be pressured
+                                into doing something that
+                                makes them uncomfortable.
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                </article>
+
+
+                <!-- STATEMENT 6 -->
+
+                <article class="myth-card">
 
                     <p class="myth-statement">
 
@@ -1289,19 +1891,30 @@
 
                     </p>
 
-                    <div class="fact">
+                    <details>
 
-                        <strong>FACT</strong>
+                        <summary>Reveal answer</summary>
 
-                        <p>
+                        <span class="myth-label">MYTH</span>
 
-                            GBV can occur in schools,
-                            workplaces, public spaces,
-                            homes and online environments.
+                        <div class="fact">
 
-                        </p>
+                            <strong>EXPLANATION</strong>
 
-                    </div>
+                            <p>
+
+                                GBV can occur in schools,
+                                workplaces, public spaces,
+                                homes and online environments.
+
+                                It is not limited to
+                                intimate relationships.
+
+                            </p>
+
+                        </div>
+
+                    </details>
 
                 </article>
 
@@ -1313,6 +1926,10 @@
         <!-- QUIZ BANNER -->
 
         <section class="quiz-banner">
+
+            <i data-lucide="brain"
+               class="quiz-icon"
+               aria-hidden="true"></i>
 
             <p class="section-label">
 
@@ -1347,12 +1964,76 @@
         </section>
 
 
+        <!-- UPDATED: SUPPORT SECTION -->
+
+        <section class="support-banner">
+
+            <div class="support-text">
+
+                <p class="section-label">
+
+                    SUPPORT IS AVAILABLE
+
+                </p>
+
+                <h2>
+
+                    You do not have to face it alone.
+
+                </h2>
+
+                <p>
+
+                    Everyone deserves to feel safe,
+                    respected and heard.
+
+                    If you are concerned about yourself
+                    or someone else, consider speaking
+                    to a trusted adult or contacting
+                    an appropriate support service.
+
+                </p>
+
+                <p>
+
+                    Seeking support is not a sign
+                    of weakness. Everyone has the
+                    right to safety and respect.
+
+                </p>
+
+                <a href="help.html"
+                   class="primary-button">
+
+                    <i data-lucide="hand-heart"
+                       aria-hidden="true"></i>
+
+                    Find Support
+
+                </a>
+
+            </div>
+
+            <!-- SUPPORT ILLUSTRATION -->
+
+            <img src="images/solidarity.png"
+                 class="support-image"
+                 alt="Young people standing together
+                 in solidarity against gender-based violence"
+                 loading="lazy"
+                 decoding="async">
+
+        </section>
+
+
         <!-- ABOUT THE PROJECT -->
 
         <section class="about-project">
 
             <p class="section-label">
+
                 ABOUT THIS WEBSITE
+
             </p>
 
             <h2>Created for young people.</h2>
@@ -1368,6 +2049,16 @@
                 age-appropriate educational information
                 and encourage a deeper understanding
                 of the issue.
+
+            </p>
+
+            <p>
+
+                By combining educational information,
+                visual design and interactive learning,
+                this website aims to challenge misconceptions
+                and encourage young people to recognise
+                harmful behaviour.
 
             </p>
 
@@ -1402,30 +2093,78 @@
 
         <div class="footer-links">
 
+            <a href="index.html">
+
+                Home
+
+            </a>
+
             <a href="understanding.html">
+
                 Learn about GBV
+
             </a>
 
             <a href="recognising.html">
+
                 Recognise GBV
+
+            </a>
+
+            <a href="effects.html">
+
+                Effects of GBV
+
             </a>
 
             <a href="help.html">
+
                 Support and Resources
+
             </a>
 
         </div>
 
-        <p>
+        <div class="footer-resources">
 
-            GBV Awareness | Year 11 Personal Project
+            <p>
+
+                Further reading and educational resources
+
+            </p>
+
+            <div class="footer-links">
+
+                <a href="https://www.who.int/news-room/fact-sheets/detail/violence-against-women"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    World Health Organization
+
+                </a>
+
+                <a href="https://www.unwomen.org/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    UN Women
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <p class="copyright">
+
+            GBV Awareness | Year 11 Personal Project 2026
 
         </p>
 
     </footer>
 
 
-    <!-- ACTIVATE ICONS -->
+    <!-- ACTIVATE LUCIDE ICONS -->
 
     <script>
 
