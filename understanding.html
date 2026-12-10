@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,11 +12,7 @@
 :root {
     --purple: #800080;
     --lavender: #F5EEFA;
-    --soft-purple: #B89BD9;
     --orange: #F6A65B;
-    --peach: #FFF3E7;
-    --white: #FFFFFF;
-    --text: #333333;
 }
 
 * { box-sizing: border-box; }
@@ -25,23 +20,20 @@
 body {
     margin: 0;
     background: var(--lavender);
-    color: var(--text);
     font-family: Inter, Arial, sans-serif;
+    color: #333;
     line-height: 1.7;
 }
 
 h1, h2, h3 {
-    font-family: Poppins, sans-serif;
+    font-family: Poppins, Arial, sans-serif;
     color: var(--purple);
-    line-height: 1.25;
+    line-height: 1.3;
 }
-
-h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
-h2 { font-size: 2rem; }
 
 nav {
     background: var(--purple);
-    padding: 18px 5%;
+    padding: 20px 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -51,18 +43,21 @@ nav {
 
 .logo {
     color: white;
-    font-size: 23px;
-    font-weight: 700;
+    font-weight: bold;
+    font-size: 22px;
     display: flex;
     align-items: center;
     gap: 12px;
+    text-decoration: none;
 }
+
+.logo svg { width: 32px; height: 40px; }
 
 .nav-links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 20px;
+    gap: 22px;
 }
 
 .nav-links a {
@@ -74,9 +69,13 @@ nav {
     gap: 6px;
 }
 
-.nav-links svg { width: 17px; }
+.nav-links svg { width: 18px; height: 18px; }
+
 .nav-links a:hover { color: var(--orange); }
-.nav-links .active { border-bottom: 2px solid white; }
+
+.nav-links .active {
+    border-bottom: 2px solid white;
+}
 
 .nav-links .help-link {
     background: var(--orange);
@@ -91,65 +90,70 @@ main {
     padding: 30px;
 }
 
-section { margin: 40px 0; }
-
-.hero {
+.hero, .split {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.1fr 1fr;
     align-items: center;
     gap: 40px;
-    padding: 35px 0;
+    padding: 45px 0;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem,5vw,4rem);
+    font-weight: 800;
 }
 
 .hero-image {
     width: 100%;
+    max-width: 550px;
     height: auto;
     object-fit: contain;
+    margin: auto;
 }
 
-.eyebrow {
+.label {
     color: var(--purple);
     font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 3px;
-}
-
-.subtitle {
-    color: var(--purple);
-    font-size: 21px;
-    font-weight: 600;
+    letter-spacing: 2px;
+    font-weight: bold;
 }
 
 .panel {
     background: white;
-    padding: 35px;
-    border-radius: 18px;
     border-left: 5px solid var(--purple);
+    border-radius: 18px;
+    padding: 35px;
+    margin: 30px 0;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+    margin: 25px 0;
 }
 
 .card {
     background: white;
-    padding: 26px;
+    padding: 25px;
     border-radius: 16px;
-    box-shadow: 0 4px 15px #8000800D;
+    border-top: 4px solid var(--purple);
 }
 
-.card-image {
+.card:nth-child(even) {
+    border-color: var(--orange);
+}
+
+.card img {
     width: 100%;
     height: 190px;
     object-fit: contain;
 }
 
-.card-icon {
+.card svg {
+    width: 35px;
+    height: 35px;
     color: var(--purple);
-    width: 42px;
-    height: 42px;
 }
 
 .example {
@@ -159,25 +163,26 @@ section { margin: 40px 0; }
     font-size: 14px;
 }
 
-.banner {
-    background: var(--purple);
-    color: white;
-    text-align: center;
-    padding: 45px 30px;
-    border-radius: 18px;
-}
-
-.banner h2 { color: white; }
-
 .button {
     display: inline-block;
     background: var(--purple);
     color: white;
-    padding: 13px 23px;
-    text-decoration: none;
+    padding: 12px 22px;
     border-radius: 8px;
-    font-weight: 600;
+    text-decoration: none;
+    font-weight: bold;
 }
+
+.banner {
+    background: var(--purple);
+    color: white;
+    padding: 40px;
+    border-radius: 18px;
+    text-align: center;
+    margin: 35px 0;
+}
+
+.banner h2 { color: white; }
 
 .banner .button {
     background: var(--orange);
@@ -186,28 +191,33 @@ section { margin: 40px 0; }
 
 a { color: var(--purple); }
 
-footer {
-    background: var(--purple);
-    color: white;
-    padding: 35px;
-    text-align: center;
-}
-
-footer a { color: white; }
-
-:focus-visible {
-    outline: 3px solid #D47B25;
+a:focus-visible {
+    outline: 3px solid #A05AB0;
     outline-offset: 4px;
 }
 
-@media (max-width: 800px) {
-    .hero { grid-template-columns: 1fr; }
-    .grid { grid-template-columns: repeat(2, 1fr); }
-    nav { justify-content: center; }
-    .nav-links { justify-content: center; }
+footer {
+    background: var(--purple);
+    color: white;
+    text-align: center;
+    padding: 35px;
 }
 
-@media (max-width: 500px) {
+@media(max-width:800px) {
+    .hero,.split {
+        grid-template-columns: 1fr;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    nav,.nav-links {
+        justify-content: center;
+    }
+}
+
+@media(max-width:480px) {
     main { padding: 20px; }
     .grid { grid-template-columns: 1fr; }
     .panel { padding: 22px; }
@@ -217,223 +227,342 @@ footer a { color: white; }
 
 <body>
 
-<nav aria-label="Main navigation">
-    <div class="logo">
-        <svg width="28" height="34" viewBox="0 0 100 120"
-             aria-hidden="true">
-            <path fill="white"
-              d="M30 57 C-2 0 102 -8 70 57 L27 115
-                 L10 97 L60 35 C72 12 28 12 40 35
-                 L90 97 L70 115 Z"/>
-        </svg>
-        GBV Awareness
-    </div>
+<nav>
 
-    <div class="nav-links">
-        <a href="index.html"><i data-lucide="house"></i>Home</a>
-        <a href="understanding.html" class="active"
-           aria-current="page"><i data-lucide="book-open"></i>Understanding</a>
-        <a href="recognising.html"><i data-lucide="eye"></i>Recognising</a>
-        <a href="effects.html"><i data-lucide="heart-pulse"></i>Effects</a>
-        <a href="help.html" class="help-link"><i data-lucide="info"></i>Get Help</a>
-    </div>
+<a class="logo" href="index.html">
+    <svg viewBox="0 0 100 120" aria-hidden="true">
+        <path fill="white"
+        d="M30 57 C-2 0 102 -8 70 57 L27 115
+        L10 97 L60 35 C72 12 28 12 40 35
+        L90 97 L70 115 Z"/>
+    </svg>
+    GBV Awareness
+</a>
+
+<div class="nav-links">
+
+    <a href="index.html">
+        <i data-lucide="house"></i>Home
+    </a>
+
+    <a href="understanding.html" class="active" aria-current="page">
+        <i data-lucide="book-open"></i>Understanding
+    </a>
+
+    <a href="recognising.html">
+        <i data-lucide="eye"></i>Recognising
+    </a>
+
+    <a href="effects.html">
+        <i data-lucide="heart-pulse"></i>Effects
+    </a>
+
+    <a href="help.html" class="help-link">
+        <i data-lucide="info"></i>Get Help
+    </a>
+
+</div>
 </nav>
 
 <main>
 
 <section class="hero">
-    <div>
-        <p class="eyebrow">KNOWLEDGE CREATES CHANGE</p>
-        <h1>Understanding GBV.</h1>
-        <p class="subtitle">Awareness begins with education.</p>
-        <p>
-            Gender-based violence is not always easy to recognise.
-            Understanding its different forms and causes helps us
-            challenge harmful attitudes and create safer communities.
-        </p>
-        <a class="button" href="#types">Explore the different forms</a>
-    </div>
 
-    <img src="understanding.webp"
-         class="hero-image"
-         alt="Teenagers learning together about gender equality">
+<div>
+    <p class="label">KNOWLEDGE CREATES CHANGE</p>
+
+    <h1>Understanding GBV.</h1>
+
+    <h2>Awareness begins with education.</h2>
+
+    <p>
+        Gender-based violence is not always easy to recognise.
+        Understanding its different forms and causes helps us
+        challenge harmful attitudes and create safer communities.
+    </p>
+
+    <a href="#forms" class="button">
+        Explore the different forms
+    </a>
+</div>
+
+<img src="images/understanding.webp.png"
+     class="hero-image"
+     alt="Teenagers learning together about gender equality">
+
 </section>
 
 <section class="panel">
-    <p class="eyebrow">THE DEFINITION</p>
+
+    <p class="label">THE DEFINITION</p>
+
     <h2>What is gender-based violence?</h2>
+
     <p>
-        Gender-based violence, also known as GBV, refers to harmful
-        acts directed at someone because of their gender or linked
-        to gender inequality and unequal power.
+        Gender-based violence, also known as GBV, refers to
+        harmful acts directed at someone because of their gender,
+        or violence that disproportionately affects people of
+        a particular gender.
     </p>
+
     <p>
-        It can affect people of any gender, although women and girls
-        are disproportionately affected by many forms of GBV.
-        It can happen at home, at school, online, in relationships
-        and in public spaces.
+        It can affect people of any gender, although women
+        and girls are disproportionately affected by many
+        forms of GBV.
     </p>
+
+    <p>
+        It can happen at home, at school, online,
+        in relationships and in public spaces.
+    </p>
+
 </section>
 
-<section id="types">
-    <p class="eyebrow">BEYOND PHYSICAL VIOLENCE</p>
-    <h2>Different forms of GBV</h2>
+<section id="forms">
 
-    <div class="grid">
+<p class="label">BEYOND PHYSICAL VIOLENCE</p>
 
-        <article class="card">
-            <img src="physical-abuse.png"
-                 class="card-image"
-                 alt="Illustration of physical intimidation"
-                 loading="lazy">
-            <h3>Physical violence</h3>
-            <p>Using physical force to hurt, intimidate or control someone.</p>
-            <div class="example">
-                <strong>Example:</strong> Hitting, pushing or physically
-                preventing someone from leaving.
-            </div>
-        </article>
+<h2>Different forms of GBV</h2>
 
-        <article class="card">
-            <img src="emotional-abuse.png"
-                 class="card-image"
-                 alt="Illustration of a person being silenced"
-                 loading="lazy">
-            <h3>Emotional abuse</h3>
-            <p>Behaviour that damages someone's confidence,
-               dignity or emotional wellbeing.</p>
-            <div class="example">
-                <strong>Example:</strong> Repeated insults,
-                humiliation or making someone feel worthless.
-            </div>
-        </article>
+<div class="grid">
 
-        <article class="card">
-            <img src="psychological-abuse.png"
-                 class="card-image"
-                 alt="Illustration of psychological intimidation"
-                 loading="lazy">
-            <h3>Psychological abuse</h3>
-            <p>Using fear, threats or manipulation to control
-               someone's thoughts and behaviour.</p>
-            <div class="example">
-                <strong>Example:</strong> Threatening someone or
-                manipulating them into doubting their experiences.
-            </div>
-        </article>
+<article class="card">
 
-        <article class="card">
-            <i data-lucide="shield-alert" class="card-icon"></i>
-            <h3>Sexual violence</h3>
-            <p>Any sexual act or behaviour imposed on someone
-               without their freely given consent.</p>
-            <div class="example">
-                <strong>Example:</strong> Unwanted sexual touching,
-                sexual harassment or pressure to engage in sexual activity.
-            </div>
-        </article>
+    <img src="images/physical-abuse.png"
+         alt="Illustration of physical intimidation"
+         loading="lazy">
 
-        <article class="card">
-            <i data-lucide="wallet" class="card-icon"></i>
-            <h3>Economic abuse</h3>
-            <p>Controlling someone's access to money, education,
-               employment or essential resources.</p>
-            <div class="example">
-                <strong>Example:</strong> Taking someone's money
-                or preventing them from working to maintain control.
-            </div>
-        </article>
+    <h3>Physical violence</h3>
 
-        <article class="card">
-            <i data-lucide="smartphone" class="card-icon"></i>
-            <h3>Digital violence</h3>
-            <p>Using technology to threaten, harass, monitor
-               or control another person.</p>
-            <div class="example">
-                <strong>Example:</strong> Sending gender-based threats
-                or sharing private images without permission.
-            </div>
-        </article>
+    <p>
+        Using physical force to hurt or control someone.
+    </p>
 
+    <div class="example">
+        <strong>Example:</strong>
+        Hitting, pushing or physically preventing someone
+        from leaving.
     </div>
+
+</article>
+
+<article class="card">
+
+    <img src="images/emotional-abuse.png"
+         alt="Illustration of a person being silenced"
+         loading="lazy">
+
+    <h3>Emotional abuse</h3>
+
+    <p>
+        Behaviour that damages someone's confidence,
+        dignity or emotional wellbeing.
+    </p>
+
+    <div class="example">
+        <strong>Example:</strong>
+        Repeated insults, humiliation or making someone
+        feel worthless.
+    </div>
+
+</article>
+
+<article class="card">
+
+    <img src="images/psychological-abuse.png"
+         alt="Illustration of psychological intimidation"
+         loading="lazy">
+
+    <h3>Psychological abuse</h3>
+
+    <p>
+        Using fear, threats or manipulation to control
+        someone's thoughts and behaviour.
+    </p>
+
+    <div class="example">
+        <strong>Example:</strong>
+        Threatening someone or manipulating them into
+        doubting their experiences.
+    </div>
+
+</article>
+
+<article class="card">
+
+    <i data-lucide="shield-alert"></i>
+
+    <h3>Sexual violence</h3>
+
+    <p>
+        Sexual acts or behaviour imposed on someone
+        without their freely given consent.
+    </p>
+
+    <div class="example">
+        <strong>Example:</strong>
+        Unwanted sexual touching, sexual harassment
+        or pressure to engage in sexual activity.
+    </div>
+
+</article>
+
+<article class="card">
+
+    <i data-lucide="wallet"></i>
+
+    <h3>Economic abuse</h3>
+
+    <p>
+        Controlling someone's access to money,
+        education, employment or essential resources.
+    </p>
+
+    <div class="example">
+        <strong>Example:</strong>
+        Taking someone's money or preventing them
+        from working to maintain control.
+    </div>
+
+</article>
+
+<article class="card">
+
+    <i data-lucide="smartphone"></i>
+
+    <h3>Digital violence</h3>
+
+    <p>
+        Using technology to threaten, harass,
+        monitor or control another person.
+    </p>
+
+    <div class="example">
+        <strong>Example:</strong>
+        Sending gender-based threats or sharing
+        private images without permission.
+    </div>
+
+</article>
+
+</div>
 </section>
 
 <section class="panel">
-    <h2>Why does GBV happen?</h2>
-    <div class="grid">
-        <article>
-            <h3>Gender stereotypes</h3>
-            <p>Harmful expectations about how people should
-               behave based on their gender.</p>
-        </article>
-        <article>
-            <h3>Unequal power</h3>
-            <p>Using authority, money or social influence
-               to control another person.</p>
-        </article>
-        <article>
-            <h3>Normalisation</h3>
-            <p>Accepting harmful behaviour as ordinary,
-               harmless or part of a relationship.</p>
-        </article>
-    </div>
-    <p><strong>These factors can contribute to GBV,
-       but they never justify violence.</strong></p>
+
+<h2>Why does GBV happen?</h2>
+
+<div class="grid">
+
+<div>
+    <h3>Gender stereotypes</h3>
+    <p>
+        Harmful expectations about how people should
+        behave based on their gender.
+    </p>
+</div>
+
+<div>
+    <h3>Unequal power</h3>
+    <p>
+        Using authority, money or social influence
+        to control another person.
+    </p>
+</div>
+
+<div>
+    <h3>Normalisation</h3>
+    <p>
+        Accepting harmful behaviour as ordinary,
+        harmless or part of a relationship.
+    </p>
+</div>
+
+</div>
+
+<strong>
+    These factors can contribute to GBV,
+    but they never justify violence.
+</strong>
+
 </section>
 
-<section class="hero">
-    <img src="gender-equality.png"
-         class="hero-image"
-         alt="Women campaigning for gender equality"
-         loading="lazy">
+<section class="split">
 
-    <div>
-        <p class="eyebrow">CHALLENGING INEQUALITY</p>
-        <h2>Equality is part of the solution.</h2>
-        <p>
-            Challenging harmful stereotypes and promoting equal
-            opportunities can help create a culture where violence
-            is not accepted.
-        </p>
-        <p>
-            Equality means that everyone deserves the same respect,
-            rights and opportunities, regardless of their gender.
-        </p>
-    </div>
+<img src="images/gender-equality.png"
+     class="hero-image"
+     alt="Women campaigning for gender equality"
+     loading="lazy">
+
+<div>
+
+    <p class="label">CHALLENGING INEQUALITY</p>
+
+    <h2>Equality is part of the solution.</h2>
+
+    <p>
+        Challenging harmful stereotypes and promoting
+        equal opportunities can help create a culture
+        where violence is not accepted.
+    </p>
+
+    <p>
+        Equality means that everyone deserves the same
+        respect, rights and opportunities, regardless
+        of their gender.
+    </p>
+
+</div>
+
 </section>
 
-<section class="hero">
-    <div>
-        <p class="eyebrow">EVERY VOICE MATTERS</p>
-        <h2>Young people can create change.</h2>
-        <p>
-            We can challenge sexist jokes, respect boundaries,
-            support people experiencing abuse and encourage
-            others to seek help safely.
-        </p>
-    </div>
-    <img src="empowerment.webp"
-         class="hero-image"
-         alt="Young people standing together for equality"
-         loading="lazy">
+<section class="split">
+
+<div>
+
+    <p class="label">EVERY VOICE MATTERS</p>
+
+    <h2>Young people can create change.</h2>
+
+    <p>
+        We can challenge sexist jokes, respect boundaries,
+        support people experiencing abuse and encourage
+        others to seek help safely.
+    </p>
+
+</div>
+
+<img src="images/empowerment.webp.png"
+     class="hero-image"
+     alt="Young people standing together for equality"
+     loading="lazy">
+
 </section>
 
 <section class="panel">
+
     <h2>Further reading</h2>
+
+    <p><a href="https://www.unwomen.org/">UN Women</a></p>
+
     <p>
-        <a href="https://www.unwomen.org/en"
-           target="_blank" rel="noopener noreferrer">UN Women</a>
+        <a href="https://www.who.int/news-room/fact-sheets/detail/violence-against-women">
+            World Health Organization
+        </a>
     </p>
-    <p>
-        <a href="https://www.who.int/news-room/fact-sheets/detail/violence-against-women"
-           target="_blank" rel="noopener noreferrer">World Health Organization</a>
-    </p>
+
 </section>
 
 <section class="banner">
+
     <h2>Understanding is the first step.</h2>
+
     <p>Learn how to recognise warning signs in everyday situations.</p>
-    <a href="recognising.html" class="button">Recognising GBV →</a>
+
+    <a href="recognising.html" class="button">
+        Recognising GBV →
+    </a>
+
 </section>
 
 </main>
@@ -442,13 +571,10 @@ footer a { color: white; }
     <strong>GBV Awareness</strong>
     <p>Recognise it. Challenge it. Change it.</p>
     <p>Year 11 Personal Project | 2026</p>
-    <a href="help.html">Support and resources</a>
 </footer>
 
 <script>
-if (window.lucide) {
-    lucide.createIcons();
-}
+if(window.lucide) lucide.createIcons();
 </script>
 
 </body>
