@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,12 +12,7 @@
 :root {
     --purple: #800080;
     --lavender: #F5EEFA;
-    --soft-purple: #B89BD9;
     --orange: #F6A65B;
-    --white: #FFFFFF;
-    --text: #333333;
-    --green: #28754A;
-    --red: #A83246;
     --dark: #201D24;
 }
 
@@ -26,24 +20,21 @@
 
 body {
     margin: 0;
-    font-family: Inter, Arial, sans-serif;
     background: var(--lavender);
-    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+    color: #333;
     line-height: 1.7;
 }
 
-h1, h2, h3 {
-    font-family: Poppins, sans-serif;
+h1,h2,h3 {
     color: var(--purple);
-    line-height: 1.25;
+    font-family: Poppins, Arial, sans-serif;
+    line-height: 1.3;
 }
-
-h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
-h2 { font-size: 2rem; }
 
 nav {
     background: var(--purple);
-    padding: 18px 5%;
+    padding: 20px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -52,33 +43,38 @@ nav {
 }
 
 .logo {
-    color: white;
-    font-weight: 700;
-    font-size: 23px;
     display: flex;
     align-items: center;
     gap: 12px;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
 }
+
+.logo svg { width: 32px; height: 40px; }
 
 .nav-links {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 22px;
 }
 
 .nav-links a {
     color: white;
     text-decoration: none;
-    font-size: 14px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    font-size: 14px;
 }
 
-.nav-links svg { width: 17px; }
-.nav-links a:hover { color: var(--orange); }
-.nav-links .active { border-bottom: 2px solid white; }
+.nav-links svg { width: 18px; height: 18px; }
+
+.nav-links .active {
+    border-bottom: 2px solid white;
+}
 
 .nav-links .help-link {
     background: var(--orange);
@@ -93,104 +89,92 @@ main {
     padding: 30px;
 }
 
-section { margin: 45px 0; }
-
 .hero {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
+    grid-template-columns: 1.1fr 1fr;
     gap: 40px;
-    padding: 35px 0;
+    align-items: center;
+    padding: 50px 0;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem,5vw,4rem);
+    font-weight: 800;
 }
 
 .hero-image {
     width: 100%;
+    max-width: 550px;
     height: auto;
-    object-fit: contain;
+    margin: auto;
 }
 
-.eyebrow {
+.label {
     font-size: 13px;
-    font-weight: 700;
-    color: var(--purple);
-    letter-spacing: 3px;
-}
-
-.subtitle {
-    font-size: 21px;
-    font-weight: 600;
+    letter-spacing: 2px;
+    font-weight: bold;
     color: var(--purple);
 }
-
-.button, button {
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.button {
-    display: inline-block;
-    background: var(--purple);
-    color: white;
-    padding: 12px 22px;
-    text-decoration: none;
-    border: 0;
-    border-radius: 8px;
-}
-
-.button:hover { background: #650065; }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 22px;
+    margin: 25px 0;
 }
 
-.card, .panel {
+.card {
     background: white;
     border-radius: 16px;
-    padding: 28px;
+    padding: 25px;
+    border-top: 4px solid var(--purple);
 }
 
-.card-image {
+.card img {
     width: 100%;
-    height: 190px;
+    height: 180px;
     object-fit: contain;
 }
 
-.card-icon {
+.card svg {
     color: var(--purple);
-    width: 40px;
-    height: 40px;
+    width: 35px;
+    height: 35px;
 }
 
-.two-columns {
+.panel {
+    background: white;
+    border-radius: 18px;
+    padding: 35px;
+    margin: 35px 0;
+}
+
+.flags {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 25px;
+    gap: 22px;
 }
 
-.red-flags {
-    background: #FCE8EC;
-    border-top: 5px solid var(--red);
-    padding: 30px;
-    border-radius: 15px;
-}
-
-.green-flags {
+.green {
     background: #E5F4EA;
-    border-top: 5px solid var(--green);
-    padding: 30px;
+    border-top: 5px solid #28754A;
     border-radius: 15px;
+    padding: 25px;
 }
 
-.red-flags h3 { color: var(--red); }
-.green-flags h3 { color: var(--green); }
+.red {
+    background: #FCE8EC;
+    border-top: 5px solid #A83246;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.green h3 { color: #28754A; }
+.red h3 { color: #A83246; }
 
 .consent-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5,1fr);
     gap: 15px;
 }
 
@@ -201,676 +185,738 @@ section { margin: 45px 0; }
 }
 
 .letter {
-    color: var(--purple);
-    font-family: Poppins, sans-serif;
     font-size: 40px;
     font-weight: 800;
+    color: var(--purple);
 }
 
 .notice {
     background: #FFF3E7;
-    border-left: 5px solid var(--orange);
-    padding: 20px;
-    border-radius: 10px;
-    margin: 25px 0;
+    border-left: 4px solid var(--orange);
+    padding: 18px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+button,.button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button:focus-visible,a:focus-visible {
+    outline: 3px solid #D47B25;
+    outline-offset: 4px;
 }
 
 /* WALL OF SILENCE */
 
-.wall-section {
+.wall {
     background: var(--dark);
     color: white;
-    padding: 40px;
     border-radius: 20px;
-}
-
-.wall-section h2 {
-    color: white;
-    font-size: clamp(2rem, 5vw, 3rem);
-}
-
-.wall-section .eyebrow { color: var(--orange); }
-
-.wall-intro {
-    max-width: 800px;
-    margin: 0 auto 30px;
+    padding: 40px;
+    margin: 35px 0;
     text-align: center;
+}
+
+.wall h2 {
+    color: white;
+    font-size: 2.5rem;
+}
+
+.wall .label {
+    color: var(--orange);
 }
 
 .wall-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 10px;
+    margin: 25px 0;
 }
 
 .brick {
+    background: #38343E;
+    border: 1px solid #57515D;
     min-height: 145px;
-    padding: 18px;
-    border: 1px solid #777;
-    border-radius: 8px;
-    background: #39353D;
-    color: white;
-    line-height: 1.5;
-    transition: background 0.2s;
+    border-radius: 6px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 }
 
 .brick:hover {
-    background: #514A57;
-    border-color: var(--orange);
+    background: #514758;
+}
+
+.brick-category {
+    color: var(--orange);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .brick.revealed {
     background: #E8D9F3;
-    color: #500050;
-    border-color: var(--soft-purple);
-}
-
-.brick-category {
-    display: block;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--orange);
-    margin-bottom: 10px;
+    color: #201D24;
+    border-color: #B89BD9;
 }
 
 .brick.revealed .brick-category {
     color: var(--purple);
 }
 
-.progress-track {
-    background: #57515B;
-    height: 12px;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 15px 0;
+.wall progress {
+    accent-color: var(--orange);
+    width: 100%;
+    height: 15px;
 }
 
-.progress-fill {
-    width: 0;
-    height: 100%;
-    background: var(--orange);
-    transition: width 0.3s;
-}
-
-.wall-message {
-    background: var(--purple);
-    color: white;
-    padding: 30px;
-    text-align: center;
-    border-radius: 12px;
-    margin-top: 25px;
-}
-
-.wall-message h3 { color: white; }
-
-.wall-controls {
-    text-align: center;
-    margin-top: 25px;
-}
-
-.orange-button {
+.wall-reset {
     background: var(--orange);
     color: #333;
-    padding: 12px 22px;
-    border: 0;
-    border-radius: 8px;
+}
+
+#wall-message {
+    color: var(--orange);
+    font-weight: bold;
+    font-size: 20px;
 }
 
 /* QUIZ */
 
-.quiz-box {
-    background: white;
-    padding: 35px;
-    border-radius: 18px;
-    border-top: 6px solid var(--purple);
-}
-
-.quiz-option {
+.answer {
     display: block;
     width: 100%;
     text-align: left;
-    padding: 16px;
-    margin: 12px 0;
-    border: 2px solid #E8D9F3;
-    border-radius: 10px;
     background: var(--lavender);
-    color: var(--text);
-    line-height: 1.5;
+    color: #333;
+    border: 2px solid #D9C4EC;
+    margin: 10px 0;
 }
 
-.quiz-option:not(:disabled):hover {
-    border-color: var(--purple);
+.answer:hover:not(:disabled) {
+    background: #E8D9F3;
 }
 
-.quiz-option.correct {
+.answer.correct {
     background: #E5F4EA;
-    border-color: var(--green);
-    color: #185332;
+    border-color: #28754A;
 }
 
-.quiz-option.incorrect {
+.answer.wrong {
     background: #FCE8EC;
-    border-color: var(--red);
-    color: var(--red);
+    border-color: #A83246;
 }
 
-.quiz-option:disabled { cursor: default; }
-
-#quiz-feedback {
-    padding: 18px;
-    background: #FFF3E7;
-    border-radius: 10px;
-    margin: 20px 0;
+.answer:disabled {
+    cursor: default;
 }
 
-[hidden] { display: none !important; }
+progress {
+    width: 100%;
+    accent-color: var(--purple);
+}
+
+#feedback {
+    padding: 15px 0;
+    font-weight: 500;
+}
+
+[hidden] {
+    display: none !important;
+}
 
 .banner {
     background: var(--purple);
     color: white;
-    padding: 40px;
-    text-align: center;
     border-radius: 18px;
+    text-align: center;
+    padding: 40px;
+    margin: 35px 0;
 }
 
 .banner h2 { color: white; }
 
+.banner .button {
+    background: var(--orange);
+    color: #333;
+}
+
+a { color: var(--purple); }
+
 footer {
     background: var(--purple);
     color: white;
-    padding: 35px;
     text-align: center;
+    padding: 35px;
 }
 
-footer a { color: white; }
+@media(max-width:800px) {
 
-:focus-visible {
-    outline: 3px solid #D47B25;
-    outline-offset: 4px;
-}
-
-@media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; }
-    .grid, .wall-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .consent-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    nav { justify-content: center; }
-    .nav-links { justify-content: center; }
-}
-
-@media (max-width: 500px) {
-    main { padding: 20px; }
-    .grid, .two-columns, .consent-grid {
+    .hero {
         grid-template-columns: 1fr;
     }
-    .wall-section, .quiz-box { padding: 20px; }
-    .brick { padding: 12px; font-size: 13px; }
+
+    .grid,.wall-grid,.consent-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    nav,.nav-links {
+        justify-content: center;
+    }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
+@media(max-width:480px) {
+
+    main { padding: 20px; }
+
+    .grid,.flags {
+        grid-template-columns: 1fr;
+    }
+
+    .wall,.panel {
+        padding: 20px;
+    }
+
+    .brick {
+        padding: 12px;
+        font-size: 13px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<nav aria-label="Main navigation">
-    <div class="logo">
-        <svg width="28" height="34" viewBox="0 0 100 120"
-             aria-hidden="true">
-            <path fill="white"
-              d="M30 57 C-2 0 102 -8 70 57 L27 115
-                 L10 97 L60 35 C72 12 28 12 40 35
-                 L90 97 L70 115 Z"/>
-        </svg>
-        GBV Awareness
-    </div>
+<nav>
 
-    <div class="nav-links">
-        <a href="index.html"><i data-lucide="house"></i>Home</a>
-        <a href="understanding.html"><i data-lucide="book-open"></i>Understanding</a>
-        <a href="recognising.html" class="active"
-           aria-current="page"><i data-lucide="eye"></i>Recognising</a>
-        <a href="effects.html"><i data-lucide="heart-pulse"></i>Effects</a>
-        <a href="help.html" class="help-link"><i data-lucide="info"></i>Get Help</a>
-    </div>
+<a class="logo" href="index.html">
+    <svg viewBox="0 0 100 120" aria-hidden="true">
+        <path fill="white"
+        d="M30 57 C-2 0 102 -8 70 57 L27 115
+        L10 97 L60 35 C72 12 28 12 40 35
+        L90 97 L70 115 Z"/>
+    </svg>
+    GBV Awareness
+</a>
+
+<div class="nav-links">
+
+    <a href="index.html">
+        <i data-lucide="house"></i>Home
+    </a>
+
+    <a href="understanding.html">
+        <i data-lucide="book-open"></i>Understanding
+    </a>
+
+    <a href="recognising.html" class="active" aria-current="page">
+        <i data-lucide="eye"></i>Recognising
+    </a>
+
+    <a href="effects.html">
+        <i data-lucide="heart-pulse"></i>Effects
+    </a>
+
+    <a href="help.html" class="help-link">
+        <i data-lucide="info"></i>Get Help
+    </a>
+
+</div>
 </nav>
 
 <main>
 
 <section class="hero">
-    <div>
-        <p class="eyebrow">RECOGNISE THE UNSEEN</p>
-        <h1>Recognising GBV.</h1>
-        <p class="subtitle">Not every warning sign is obvious.</p>
-        <p>
-            Harmful behaviour can sometimes be disguised as love,
-            concern, humour or tradition. Learning to recognise
-            these behaviours helps us understand when boundaries
-            are being crossed.
-        </p>
-        <a href="#warning-signs" class="button">Explore warning signs</a>
-    </div>
 
-    <img src="recognising.webp"
-         class="hero-image"
-         alt="A teenager recognising unhealthy behaviour and setting boundaries">
+<div>
+    <p class="label">RECOGNISE THE UNSEEN</p>
+
+    <h1>Recognising GBV.</h1>
+
+    <h2>Not every warning sign is obvious.</h2>
+
+    <p>
+        Harmful behaviour can appear through jokes,
+        threats, manipulation or control.
+        Learning to recognise these behaviours can
+        help us respond safely.
+    </p>
+
+    <a href="#signs" class="button">
+        Explore warning signs
+    </a>
+</div>
+
+<img src="images/recognising.webp.png"
+     class="hero-image"
+     alt="Teenager recognising unhealthy behaviour and setting boundaries">
+
 </section>
 
-<section id="warning-signs">
-    <p class="eyebrow">KNOW THE SIGNS</p>
-    <h2>What can GBV look like?</h2>
+<section id="signs">
 
-    <div class="grid">
+<p class="label">KNOW THE SIGNS</p>
 
-        <article class="card">
-            <img src="physical-abuse.png"
-                 class="card-image"
-                 alt="Physical intimidation"
-                 loading="lazy">
-            <h3>Physical intimidation</h3>
-            <p>Hitting, pushing, blocking exits or using physical
-               force to frighten someone.</p>
-        </article>
+<h2>What can GBV look like?</h2>
 
-        <article class="card">
-            <img src="emotional-abuse.png"
-                 class="card-image"
-                 alt="A person being silenced"
-                 loading="lazy">
-            <h3>Emotional abuse</h3>
-            <p>Repeated insults, humiliation, blaming or making
-               someone feel worthless.</p>
-        </article>
+<div class="grid">
 
-        <article class="card">
-            <img src="psychological-abuse.png"
-                 class="card-image"
-                 alt="Psychological intimidation"
-                 loading="lazy">
-            <h3>Psychological abuse</h3>
-            <p>Threatening, manipulating or deliberately making
-               someone question their experiences.</p>
-        </article>
+<article class="card">
 
-        <article class="card">
-            <i data-lucide="shield-alert" class="card-icon"></i>
-            <h3>Sexual violence</h3>
-            <p>Ignoring consent, unwanted sexual comments or
-               touching, and pressuring someone into sexual activity.</p>
-        </article>
+    <img src="images/physical-abuse.png"
+         alt="Physical intimidation"
+         loading="lazy">
 
-        <article class="card">
-            <i data-lucide="wallet" class="card-icon"></i>
-            <h3>Economic control</h3>
-            <p>Taking someone's money, restricting access to
-               resources or preventing them from becoming independent.</p>
-        </article>
+    <h3>Physical intimidation</h3>
 
-        <article class="card">
-            <i data-lucide="smartphone" class="card-icon"></i>
-            <h3>Digital abuse</h3>
-            <p>Monitoring messages, demanding passwords,
-               online harassment or sharing private images without consent.</p>
-        </article>
+    <p>
+        Hitting, pushing, blocking someone's movement
+        or using threatening gestures.
+    </p>
 
-    </div>
+</article>
 
-    <div class="notice">
-        Warning signs should be taken seriously. A person does not
-        need visible injuries for their experience to matter.
-    </div>
+<article class="card">
+
+    <img src="images/emotional-abuse.png"
+         alt="Emotional abuse"
+         loading="lazy">
+
+    <h3>Emotional abuse</h3>
+
+    <p>
+        Repeated insults, humiliation, harmful jokes
+        and making someone feel worthless.
+    </p>
+
+</article>
+
+<article class="card">
+
+    <img src="images/psychological-abuse.png"
+         alt="Psychological intimidation"
+         loading="lazy">
+
+    <h3>Psychological abuse</h3>
+
+    <p>
+        Manipulation, threats, isolation and making
+        someone doubt their own experiences.
+    </p>
+
+</article>
+
+<article class="card">
+
+    <i data-lucide="shield-alert"></i>
+
+    <h3>Sexual violence</h3>
+
+    <p>
+        Ignoring consent, unwanted sexual comments,
+        unwanted touching or pressuring someone
+        into sexual activity.
+    </p>
+
+</article>
+
+<article class="card">
+
+    <i data-lucide="wallet"></i>
+
+    <h3>Economic control</h3>
+
+    <p>
+        Taking someone's money or controlling their
+        access to education, employment and resources.
+    </p>
+
+</article>
+
+<article class="card">
+
+    <i data-lucide="smartphone"></i>
+
+    <h3>Digital abuse</h3>
+
+    <p>
+        Monitoring someone's accounts, demanding passwords,
+        sending threats or sharing private images without consent.
+    </p>
+
+</article>
+
+</div>
+
+<div class="notice">
+    These behaviours can be warning signs of abuse.
+    They may be forms of GBV when connected to gender,
+    gender inequality or harmful gender expectations.
+</div>
+
 </section>
 
 <section>
-    <h2>Healthy and unhealthy relationships</h2>
 
-    <div class="two-columns">
+<h2>Healthy and unhealthy relationships</h2>
 
-        <article class="green-flags">
-            <h3>Green flags</h3>
-            <ul>
-                <li>Respecting personal boundaries.</li>
-                <li>Accepting the word no.</li>
-                <li>Supporting friendships and independence.</li>
-                <li>Communicating without threats.</li>
-                <li>Respecting privacy.</li>
-                <li>Taking responsibility for mistakes.</li>
-            </ul>
-        </article>
+<div class="flags">
 
-        <article class="red-flags">
-            <h3>Red flags</h3>
-            <ul>
-                <li>Controlling who someone talks to.</li>
-                <li>Using jealousy to justify control.</li>
-                <li>Pressuring someone into unwanted activities.</li>
-                <li>Demanding access to private messages.</li>
-                <li>Using threats or humiliation.</li>
-                <li>Blaming someone for experiencing abuse.</li>
-            </ul>
-        </article>
+<div class="green">
 
-    </div>
+    <h3>Green flags</h3>
+
+    <ul>
+        <li>Respecting personal boundaries.</li>
+        <li>Accepting someone's right to say no.</li>
+        <li>Supporting independence.</li>
+        <li>Communicating without threats.</li>
+        <li>Respecting privacy.</li>
+        <li>Taking responsibility for mistakes.</li>
+    </ul>
+
+</div>
+
+<div class="red">
+
+    <h3>Red flags</h3>
+
+    <ul>
+        <li>Controlling someone's friendships.</li>
+        <li>Demanding access to private messages.</li>
+        <li>Repeatedly humiliating someone.</li>
+        <li>Pressuring someone into sexual activity.</li>
+        <li>Using threats or intimidation.</li>
+        <li>Blaming someone else for abusive behaviour.</li>
+    </ul>
+
+</div>
+
+</div>
+
 </section>
 
 <section class="panel">
-    <p class="eyebrow">UNDERSTANDING CONSENT</p>
-    <h2>Consent matters.</h2>
 
-    <p>
-        Consent is a freely given agreement. Silence, fear,
-        pressure or being in a relationship do not automatically
-        mean that someone has consented.
-    </p>
+<p class="label">UNDERSTANDING BOUNDARIES</p>
 
-    <div class="consent-grid">
-        <article class="consent-card">
-            <div class="letter">F</div>
-            <h3>Freely given</h3>
-            <p>Without pressure, threats or manipulation.</p>
-        </article>
+<h2>Consent matters.</h2>
 
-        <article class="consent-card">
-            <div class="letter">R</div>
-            <h3>Reversible</h3>
-            <p>Someone can change their mind at any time.</p>
-        </article>
+<p>
+    Consent is a freely given agreement.
+    It must never result from pressure, fear,
+    threats or manipulation.
+</p>
 
-        <article class="consent-card">
-            <div class="letter">I</div>
-            <h3>Informed</h3>
-            <p>Everyone understands what they are agreeing to.</p>
-        </article>
+<div class="consent-grid">
 
-        <article class="consent-card">
-            <div class="letter">E</div>
-            <h3>Enthusiastic</h3>
-            <p>A willing agreement, rather than reluctant compliance.</p>
-        </article>
+<div class="consent-card">
+    <span class="letter">F</span>
+    <h3>Freely given</h3>
+    <p>No pressure, threats or manipulation.</p>
+</div>
 
-        <article class="consent-card">
-            <div class="letter">S</div>
-            <h3>Specific</h3>
-            <p>Agreeing to one thing does not mean agreeing to everything.</p>
-        </article>
-    </div>
+<div class="consent-card">
+    <span class="letter">R</span>
+    <h3>Reversible</h3>
+    <p>A person can change their mind at any time.</p>
+</div>
 
-    <div class="notice">
-        <strong>Remember:</strong> Nobody owes another person
-        sexual activity, affection or access to their body.
-    </div>
+<div class="consent-card">
+    <span class="letter">I</span>
+    <h3>Informed</h3>
+    <p>Everyone understands what they are agreeing to.</p>
+</div>
 
-    <p>
-        <a href="https://www.plannedparenthood.org/learn/relationships/sexual-consent"
-           target="_blank" rel="noopener noreferrer">
-            Learn more about the FRIES consent model
-        </a>
-    </p>
-</section>
+<div class="consent-card">
+    <span class="letter">E</span>
+    <h3>Enthusiastic</h3>
+    <p>A willing agreement, not an obligation.</p>
+</div>
 
-<section class="wall-section" id="wall">
+<div class="consent-card">
+    <span class="letter">S</span>
+    <h3>Specific</h3>
+    <p>Agreeing to one activity does not mean agreeing to everything.</p>
+</div>
 
-    <div class="wall-intro">
-        <p class="eyebrow">BREAK THE SILENCE</p>
-        <h2>The Wall of Silence.</h2>
-        <p>
-            Every excuse can become another brick in a wall
-            that allows harmful behaviour to continue.
-        </p>
-        <p>
-            Select each brick to challenge the excuse and
-            reveal the truth behind it.
-        </p>
-        <p>Content note: this activity discusses different forms of abuse.</p>
-    </div>
+</div>
 
-    <p id="wall-count" aria-live="polite">
-        0 of 16 excuses challenged
-    </p>
-
-    <div class="progress-track">
-        <div class="progress-fill" id="wall-progress"></div>
-    </div>
-
-    <div class="wall-grid" id="wall-grid"></div>
-
-    <div class="wall-message" id="wall-message" hidden>
-        <h3>You have broken the wall.</h3>
-        <p>
-            Change begins when we stop making excuses
-            for harmful behaviour.
-        </p>
-        <strong>Recognise it. Challenge it. Change it.</strong>
-    </div>
-
-    <div class="wall-controls">
-        <button class="orange-button" id="reset-wall">
-            Reset the wall
-        </button>
-    </div>
+<div class="notice">
+    Silence, fear, freezing or being unable to respond
+    do not mean someone has given consent.
+</div>
 
 </section>
 
-<section class="quiz-box" id="quiz">
+<!-- INTERACTIVE WALL OF SILENCE -->
 
-    <p class="eyebrow">TEST YOUR KNOWLEDGE</p>
-    <h2>Can you recognise GBV?</h2>
+<section class="wall" id="wall">
 
-    <p>
-        Read each situation carefully and choose the most
-        appropriate response.
-    </p>
+<p class="label">BREAK THE SILENCE</p>
 
-    <div id="quiz-content">
-        <p id="question-count"></p>
+<h2>The Wall of Silence.</h2>
 
-        <div class="progress-track">
-            <div class="progress-fill" id="quiz-progress"></div>
-        </div>
+<p>
+    Every excuse can create another barrier that allows
+    harmful behaviour to continue.
+</p>
 
-        <h3 id="question" tabindex="-1"></h3>
+<p>
+    Select each brick to replace a harmful excuse
+    with knowledge and understanding.
+</p>
 
-        <div id="options"></div>
+<p id="wall-count" aria-live="polite">
+    0 of 12 excuses challenged
+</p>
 
-        <div id="quiz-feedback" aria-live="polite" hidden></div>
+<progress id="wall-progress" value="0" max="12"></progress>
 
-        <button id="next-question" class="button" hidden>
-            Next question
-        </button>
-    </div>
+<div class="wall-grid" id="wall-grid"></div>
 
-    <div id="quiz-result" hidden>
-        <h3>Quiz completed!</h3>
-        <p id="score"></p>
-        <p id="result-message"></p>
+<p id="wall-message" aria-live="polite"></p>
 
-        <button class="button" id="restart-quiz">
-            Try again
-        </button>
-    </div>
+<button class="wall-reset" id="wall-reset">
+    Reset the wall
+</button>
+
+</section>
+
+<!-- INTERACTIVE QUIZ -->
+
+<section class="panel" id="quiz">
+
+<p class="label">TEST YOUR KNOWLEDGE</p>
+
+<h2>Can you recognise GBV?</h2>
+
+<p>
+    Read each fictional scenario and choose
+    the most appropriate response.
+</p>
+
+<p id="question-number"></p>
+
+<progress id="quiz-progress" value="0" max="8"></progress>
+
+<h3 id="question"></h3>
+
+<div id="answers"></div>
+
+<div id="feedback" aria-live="polite"></div>
+
+<button id="next-button" hidden>
+    Next question →
+</button>
+
+<button id="restart-button" hidden>
+    Restart quiz
+</button>
 
 </section>
 
 <section class="banner">
+
     <h2>Recognising is only the beginning.</h2>
-    <p>
-        Understanding the effects of GBV helps us respond
-        with greater empathy and awareness.
-    </p>
-    <a href="effects.html" class="orange-button"
-       style="display:inline-block;text-decoration:none;">
+
+    <p>Learn how GBV can affect different areas of someone's life.</p>
+
+    <a href="effects.html" class="button">
         Explore the effects →
     </a>
+
 </section>
 
 </main>
 
 <footer>
+
     <strong>GBV Awareness</strong>
     <p>Recognise it. Challenge it. Change it.</p>
     <p>Year 11 Personal Project | 2026</p>
-    <a href="help.html">Support and resources</a>
+
 </footer>
 
 <script>
 
+if(window.lucide) lucide.createIcons();
+
 /* WALL OF SILENCE DATA */
 
 const excuses = [
+
     {
         type: "Physical violence",
         excuse: "It was only a push.",
-        truth: "Physical force should never be used to control someone."
+        truth: "Physical harm should never be dismissed."
     },
+
     {
         type: "Physical violence",
         excuse: "They were just fighting.",
-        truth: "Disagreements do not justify physical violence."
+        truth: "Disagreements do not justify violence."
     },
+
     {
         type: "Emotional abuse",
         excuse: "It was only a joke.",
-        truth: "Humour does not excuse humiliation or harassment."
+        truth: "Humiliation is not harmless."
     },
+
     {
         type: "Emotional abuse",
         excuse: "They are too sensitive.",
-        truth: "Everyone's feelings and dignity deserve respect."
+        truth: "Everyone deserves respect and dignity."
     },
+
     {
         type: "Psychological abuse",
         excuse: "Jealousy proves love.",
-        truth: "Love is built on trust, not fear or control."
+        truth: "Healthy relationships are built on trust, not control."
     },
+
     {
         type: "Psychological abuse",
-        excuse: "They are imagining things.",
-        truth: "Manipulating someone into doubting their experiences is harmful."
+        excuse: "There are no bruises.",
+        truth: "Psychological abuse can cause serious harm."
     },
+
     {
         type: "Sexual violence",
         excuse: "They never said no.",
         truth: "Silence is not consent. Consent must be freely given."
     },
+
     {
         type: "Sexual violence",
-        excuse: "But they are dating.",
-        truth: "Being in a relationship does not remove the need for consent."
+        excuse: "They are in a relationship.",
+        truth: "Consent matters in every relationship."
     },
-    {
-        type: "Sexual violence",
-        excuse: "Look at what they were wearing.",
-        truth: "Clothing never justifies sexual harassment or violence."
-    },
+
     {
         type: "Economic abuse",
-        excuse: "They are just managing the money.",
-        truth: "Financial decisions should not be used to control another person."
+        excuse: "It is their money.",
+        truth: "Using money to control someone's essential needs can be abuse."
     },
+
     {
         type: "Economic abuse",
-        excuse: "They do not need their own income.",
-        truth: "Everyone deserves access to resources and independence."
+        excuse: "They should not be working.",
+        truth: "Everyone deserves independence and equal opportunities."
     },
+
     {
         type: "Digital violence",
         excuse: "It only happened online.",
-        truth: "Online harassment can cause real emotional and social harm."
+        truth: "Digital violence can cause real and lasting harm."
     },
+
     {
         type: "Digital violence",
         excuse: "Couples should share passwords.",
-        truth: "Everyone has a right to privacy and digital boundaries."
-    },
-    {
-        type: "Gender stereotypes",
-        excuse: "Boys will be boys.",
-        truth: "Gender is never an excuse for harmful behaviour."
-    },
-    {
-        type: "Victim blaming",
-        excuse: "Why did they not just leave?",
-        truth: "Leaving an abusive situation can be difficult or unsafe."
-    },
-    {
-        type: "Bystander silence",
-        excuse: "It is none of my business.",
-        truth: "We can support others and challenge harmful behaviour safely."
+        truth: "Everyone has a right to privacy and personal boundaries."
     }
-];
 
-const wallGrid = document.getElementById("wall-grid");
-const wallCount = document.getElementById("wall-count");
-const wallProgress = document.getElementById("wall-progress");
-const wallMessage = document.getElementById("wall-message");
+];
 
 let challenged = 0;
 
 function createWall() {
-    challenged = 0;
-    wallGrid.replaceChildren();
-    wallMessage.hidden = true;
-    updateWall();
 
-    excuses.forEach(item => {
+    challenged = 0;
+
+    const wall = document.getElementById("wall-grid");
+
+    wall.innerHTML = "";
+
+    document.getElementById("wall-count").textContent =
+        "0 of " + excuses.length + " excuses challenged";
+
+    document.getElementById("wall-progress").value = 0;
+
+    document.getElementById("wall-message").textContent = "";
+
+    excuses.forEach(function(item) {
+
         const brick = document.createElement("button");
-        brick.type = "button";
+
         brick.className = "brick";
+
         brick.setAttribute("aria-pressed", "false");
 
         const category = document.createElement("span");
+
         category.className = "brick-category";
+
         category.textContent = item.type;
 
-        const message = document.createElement("span");
-        message.textContent = '"' + item.excuse + '"';
+        const statement = document.createElement("span");
 
-        brick.append(category, message);
+        statement.textContent = '"' + item.excuse + '"';
 
-        brick.addEventListener("click", () => {
-            if (brick.classList.contains("revealed")) return;
+        brick.appendChild(category);
+
+        brick.appendChild(statement);
+
+        brick.addEventListener("click", function() {
+
+            if(brick.classList.contains("revealed")) return;
 
             brick.classList.add("revealed");
+
             brick.setAttribute("aria-pressed", "true");
-            message.textContent = item.truth;
+
+            statement.textContent = item.truth;
 
             challenged++;
-            updateWall();
+
+            document.getElementById("wall-count").textContent =
+                challenged + " of " + excuses.length +
+                " excuses challenged";
+
+            document.getElementById("wall-progress").value =
+                challenged;
+
+            if(challenged === excuses.length) {
+
+                document.getElementById("wall-message").textContent =
+                    "You challenged every excuse. Change starts with us.";
+
+            }
+
         });
 
-        wallGrid.appendChild(brick);
+        wall.appendChild(brick);
+
     });
+
 }
 
-function updateWall() {
-    wallCount.textContent =
-        challenged + " of " + excuses.length + " excuses challenged";
-
-    wallProgress.style.width =
-        (challenged / excuses.length * 100) + "%";
-
-    if (challenged === excuses.length) {
-        wallMessage.hidden = false;
-    }
-}
-
-document.getElementById("reset-wall")
+document.getElementById("wall-reset")
     .addEventListener("click", createWall);
 
 createWall();
 
-
-/* INTERACTIVE QUIZ DATA */
+/* QUIZ QUESTIONS */
 
 const questions = [
+
     {
-        question: "A partner repeatedly demands access to someone's phone and says refusing means they are hiding something. What does this suggest?",
+        question: "A partner repeatedly demands access to someone's phone and messages. What does this suggest?",
         options: [
             "Healthy communication",
             "Digital control and manipulation",
@@ -878,215 +924,266 @@ const questions = [
             "A harmless misunderstanding"
         ],
         correct: 1,
-        explanation: "Demanding passwords and using guilt to gain access to private messages can be forms of digital and psychological abuse."
+        explanation: "Demanding access to private messages can be a form of digital control. Healthy relationships respect privacy."
     },
+
+    {
+        question: "A student is repeatedly mocked for not behaving in a way others expect of their gender. What is this?",
+        options: [
+            "Normal competition",
+            "Constructive feedback",
+            "Gender-based emotional abuse",
+            "A healthy disagreement"
+        ],
+        correct: 2,
+        explanation: "Repeated humiliation based on gender expectations can be gender-based emotional abuse."
+    },
+
     {
         question: "Someone agrees to an activity but later changes their mind. What should happen?",
         options: [
+            "Their decision should be respected",
             "They must continue because they agreed earlier",
-            "Their partner should persuade them",
-            "Their decision should be respected immediately",
-            "Their decision only matters if they explain why"
-        ],
-        correct: 2,
-        explanation: "Consent is reversible. Everyone has the right to change their mind without being pressured."
-    },
-    {
-        question: "A student receives repeated unwanted sexual comments from classmates. The classmates say they are joking. What is the best interpretation?",
-        options: [
-            "It can be sexual harassment",
-            "It is harmless because they are joking",
-            "It only matters if physical contact occurs",
-            "It is acceptable if other students laugh"
+            "They should be pressured to explain",
+            "Their partner should decide"
         ],
         correct: 0,
-        explanation: "Unwanted sexual comments can be harassment. Calling something a joke does not remove its harmful impact."
+        explanation: "Consent is reversible. Anyone can withdraw their consent at any time."
     },
+
     {
-        question: "A person prevents their partner from working and controls all their money. Which form of abuse is most directly involved?",
+        question: "A person prevents their partner from working so they cannot become financially independent. What type of abuse is this?",
         options: [
             "Physical violence",
-            "Digital violence",
-            "A healthy financial arrangement",
+            "Healthy financial planning",
+            "Digital abuse",
             "Economic abuse"
         ],
         correct: 3,
-        explanation: "Restricting someone's financial independence can make them dependent and limit their choices."
+        explanation: "Restricting access to employment or money to maintain control is economic abuse."
     },
+
     {
-        question: "A friend experiences online gender-based harassment and begins missing school. What does this demonstrate?",
+        question: "A teenager receives repeated gender-based threats online. What is the most appropriate response?",
         options: [
-            "Online harassment is separate from real life",
-            "GBV can affect education and wellbeing",
-            "School attendance is unrelated to abuse",
-            "The friend is responsible for the harassment"
-        ],
-        correct: 1,
-        explanation: "Digital abuse can affect mental health, concentration, attendance and academic performance."
-    },
-    {
-        question: "Someone repeatedly denies hurtful things they said and makes their partner doubt their memory. What is this behaviour?",
-        options: [
-            "Respectful disagreement",
-            "Healthy reassurance",
-            "Psychological manipulation",
-            "Financial control"
+            "Ignore it because it is online",
+            "Respond with threats",
+            "Seek trusted support and report the harassment safely",
+            "Share the messages publicly without permission"
         ],
         correct: 2,
-        explanation: "Repeatedly manipulating someone into doubting their experiences can be a form of psychological abuse."
+        explanation: "Online threats can cause serious harm. Trusted support and safe reporting can help."
     },
+
     {
-        question: "Which statement about gender-based violence is most accurate?",
+        question: "A person repeatedly threatens their partner and makes them doubt their own memories. What does this indicate?",
         options: [
-            "Anyone can experience GBV, although women and girls are disproportionately affected by many forms",
-            "GBV only affects adults",
-            "GBV only happens in romantic relationships",
-            "GBV always causes visible injuries"
+            "A healthy relationship",
+            "Psychological abuse",
+            "Economic independence",
+            "Ordinary communication"
+        ],
+        correct: 1,
+        explanation: "Threats and manipulation can be forms of psychological abuse."
+    },
+
+    {
+        question: "Someone uses physical force against a partner and later says it was because they were angry. Which statement is correct?",
+        options: [
+            "Anger does not justify physical violence",
+            "Violence is acceptable during arguments",
+            "The partner is responsible for the violence",
+            "An apology makes the behaviour acceptable"
         ],
         correct: 0,
-        explanation: "GBV can affect people of different genders and ages, in many settings, and does not always leave visible injuries."
+        explanation: "Responsibility lies with the person using violence. Anger does not excuse harmful behaviour."
     },
+
     {
-        question: "A friend tells you that they are experiencing abuse. What is the most supportive response?",
+        question: "A friend tells you they are experiencing abuse. What is the most supportive response?",
         options: [
+            "Demand that they tell you every detail",
             "Tell everyone immediately",
-            "Demand that they confront the person",
-            "Ask why they allowed it to happen",
-            "Listen without judgement and help them find safe support"
+            "Confront the person causing harm alone",
+            "Listen without judgement and help them find trusted support"
         ],
         correct: 3,
-        explanation: "Listening respectfully and encouraging safe support can help. Avoid blaming, pressuring or confronting someone in a way that could increase danger."
+        explanation: "Listening, respecting boundaries and encouraging safe support are more helpful than pressuring someone."
     }
+
 ];
 
 let currentQuestion = 0;
+
 let score = 0;
+
 let answered = false;
 
 const questionElement = document.getElementById("question");
-const optionsElement = document.getElementById("options");
-const feedbackElement = document.getElementById("quiz-feedback");
-const nextButton = document.getElementById("next-question");
 
-function showQuestion(moveFocus = false) {
+const answersElement = document.getElementById("answers");
+
+const feedbackElement = document.getElementById("feedback");
+
+const nextButton = document.getElementById("next-button");
+
+const restartButton = document.getElementById("restart-button");
+
+function showQuestion() {
+
     answered = false;
 
-    const item = questions[currentQuestion];
+    answersElement.innerHTML = "";
 
-    document.getElementById("question-count").textContent =
-        "Question " + (currentQuestion + 1) + " of " + questions.length;
+    feedbackElement.textContent = "";
 
-    document.getElementById("quiz-progress").style.width =
-        (currentQuestion / questions.length * 100) + "%";
-
-    questionElement.textContent = item.question;
-    optionsElement.replaceChildren();
-    feedbackElement.hidden = true;
     nextButton.hidden = true;
 
-    item.options.forEach((option, index) => {
+    restartButton.hidden = true;
+
+    const question = questions[currentQuestion];
+
+    document.getElementById("question-number").textContent =
+        "Question " + (currentQuestion + 1) +
+        " of " + questions.length;
+
+    document.getElementById("quiz-progress").value =
+        currentQuestion;
+
+    questionElement.textContent = question.question;
+
+    question.options.forEach(function(option,index) {
+
         const button = document.createElement("button");
 
-        button.type = "button";
-        button.className = "quiz-option";
+        button.className = "answer";
+
         button.textContent = option;
 
-        button.addEventListener("click", () => {
+        button.addEventListener("click",function() {
+
             selectAnswer(index);
+
         });
 
-        optionsElement.appendChild(button);
+        answersElement.appendChild(button);
+
     });
 
-    if (moveFocus) questionElement.focus();
 }
 
-function selectAnswer(selectedIndex) {
-    if (answered) return;
+function selectAnswer(index) {
+
+    if(answered) return;
+
     answered = true;
 
-    const item = questions[currentQuestion];
-    const buttons = optionsElement.querySelectorAll("button");
+    const question = questions[currentQuestion];
 
-    buttons.forEach((button, index) => {
+    const buttons = answersElement.querySelectorAll("button");
+
+    buttons.forEach(function(button,i) {
+
         button.disabled = true;
 
-        if (index === item.correct) {
+        if(i === question.correct) {
+
             button.classList.add("correct");
+
         }
 
-        if (index === selectedIndex && index !== item.correct) {
-            button.classList.add("incorrect");
-        }
     });
 
-    if (selectedIndex === item.correct) {
+    if(index === question.correct) {
+
         score++;
+
         feedbackElement.textContent =
-            "Correct! " + item.explanation;
+            "Correct! " + question.explanation;
+
     } else {
+
+        buttons[index].classList.add("wrong");
+
         feedbackElement.textContent =
-            "Not quite. " + item.explanation;
+            "Not quite. " + question.explanation;
+
     }
 
-    feedbackElement.hidden = false;
-    nextButton.hidden = false;
+    document.getElementById("quiz-progress").value =
+        currentQuestion + 1;
 
     nextButton.textContent =
         currentQuestion === questions.length - 1
-        ? "See my results"
-        : "Next question";
+        ? "View results"
+        : "Next question →";
 
-    document.getElementById("quiz-progress").style.width =
-        ((currentQuestion + 1) / questions.length * 100) + "%";
+    nextButton.hidden = false;
 
     nextButton.focus();
+
 }
 
-nextButton.addEventListener("click", () => {
+nextButton.addEventListener("click",function() {
+
     currentQuestion++;
 
-    if (currentQuestion < questions.length) {
-        showQuestion(true);
+    if(currentQuestion < questions.length) {
+
+        showQuestion();
+
+        const firstAnswer =
+            answersElement.querySelector("button");
+
+        if(firstAnswer) firstAnswer.focus();
+
     } else {
+
         showResults();
+
     }
+
 });
 
 function showResults() {
-    document.getElementById("quiz-content").hidden = true;
-    document.getElementById("quiz-result").hidden = false;
 
-    const percentage = Math.round(score / questions.length * 100);
+    questionElement.textContent = "Quiz completed!";
 
-    document.getElementById("score").textContent =
-        "Your score: " + score + "/" + questions.length +
-        " (" + percentage + "%)";
+    answersElement.innerHTML = "";
 
-    document.getElementById("result-message").textContent =
-        score >= 6
-        ? "Well done! You have demonstrated a strong understanding of GBV."
-        : "Keep learning. Recognising harmful behaviour takes knowledge and practice.";
+    document.getElementById("question-number").textContent =
+        "Your results";
 
-    document.getElementById("restart-quiz").focus();
+    feedbackElement.textContent =
+        "You scored " + score + " out of " +
+        questions.length + " (" +
+        Math.round(score / questions.length * 100) +
+        "%). Keep learning and challenging harmful behaviour.";
+
+    nextButton.hidden = true;
+
+    restartButton.hidden = false;
+
+    restartButton.focus();
+
 }
 
-document.getElementById("restart-quiz")
-    .addEventListener("click", () => {
-        currentQuestion = 0;
-        score = 0;
+restartButton.addEventListener("click",function() {
 
-        document.getElementById("quiz-content").hidden = false;
-        document.getElementById("quiz-result").hidden = true;
+    currentQuestion = 0;
 
-        showQuestion(true);
-    });
+    score = 0;
+
+    showQuestion();
+
+    const firstAnswer =
+        answersElement.querySelector("button");
+
+    if(firstAnswer) firstAnswer.focus();
+
+});
 
 showQuestion();
-
-if (window.lucide) {
-    lucide.createIcons();
-}
 
 </script>
 
