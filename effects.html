@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,35 +12,28 @@
 :root {
     --purple: #800080;
     --lavender: #F5EEFA;
-    --soft-purple: #B89BD9;
     --orange: #F6A65B;
-    --peach: #FFF3E7;
-    --white: #FFFFFF;
-    --text: #333333;
 }
 
 * { box-sizing: border-box; }
 
 body {
     margin: 0;
-    font-family: Inter, Arial, sans-serif;
     background: var(--lavender);
-    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+    color: #333;
     line-height: 1.7;
 }
 
-h1, h2, h3 {
-    font-family: Poppins, sans-serif;
+h1,h2,h3 {
     color: var(--purple);
-    line-height: 1.25;
+    font-family: Poppins, Arial, sans-serif;
+    line-height: 1.3;
 }
-
-h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
-h2 { font-size: 2rem; }
 
 nav {
     background: var(--purple);
-    padding: 18px 5%;
+    padding: 20px 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -50,33 +42,38 @@ nav {
 }
 
 .logo {
-    color: white;
-    font-size: 23px;
-    font-weight: 700;
     display: flex;
     align-items: center;
     gap: 12px;
+    color: white;
+    font-weight: bold;
+    font-size: 22px;
+    text-decoration: none;
 }
+
+.logo svg { width: 32px; height: 40px; }
 
 .nav-links {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 22px;
 }
 
 .nav-links a {
     color: white;
     text-decoration: none;
-    font-size: 14px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    font-size: 14px;
 }
 
-.nav-links svg { width: 17px; }
-.nav-links a:hover { color: var(--orange); }
-.nav-links .active { border-bottom: 2px solid white; }
+.nav-links svg { width: 18px; height: 18px; }
+
+.nav-links .active {
+    border-bottom: 2px solid white;
+}
 
 .nav-links .help-link {
     background: var(--orange);
@@ -91,122 +88,125 @@ main {
     padding: 30px;
 }
 
-section { margin: 45px 0; }
-
-.hero {
+.hero,.split {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
+    grid-template-columns: 1.1fr 1fr;
     gap: 40px;
-    padding: 35px 0;
+    align-items: center;
+    padding: 45px 0;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem,5vw,4rem);
+    font-weight: 800;
 }
 
 .hero-image {
     width: 100%;
     height: auto;
+    max-width: 550px;
+    margin: auto;
     object-fit: contain;
 }
 
-.eyebrow {
-    color: var(--purple);
+.label {
     font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 3px;
-}
-
-.subtitle {
-    font-size: 21px;
-    font-weight: 600;
     color: var(--purple);
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.card {
-    background: white;
-    padding: 28px;
-    border-radius: 16px;
-    border-top: 4px solid var(--soft-purple);
-}
-
-.card:nth-child(even) {
-    border-top-color: var(--orange);
-}
-
-.icon-box {
-    width: 65px;
-    height: 65px;
-    background: var(--lavender);
-    color: var(--purple);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-}
-
-.icon-box svg {
-    width: 30px;
-    height: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
 
 .panel {
     background: white;
-    padding: 35px;
     border-radius: 18px;
+    padding: 35px;
+    margin: 30px 0;
 }
 
-.impact-chain {
+.grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
     margin: 25px 0;
 }
 
-.chain-step {
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    border-top: 4px solid var(--purple);
+}
+
+.card:nth-child(even) {
+    border-color: var(--orange);
+}
+
+.icon-circle {
     background: var(--lavender);
-    padding: 22px;
+    color: var(--purple);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-circle svg {
+    width: 30px;
+    height: 30px;
+}
+
+.ripple-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+}
+
+.ripple-card {
+    background: var(--lavender);
+    padding: 20px;
     border-radius: 12px;
 }
 
-.chain-step:nth-child(even) {
-    background: var(--peach);
+.ripple-card:nth-child(even) {
+    background: #FFF3E7;
 }
 
-.step-number {
-    font-size: 30px;
-    color: var(--purple);
+.number {
+    font-size: 32px;
     font-weight: 800;
+    color: var(--purple);
 }
 
 .notice {
-    background: var(--peach);
-    border-left: 5px solid var(--orange);
-    padding: 22px;
-    border-radius: 10px;
+    background: #FFF3E7;
+    border-left: 4px solid var(--orange);
+    padding: 18px;
+    margin: 25px 0;
+    border-radius: 8px;
 }
-
-.banner {
-    background: var(--purple);
-    color: white;
-    padding: 45px 30px;
-    border-radius: 18px;
-    text-align: center;
-}
-
-.banner h2 { color: white; }
 
 .button {
     display: inline-block;
     background: var(--purple);
     color: white;
-    padding: 13px 23px;
-    text-decoration: none;
+    padding: 12px 22px;
     border-radius: 8px;
-    font-weight: 600;
+    font-weight: bold;
+    text-decoration: none;
 }
+
+.banner {
+    background: var(--purple);
+    color: white;
+    text-align: center;
+    padding: 40px;
+    border-radius: 18px;
+    margin: 35px 0;
+}
+
+.banner h2 { color: white; }
 
 .banner .button {
     background: var(--orange);
@@ -215,34 +215,41 @@ section { margin: 45px 0; }
 
 a { color: var(--purple); }
 
-footer {
-    background: var(--purple);
-    color: white;
-    padding: 35px;
-    text-align: center;
-}
-
-footer a { color: white; }
-
-:focus-visible {
-    outline: 3px solid #D47B25;
+a:focus-visible {
+    outline: 3px solid #A05AB0;
     outline-offset: 4px;
 }
 
-@media (max-width: 800px) {
-    .hero { grid-template-columns: 1fr; }
-    .grid, .impact-chain {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    nav { justify-content: center; }
-    .nav-links { justify-content: center; }
+footer {
+    background: var(--purple);
+    color: white;
+    text-align: center;
+    padding: 35px;
 }
 
-@media (max-width: 500px) {
-    main { padding: 20px; }
-    .grid, .impact-chain {
+@media(max-width:800px) {
+
+    .hero,.split {
         grid-template-columns: 1fr;
     }
+
+    .grid,.ripple-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    nav,.nav-links {
+        justify-content: center;
+    }
+}
+
+@media(max-width:480px) {
+
+    main { padding: 20px; }
+
+    .grid,.ripple-grid {
+        grid-template-columns: 1fr;
+    }
+
     .panel { padding: 22px; }
 }
 </style>
@@ -250,295 +257,392 @@ footer a { color: white; }
 
 <body>
 
-<nav aria-label="Main navigation">
-    <div class="logo">
-        <svg width="28" height="34" viewBox="0 0 100 120"
-             aria-hidden="true">
-            <path fill="white"
-              d="M30 57 C-2 0 102 -8 70 57 L27 115
-                 L10 97 L60 35 C72 12 28 12 40 35
-                 L90 97 L70 115 Z"/>
-        </svg>
-        GBV Awareness
-    </div>
+<nav>
 
-    <div class="nav-links">
-        <a href="index.html"><i data-lucide="house"></i>Home</a>
-        <a href="understanding.html"><i data-lucide="book-open"></i>Understanding</a>
-        <a href="recognising.html"><i data-lucide="eye"></i>Recognising</a>
-        <a href="effects.html" class="active"
-           aria-current="page"><i data-lucide="heart-pulse"></i>Effects</a>
-        <a href="help.html" class="help-link"><i data-lucide="info"></i>Get Help</a>
-    </div>
+<a class="logo" href="index.html">
+    <svg viewBox="0 0 100 120" aria-hidden="true">
+        <path fill="white"
+        d="M30 57 C-2 0 102 -8 70 57 L27 115
+        L10 97 L60 35 C72 12 28 12 40 35
+        L90 97 L70 115 Z"/>
+    </svg>
+    GBV Awareness
+</a>
+
+<div class="nav-links">
+
+    <a href="index.html">
+        <i data-lucide="house"></i>Home
+    </a>
+
+    <a href="understanding.html">
+        <i data-lucide="book-open"></i>Understanding
+    </a>
+
+    <a href="recognising.html">
+        <i data-lucide="eye"></i>Recognising
+    </a>
+
+    <a href="effects.html" class="active" aria-current="page">
+        <i data-lucide="heart-pulse"></i>Effects
+    </a>
+
+    <a href="help.html" class="help-link">
+        <i data-lucide="info"></i>Get Help
+    </a>
+
+</div>
 </nav>
 
 <main>
 
 <section class="hero">
-    <div>
-        <p class="eyebrow">BEYOND THE VISIBLE</p>
-        <h1>The effects of GBV.</h1>
-        <p class="subtitle">The impact can extend far beyond the moment.</p>
-        <p>
-            Gender-based violence can affect a person's health,
-            education, relationships, confidence and sense of safety.
-            Some effects are immediately visible, while others
-            may remain hidden for a long time.
-        </p>
-        <a href="#impacts" class="button">Explore the impacts</a>
-    </div>
 
-    <img src="effects.webp"
-         class="hero-image"
-         alt="Friends offering comfort to a distressed teenager">
+<div>
+
+    <p class="label">BEYOND THE VISIBLE</p>
+
+    <h1>The effects of GBV.</h1>
+
+    <h2>The impact can extend far beyond the moment.</h2>
+
+    <p>
+        Gender-based violence can affect a person's health,
+        education, relationships, confidence and sense of safety.
+        Some effects are immediately visible, while others
+        may remain hidden for a long time.
+    </p>
+
+    <a href="#impacts" class="button">
+        Explore the impacts
+    </a>
+
+</div>
+
+<img src="images/effects.webp.png"
+     class="hero-image"
+     alt="Friends offering comfort to a distressed teenager">
+
 </section>
 
 <section class="panel">
-    <p class="eyebrow">UNDERSTANDING THE IMPACT</p>
+
+    <p class="label">UNDERSTANDING THE IMPACT</p>
+
     <h2>Not everyone experiences GBV in the same way.</h2>
+
     <p>
         The effects of GBV depend on many factors, including
         the person's circumstances, the type of abuse,
         its duration and the support available to them.
     </p>
+
     <p>
         Some people may experience immediate distress,
         while others may notice changes over time.
         There is no single correct way to respond to abuse.
     </p>
+
 </section>
 
 <section id="impacts">
-    <h2>How can GBV affect someone's life?</h2>
 
-    <div class="grid">
+<h2>How can GBV affect someone's life?</h2>
 
-        <article class="card">
-            <div class="icon-box">
-                <i data-lucide="heart-pulse"></i>
-            </div>
-            <h3>Physical effects</h3>
-            <p>Violence and prolonged stress can affect physical health.</p>
-            <ul>
-                <li>Physical injuries and pain.</li>
-                <li>Headaches and fatigue.</li>
-                <li>Sleeping difficulties.</li>
-                <li>Sexual and reproductive health problems.</li>
-            </ul>
-        </article>
+<div class="grid">
 
-        <article class="card">
-            <div class="icon-box">
-                <i data-lucide="heart-crack"></i>
-            </div>
-            <h3>Emotional effects</h3>
-            <p>Abuse can change how someone feels about themselves.</p>
-            <ul>
-                <li>Low self-esteem.</li>
-                <li>Feelings of shame or guilt.</li>
-                <li>Fear and sadness.</li>
-                <li>Loss of confidence.</li>
-            </ul>
-        </article>
+<article class="card">
 
-        <article class="card">
-            <div class="icon-box">
-                <i data-lucide="brain"></i>
-            </div>
-            <h3>Psychological effects</h3>
-            <p>Experiences of violence may affect mental wellbeing.</p>
-            <ul>
-                <li>Anxiety and depression.</li>
-                <li>Difficulty trusting others.</li>
-                <li>Trauma-related symptoms.</li>
-                <li>Difficulty concentrating.</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <div class="icon-box">
-                <i data-lucide="graduation-cap"></i>
-            </div>
-            <h3>Educational effects</h3>
-            <p>GBV can interfere with learning and participation.</p>
-            <ul>
-                <li>Missing school.</li>
-                <li>Difficulty completing assignments.</li>
-                <li>Reduced academic performance.</li>
-                <li>Fear of attending certain classes or activities.</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <div class="icon-box">
-                <i data-lucide="users"></i>
-            </div>
-            <h3>Social effects</h3>
-            <p>Abuse can affect friendships and community involvement.</p>
-            <ul>
-                <li>Social isolation.</li>
-                <li>Withdrawal from activities.</li>
-                <li>Difficulty forming relationships.</li>
-                <li>Fear of judgement or rejection.</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <div class="icon-box">
-                <i data-lucide="wallet"></i>
-            </div>
-            <h3>Economic effects</h3>
-            <p>Violence can limit financial independence and opportunities.</p>
-            <ul>
-                <li>Loss of income.</li>
-                <li>Financial dependence.</li>
-                <li>Interrupted education or employment.</li>
-                <li>Healthcare and recovery costs.</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <div class="icon-box">
-                <i data-lucide="smartphone"></i>
-            </div>
-            <h3>Digital effects</h3>
-            <p>Online abuse can affect a person's offline life.</p>
-            <ul>
-                <li>Fear of using social media.</li>
-                <li>Loss of privacy.</li>
-                <li>Damage to reputation.</li>
-                <li>Ongoing stress from harassment.</li>
-            </ul>
-        </article>
-
+    <div class="icon-circle">
+        <i data-lucide="heart-pulse"></i>
     </div>
+
+    <h3>Physical effects</h3>
+
+    <p>Violence and prolonged stress can affect physical health.</p>
+
+    <ul>
+        <li>Physical injuries and pain.</li>
+        <li>Headaches and fatigue.</li>
+        <li>Sleeping difficulties.</li>
+        <li>Sexual and reproductive health problems.</li>
+    </ul>
+
+</article>
+
+<article class="card">
+
+    <div class="icon-circle">
+        <i data-lucide="heart-crack"></i>
+    </div>
+
+    <h3>Emotional effects</h3>
+
+    <p>Abuse can change how someone feels about themselves.</p>
+
+    <ul>
+        <li>Low self-esteem.</li>
+        <li>Feelings of shame or guilt.</li>
+        <li>Fear and sadness.</li>
+        <li>Loss of confidence.</li>
+    </ul>
+
+</article>
+
+<article class="card">
+
+    <div class="icon-circle">
+        <i data-lucide="brain"></i>
+    </div>
+
+    <h3>Psychological effects</h3>
+
+    <p>Experiences of violence may affect mental wellbeing.</p>
+
+    <ul>
+        <li>Anxiety and depression.</li>
+        <li>Difficulty trusting others.</li>
+        <li>Trauma-related symptoms.</li>
+        <li>Difficulty concentrating.</li>
+    </ul>
+
+</article>
+
+<article class="card">
+
+    <div class="icon-circle">
+        <i data-lucide="graduation-cap"></i>
+    </div>
+
+    <h3>Educational effects</h3>
+
+    <p>GBV can interfere with learning and participation.</p>
+
+    <ul>
+        <li>Missing school.</li>
+        <li>Difficulty completing assignments.</li>
+        <li>Reduced academic performance.</li>
+        <li>Fear of attending certain activities.</li>
+    </ul>
+
+</article>
+
+<article class="card">
+
+    <div class="icon-circle">
+        <i data-lucide="users"></i>
+    </div>
+
+    <h3>Social effects</h3>
+
+    <p>Abuse can affect friendships and community involvement.</p>
+
+    <ul>
+        <li>Social isolation.</li>
+        <li>Withdrawal from activities.</li>
+        <li>Difficulty forming relationships.</li>
+        <li>Fear of judgement or rejection.</li>
+    </ul>
+
+</article>
+
+<article class="card">
+
+    <div class="icon-circle">
+        <i data-lucide="wallet"></i>
+    </div>
+
+    <h3>Economic effects</h3>
+
+    <p>Violence can limit financial independence and opportunities.</p>
+
+    <ul>
+        <li>Loss of income.</li>
+        <li>Financial dependence.</li>
+        <li>Interrupted education or employment.</li>
+        <li>Healthcare and recovery costs.</li>
+    </ul>
+
+</article>
+
+<article class="card">
+
+    <div class="icon-circle">
+        <i data-lucide="smartphone"></i>
+    </div>
+
+    <h3>Digital effects</h3>
+
+    <p>Online abuse can affect a person's offline life.</p>
+
+    <ul>
+        <li>Fear of using social media.</li>
+        <li>Loss of privacy.</li>
+        <li>Damage to reputation.</li>
+        <li>Ongoing stress from harassment.</li>
+    </ul>
+
+</article>
+
+</div>
 </section>
 
 <section class="panel">
-    <p class="eyebrow">THE RIPPLE EFFECT</p>
-    <h2>One experience can affect many areas of life.</h2>
+
+<p class="label">THE RIPPLE EFFECT</p>
+
+<h2>One experience can affect many areas of life.</h2>
+
+<p>
+    Consider this fictional example of a teenager
+    experiencing gender-based online harassment.
+</p>
+
+<div class="ripple-grid">
+
+<div class="ripple-card">
+    <span class="number">01</span>
+    <h3>Harassment</h3>
+    <p>The teenager receives repeated harmful messages.</p>
+</div>
+
+<div class="ripple-card">
+    <span class="number">02</span>
+    <h3>Emotional distress</h3>
+    <p>They begin feeling anxious and unsafe.</p>
+</div>
+
+<div class="ripple-card">
+    <span class="number">03</span>
+    <h3>Daily disruption</h3>
+    <p>Stress affects their sleep and concentration.</p>
+</div>
+
+<div class="ripple-card">
+    <span class="number">04</span>
+    <h3>Educational impact</h3>
+    <p>They find it harder to attend school and complete work.</p>
+</div>
+
+</div>
+
+<div class="notice">
+
+    This example shows how digital, emotional,
+    psychological and educational effects can be interconnected.
+    Not everyone will experience the same sequence.
+
+</div>
+
+</section>
+
+<section class="split">
+
+<img src="images/support.webp.png"
+     class="hero-image"
+     alt="Young people receiving support from a trusted professional"
+     loading="lazy">
+
+<div>
+
+    <p class="label">HOPE AND RECOVERY</p>
+
+    <h2>Support can make a difference.</h2>
 
     <p>
-        Consider this fictional example of a teenager
-        experiencing gender-based online harassment.
+        The effects of GBV do not define a person's future.
+        With appropriate support, safety and time,
+        people can work towards recovery.
     </p>
 
-    <div class="impact-chain">
+    <p>
+        Trusted adults, healthcare professionals,
+        counsellors and support organisations can help
+        people access the care and protection they need.
+    </p>
 
-        <article class="chain-step">
-            <div class="step-number">01</div>
-            <h3>Harassment</h3>
-            <p>The teenager receives repeated harmful messages.</p>
-        </article>
+</div>
 
-        <article class="chain-step">
-            <div class="step-number">02</div>
-            <h3>Emotional distress</h3>
-            <p>They begin feeling anxious and unsafe.</p>
-        </article>
-
-        <article class="chain-step">
-            <div class="step-number">03</div>
-            <h3>Daily disruption</h3>
-            <p>Stress affects their sleep and concentration.</p>
-        </article>
-
-        <article class="chain-step">
-            <div class="step-number">04</div>
-            <h3>Educational impact</h3>
-            <p>They find it harder to attend school and complete work.</p>
-        </article>
-
-    </div>
-
-    <div class="notice">
-        This example shows how digital, emotional,
-        physical and educational effects can be interconnected.
-        Not everyone will experience the same sequence.
-    </div>
-</section>
-
-<section class="hero">
-    <img src="support.webp"
-         class="hero-image"
-         alt="Young people receiving support from a trusted professional"
-         loading="lazy">
-
-    <div>
-        <p class="eyebrow">HOPE AND RECOVERY</p>
-        <h2>Support can make a difference.</h2>
-        <p>
-            The effects of GBV do not define a person's future.
-            With appropriate support, safety and time, people
-            can work towards recovery.
-        </p>
-        <p>
-            Trusted adults, healthcare professionals,
-            counsellors and support organisations can help
-            people access the care and protection they need.
-        </p>
-    </div>
 </section>
 
 <section class="panel">
-    <h2>How can we support others?</h2>
 
-    <div class="grid">
-        <article>
-            <h3>Listen</h3>
-            <p>Allow someone to speak without interrupting,
-               judging or demanding details.</p>
-        </article>
+<h2>How can we support others?</h2>
 
-        <article>
-            <h3>Respect</h3>
-            <p>Respect their boundaries and avoid pressuring
-               them into decisions.</p>
-        </article>
+<div class="grid">
 
-        <article>
-            <h3>Encourage support</h3>
-            <p>Help them identify a trusted adult or
-               professional who can provide safe assistance.</p>
-        </article>
-    </div>
+<div>
+    <h3>Listen</h3>
+    <p>
+        Allow someone to speak without interrupting,
+        judging or demanding details.
+    </p>
+</div>
+
+<div>
+    <h3>Respect</h3>
+    <p>
+        Respect their boundaries and avoid
+        pressuring them into decisions.
+    </p>
+</div>
+
+<div>
+    <h3>Encourage support</h3>
+    <p>
+        Help them identify a trusted adult or
+        professional who can provide safe assistance.
+    </p>
+</div>
+
+</div>
+
 </section>
 
 <section class="panel">
+
     <h2>Further reading</h2>
+
     <p>
-        <a href="https://www.who.int/news-room/fact-sheets/detail/violence-against-women"
-           target="_blank" rel="noopener noreferrer">
-            World Health Organization — Health consequences of violence
+        <a href="https://www.who.int/news-room/fact-sheets/detail/violence-against-women">
+            World Health Organization
         </a>
     </p>
+
     <p>
-        <a href="https://www.unwomen.org/en"
-           target="_blank" rel="noopener noreferrer">
-            UN Women — Gender equality and ending violence
+        <a href="https://www.unwomen.org/">
+            UN Women
         </a>
     </p>
+
 </section>
 
 <section class="banner">
+
     <h2>Nobody should have to face violence alone.</h2>
+
     <p>Discover where to find help and how to support others safely.</p>
-    <a href="help.html" class="button">Find support →</a>
+
+    <a href="help.html" class="button">
+        Find support →
+    </a>
+
 </section>
 
 </main>
 
 <footer>
+
     <strong>GBV Awareness</strong>
+
     <p>Recognise it. Challenge it. Change it.</p>
+
     <p>Year 11 Personal Project | 2026</p>
-    <a href="help.html">Support and resources</a>
+
 </footer>
 
 <script>
-if (window.lucide) {
-    lucide.createIcons();
-}
+if(window.lucide) lucide.createIcons();
 </script>
 
 </body>
