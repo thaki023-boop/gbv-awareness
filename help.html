@@ -1,1247 +1,576 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>GBV Awareness | Get Help</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800&display=swap"
-          rel="stylesheet">
-
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <style>
-
-        /* COLOUR PALETTE */
-
-        :root {
-            --purple: #800080;
-            --lavender: #F5EEFA;
-            --soft-purple: #B89BD9;
-            --orange: #F6A65B;
-            --peach: #FCE4CB;
-            --white: #FFFFFF;
-            --text: #333333;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: var(--lavender);
-            color: var(--text);
-            font-family: Inter, Arial, sans-serif;
-            line-height: 1.7;
-        }
-
-        h1, h2, h3 {
-            font-family: Poppins, Arial, sans-serif;
-            color: var(--purple);
-            line-height: 1.3;
-        }
-
-
-        /* NAVIGATION */
-
-        nav {
-            background: var(--purple);
-            padding: 20px 5%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 22px;
-            font-weight: bold;
-            color: white;
-            text-decoration: none;
-        }
-
-        .logo svg {
-            width: 32px;
-            height: 40px;
-        }
-
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        .nav-links svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .nav-links a:hover {
-            color: var(--orange);
-        }
-
-        [aria-current="page"] {
-            text-decoration: underline !important;
-            text-underline-offset: 6px;
-        }
-
-        .nav-links .help-link {
-            background: var(--orange);
-            color: #333;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-weight: bold;
-        }
-
-
-        /* MAIN CONTENT */
-
-        main {
-            max-width: 1250px;
-            margin: auto;
-            padding: 30px;
-        }
-
-
-        /* HERO SECTION */
-
-        .hero {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            align-items: center;
-            gap: 40px;
-            padding: 60px 0;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.3rem, 5vw, 4rem);
-            margin: 15px 0;
-        }
-
-        .hero p {
-            font-size: 18px;
-        }
-
-        .label {
-            color: var(--purple);
-            font-size: 13px !important;
-            letter-spacing: 2px;
-            font-weight: bold;
-        }
-
-        .hero-image {
-            width: 100%;
-            max-width: 550px;
-            height: auto;
-            object-fit: contain;
-            display: block;
-            margin: auto;
-        }
-
-
-        /* EMERGENCY SECTION */
-
-        .emergency-banner {
-            background: var(--purple);
-            color: white;
-            padding: 35px;
-            border-radius: 20px;
-            text-align: center;
-            margin: 30px 0;
-        }
-
-        .emergency-banner h2 {
-            color: white;
-        }
-
-        .emergency-banner > svg {
-            width: 40px;
-            height: 40px;
-            color: var(--orange);
-        }
-
-        .emergency-banner p {
-            max-width: 750px;
-            margin: 15px auto;
-        }
-
-        .emergency-buttons {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 25px;
-        }
-
-        .emergency-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--orange);
-            color: #333;
-            padding: 14px 22px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .emergency-button:hover {
-            background: #FFD0A0;
-        }
-
-        .emergency-button svg {
-            width: 20px;
-            height: 20px;
-        }
-
-
-        /* CONTENT SECTIONS */
-
-        .panel,
-        .split {
-            background: white;
-            border-radius: 20px;
-            padding: 35px;
-            margin: 30px 0;
-        }
-
-        .split {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            align-items: center;
-            gap: 40px;
-        }
-
-        .content-image {
-            width: 100%;
-            max-width: 350px;
-            height: auto;
-            object-fit: contain;
-            display: block;
-            margin: auto;
-        }
-
-        .center {
-            text-align: center;
-            margin: 45px 0 20px;
-        }
-
-        .notice {
-            font-size: 14px;
-            color: #555;
-        }
-
-
-        /* SUPPORT CARDS */
-
-        .grid {
-            display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-            gap: 22px;
-            margin: 25px 0;
-        }
-
-        .card {
-            background: white;
-            border-radius: 16px;
-            padding: 25px;
-            border-top: 4px solid var(--purple);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-            transition: transform 0.3s ease;
-        }
-
-        .card:nth-child(even) {
-            border-color: var(--orange);
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card svg {
-            color: var(--purple);
-            width: 32px;
-            height: 32px;
-        }
-
-        .card h3 {
-            margin: 15px 0;
-        }
-
-        .resource-card {
-            background: var(--lavender);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .resource-card .button {
-            margin-top: auto;
-            text-align: center;
-        }
-
-        .phone-number {
-            font-family: Poppins, sans-serif;
-            color: var(--purple);
-            font-size: 36px;
-            font-weight: 800;
-            margin: 10px 0;
-        }
-
-        .example {
-            background: var(--lavender);
-            border-radius: 10px;
-            padding: 15px;
-            font-size: 15px;
-        }
-
-
-        /* SUPPORTING A FRIEND */
-
-        .support-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .support-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 18px;
-        }
-
-        .support-list svg {
-            width: 22px;
-            height: 22px;
-            color: var(--purple);
-            flex-shrink: 0;
-            margin-top: 3px;
-        }
-
-
-        /* DIGITAL SAFETY */
-
-        .peach {
-            background: var(--peach);
-        }
-
-        .safety-icon {
-            width: 35px;
-            height: 35px;
-            color: var(--purple);
-        }
-
-
-        /* INTERACTIVE FAQ */
-
-        .faq-section {
-            background: white;
-            border-radius: 20px;
-            padding: 35px;
-            margin: 35px 0;
-        }
-
-        details {
-            background: var(--lavender);
-            padding: 18px;
-            border-radius: 10px;
-            margin: 15px 0;
-        }
-
-        summary {
-            cursor: pointer;
-            color: var(--purple);
-            font-weight: 600;
-        }
-
-        details[open] {
-            border-left: 4px solid var(--purple);
-        }
-
-        details p {
-            margin-bottom: 0;
-        }
-
-
-        /* BUTTONS AND BANNER */
-
-        .button {
-            display: inline-block;
-            background: var(--purple);
-            color: white;
-            border-radius: 10px;
-            padding: 12px 20px;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .button:hover {
-            opacity: 0.9;
-        }
-
-        .banner {
-            background: var(--purple);
-            color: white;
-            border-radius: 20px;
-            padding: 35px;
-            text-align: center;
-            margin: 35px 0;
-        }
-
-        .banner h2 {
-            color: white;
-        }
-
-        .banner .button {
-            background: var(--orange);
-            color: #333;
-        }
-
-        a {
-            color: var(--purple);
-        }
-
-
-        /* FOOTER */
-
-        footer {
-            background: var(--purple);
-            color: white;
-            text-align: center;
-            padding: 35px 20px;
-        }
-
-        footer h2 {
-            color: white;
-        }
-
-        footer a {
-            color: #FFD0A0;
-            margin: 8px;
-            display: inline-block;
-        }
-
-
-        /* ACCESSIBILITY */
-
-        a:focus-visible,
-        summary:focus-visible {
-            outline: 3px solid #A05AB0;
-            outline-offset: 4px;
-        }
-
-        nav a:focus-visible,
-        footer a:focus-visible,
-        .emergency-banner a:focus-visible {
-            outline-color: white;
-        }
-
-        .skip {
-            position: absolute;
-            top: -100px;
-            background: white;
-            padding: 10px;
-            z-index: 10;
-        }
-
-        .skip:focus {
-            top: 10px;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .card {
-                transition: none;
-            }
-
-            .card:hover {
-                transform: none;
-            }
-        }
-
-
-        /* RESPONSIVE DESIGN */
-
-        @media (max-width: 800px) {
-
-            .hero,
-            .split {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .hero {
-                text-align: center;
-                padding: 30px 0;
-            }
-
-            .hero-image {
-                max-width: 450px;
-            }
-
-            nav,
-            .nav-links {
-                justify-content: center;
-            }
-
-            .panel,
-            .split,
-            .faq-section {
-                padding: 25px;
-            }
-        }
-
-        @media (max-width: 480px) {
-
-            main {
-                padding: 20px;
-            }
-
-            .nav-links {
-                gap: 12px;
-            }
-
-            .nav-links a {
-                font-size: 12px;
-            }
-
-            .card {
-                padding: 20px;
-            }
-
-            .emergency-buttons {
-                flex-direction: column;
-            }
-
-            .emergency-button {
-                justify-content: center;
-            }
-
-            .emergency-banner {
-                padding: 25px 20px;
-            }
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Help | GBV Awareness</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+    --purple: #800080;
+    --lavender: #F5EEFA;
+    --soft-purple: #B89BD9;
+    --orange: #F6A65B;
+    --peach: #FFF3E7;
+    --white: #FFFFFF;
+    --text: #333333;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    background: var(--lavender);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: Poppins, sans-serif;
+    color: var(--purple);
+    line-height: 1.25;
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+h2 { font-size: 2rem; }
+
+nav {
+    background: var(--purple);
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 23px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-links svg { width: 17px; }
+.nav-links a:hover { color: var(--orange); }
+
+.nav-links .help-link {
+    background: var(--orange);
+    color: #333;
+    padding: 10px 18px;
+    border-radius: 8px;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px;
+}
+
+section { margin: 45px 0; }
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 35px 0;
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.eyebrow {
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--purple);
+}
+
+.emergency {
+    background: var(--peach);
+    border-left: 6px solid var(--orange);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.panel {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+}
+
+.card-icon {
+    color: var(--purple);
+    width: 42px;
+    height: 42px;
+}
+
+.number {
+    font-size: 35px;
+    font-weight: 800;
+    color: var(--purple);
+    font-family: Poppins, sans-serif;
+}
+
+.button {
+    display: inline-block;
+    background: var(--purple);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 5px 0;
+}
+
+.button:hover {
+    background: #650065;
+}
+
+.resource {
+    background: white;
+    border-left: 5px solid var(--soft-purple);
+    padding: 25px;
+    border-radius: 12px;
+    margin: 18px 0;
+}
+
+.resource:nth-of-type(even) {
+    border-left-color: var(--orange);
+}
+
+.resource h3 { margin-top: 0; }
+
+details {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+summary {
+    color: var(--purple);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.notice {
+    background: var(--peach);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid var(--orange);
+}
+
+.banner {
+    background: var(--purple);
+    color: white;
+    text-align: center;
+    padding: 45px 30px;
+    border-radius: 18px;
+}
+
+.banner h2 { color: white; }
+
+.banner .button {
+    background: var(--orange);
+    color: #333;
+}
+
+a { color: var(--purple); }
+
+footer {
+    background: var(--purple);
+    color: white;
+    padding: 35px;
+    text-align: center;
+}
+
+footer a { color: white; }
+
+:focus-visible {
+    outline: 3px solid #D47B25;
+    outline-offset: 4px;
+}
+
+@media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    nav { justify-content: center; }
+    .nav-links { justify-content: center; }
+}
+
+@media (max-width: 500px) {
+    main { padding: 20px; }
+    .grid { grid-template-columns: 1fr; }
+    .panel { padding: 22px; }
+}
+</style>
 </head>
 
 <body>
 
-    <a class="skip" href="#main-content">
-        Skip to main content
+<nav aria-label="Main navigation">
+    <div class="logo">
+        <svg width="28" height="34" viewBox="0 0 100 120"
+             aria-hidden="true">
+            <path fill="white"
+              d="M30 57 C-2 0 102 -8 70 57 L27 115
+                 L10 97 L60 35 C72 12 28 12 40 35
+                 L90 97 L70 115 Z"/>
+        </svg>
+        GBV Awareness
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html"><i data-lucide="house"></i>Home</a>
+        <a href="understanding.html"><i data-lucide="book-open"></i>Understanding</a>
+        <a href="recognising.html"><i data-lucide="eye"></i>Recognising</a>
+        <a href="effects.html"><i data-lucide="heart-pulse"></i>Effects</a>
+        <a href="help.html" class="help-link"
+           aria-current="page"><i data-lucide="info"></i>Get Help</a>
+    </div>
+</nav>
+
+<main>
+
+<section class="hero">
+    <div>
+        <p class="eyebrow">SUPPORT STARTS HERE</p>
+        <h1>You are not alone.</h1>
+        <p class="subtitle">Everyone deserves safety, dignity and respect.</p>
+        <p>
+            Speaking about gender-based violence can be difficult.
+            Whether you are experiencing harmful behaviour or
+            concerned about someone else, support is available.
+        </p>
+        <a href="#resources" class="button">Find support resources</a>
+    </div>
+
+    <img src="support.webp"
+         class="hero-image"
+         alt="Teenagers receiving support from friends and a professional">
+</section>
+
+<section class="emergency">
+    <h2>Are you in immediate danger?</h2>
+    <p>
+        If you are in immediate danger, move to a safer place
+        if possible and contact your local emergency services.
+    </p>
+    <p>
+        In Switzerland and other European countries,
+        you can call <strong>112</strong> for emergency assistance.
+    </p>
+    <a href="tel:112" class="button">Call 112</a>
+    <p>
+        If you are elsewhere, use the emergency number
+        for your country.
+    </p>
+</section>
+
+<section>
+    <p class="eyebrow">TAKING THE FIRST STEP</p>
+    <h2>How to seek support</h2>
+
+    <div class="grid">
+
+        <article class="card">
+            <div class="number">01</div>
+            <h3>Recognise the situation</h3>
+            <p>
+                Take your feelings and concerns seriously.
+                Harmful behaviour does not need to leave
+                physical injuries to deserve attention.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="number">02</div>
+            <h3>Speak to someone you trust</h3>
+            <p>
+                Consider talking to a trusted adult,
+                teacher, counsellor, family member
+                or healthcare professional.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="number">03</div>
+            <h3>Find professional support</h3>
+            <p>
+                Support organisations can help you understand
+                your options and identify appropriate next steps.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Who can you talk to?</h2>
+
+    <div class="grid">
+
+        <article>
+            <i data-lucide="users" class="card-icon"></i>
+            <h3>A trusted adult</h3>
+            <p>
+                Someone who listens to you, takes your concerns
+                seriously and helps you access support safely.
+            </p>
+        </article>
+
+        <article>
+            <i data-lucide="school" class="card-icon"></i>
+            <h3>School support</h3>
+            <p>
+                A teacher, school counsellor, nurse or
+                safeguarding staff member.
+            </p>
+        </article>
+
+        <article>
+            <i data-lucide="stethoscope" class="card-icon"></i>
+            <h3>A healthcare professional</h3>
+            <p>
+                A doctor or other qualified professional
+                who can provide appropriate care and guidance.
+            </p>
+        </article>
+
+    </div>
+
+    <div class="notice">
+        You can ask a professional about confidentiality
+        and when they may need to share information to
+        protect someone's safety.
+    </div>
+</section>
+
+<section class="hero">
+    <img src="solidarity.webp"
+         class="hero-image"
+         alt="A diverse group of young people supporting one another"
+         loading="lazy">
+
+    <div>
+        <p class="eyebrow">BE THERE FOR OTHERS</p>
+        <h2>How to support a friend</h2>
+        <ul>
+            <li>Listen without judgement.</li>
+            <li>Take their concerns seriously.</li>
+            <li>Avoid blaming them for what happened.</li>
+            <li>Do not pressure them to share personal details.</li>
+            <li>Encourage them to seek appropriate support.</li>
+            <li>Involve a trusted adult if someone's safety is at risk.</li>
+        </ul>
+        <p>
+            Avoid confronting the person causing harm if doing
+            so could put you or your friend in danger.
+        </p>
+    </div>
+</section>
+
+<section id="resources">
+    <p class="eyebrow">FIND THE RIGHT SUPPORT</p>
+    <h2>Support organisations</h2>
+
+    <article class="resource">
+        <h3>147 — Pro Juventute</h3>
+        <p><strong>Switzerland | Children and teenagers</strong></p>
+        <p>
+            Counselling and support for young people experiencing
+            difficulties, violence, emotional distress or other concerns.
+        </p>
+        <a href="tel:147" class="button">Call 147</a>
+        <a href="https://www.147.ch/"
+           class="button" target="_blank"
+           rel="noopener noreferrer">Visit website</a>
+    </article>
+
+    <article class="resource">
+        <h3>Victim Support Switzerland</h3>
+        <p><strong>Switzerland | Victim support</strong></p>
+        <p>
+            Information about counselling, assistance and
+            support services for people affected by crime.
+        </p>
+        <a href="https://www.opferhilfe-schweiz.ch/"
+           class="button" target="_blank"
+           rel="noopener noreferrer">Visit website</a>
+    </article>
+
+    <article class="resource">
+        <h3>Childline South Africa</h3>
+        <p><strong>South Africa | Children and young people</strong></p>
+        <p>
+            Support for children and teenagers experiencing
+            abuse, violence or difficult personal circumstances.
+        </p>
+        <a href="https://www.childlinesa.org.za/"
+           class="button" target="_blank"
+           rel="noopener noreferrer">Visit website</a>
+    </article>
+
+    <article class="resource">
+        <h3>Child Helpline International</h3>
+        <p><strong>International | Find local support</strong></p>
+        <p>
+            A directory of child helplines in different
+            countries around the world.
+        </p>
+        <a href="https://childhelplineinternational.org/helplines/"
+           class="button" target="_blank"
+           rel="noopener noreferrer">Find a helpline</a>
+    </article>
+
+    <article class="resource">
+        <h3>UN Women</h3>
+        <p><strong>International | Educational information</strong></p>
+        <p>
+            Information about gender equality, violence
+            prevention and women's rights.
+            This is an educational resource rather than
+            an emergency helpline.
+        </p>
+        <a href="https://www.unwomen.org/en"
+           class="button" target="_blank"
+           rel="noopener noreferrer">Learn more</a>
+    </article>
+
+</section>
+
+<section>
+    <p class="eyebrow">COMMON QUESTIONS</p>
+    <h2>Frequently asked questions</h2>
+
+    <details>
+        <summary>What if I am unsure whether something is abuse?</summary>
+        <p>
+            You do not need to be certain before asking for support.
+            A trusted adult or qualified professional can help
+            you understand your concerns.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can boys and men experience GBV?</summary>
+        <p>
+            Yes. People of any gender can experience GBV.
+            Everyone deserves to be treated with dignity
+            and to have access to appropriate support.
+        </p>
+    </details>
+
+    <details>
+        <summary>What if the abuse happens online?</summary>
+        <p>
+            Online abuse should be taken seriously.
+            Consider speaking to a trusted adult and using
+            platform reporting or blocking features if it is safe.
+            Do not redistribute private or intimate images.
+        </p>
+    </details>
+
+    <details>
+        <summary>What if I am afraid to tell someone?</summary>
+        <p>
+            It can be difficult to speak about harmful experiences.
+            You can begin by choosing someone you trust
+            or contacting a professional support service.
+        </p>
+    </details>
+
+    <details>
+        <summary>What if a friend asks me to keep abuse secret?</summary>
+        <p>
+            Respect their privacy, but do not promise complete
+            secrecy when someone may be in danger.
+            A trusted adult or professional can help you
+            respond safely.
+        </p>
+    </details>
+
+</section>
+
+<section class="banner">
+    <h2>Every voice matters.</h2>
+    <p>
+        Creating a safer world begins with respecting boundaries,
+        challenging harmful attitudes and supporting one another.
+    </p>
+    <a href="recognising.html#wall" class="button">
+        Challenge the Wall of Silence
     </a>
-
-
-    <!-- NAVIGATION -->
-
-    <nav aria-label="Main navigation">
-
-        <a class="logo" href="index.html">
-
-            <svg viewBox="0 0 100 120"
-                 aria-hidden="true">
-
-                <path d="M30 57
-                C-2 0 102 -8 70 57
-                L27 115
-                L10 97
-                L60 35
-                C72 12 28 12 40 35
-                L90 97
-                L70 115 Z"
-                fill="white"/>
-
-            </svg>
-
-            GBV Awareness
-
-        </a>
-
-        <div class="nav-links">
-
-            <a href="index.html">
-                <i data-lucide="house"
-                   aria-hidden="true"></i>
-                Home
-            </a>
-
-            <a href="understanding.html">
-                <i data-lucide="book-open"
-                   aria-hidden="true"></i>
-                Understanding
-            </a>
-
-            <a href="recognising.html">
-                <i data-lucide="eye"
-                   aria-hidden="true"></i>
-                Recognising
-            </a>
-
-            <a href="effects.html">
-                <i data-lucide="heart-pulse"
-                   aria-hidden="true"></i>
-                Effects
-            </a>
-
-            <a href="help.html"
-               class="help-link"
-               aria-current="page">
-
-                <i data-lucide="info"
-                   aria-hidden="true"></i>
-
-                Get Help
-
-            </a>
-
-        </div>
-
-    </nav>
-
-
-    <main id="main-content">
-
-
-        <!-- HERO SECTION -->
-
-        <section class="hero">
-
-            <div>
-
-                <p class="label">
-                    YOU ARE NOT ALONE
-                </p>
-
-                <h1>Support and resources</h1>
-
-                <p>
-                    Everyone deserves to feel safe,
-                    respected and heard.
-                </p>
-
-                <p>
-                    Whether you are concerned about
-                    yourself or someone else,
-                    support is available.
-                </p>
-
-                <p>
-                    You do not need to have all the
-                    answers before asking for help.
-                </p>
-
-                <a href="#resources" class="button">
-                    Explore Support Services →
-                </a>
-
-            </div>
-
-            <img src="images/solidarity.png"
-                 class="hero-image"
-                 alt="Diverse young people standing
-                 together in solidarity"
-                 decoding="async"
-                 fetchpriority="high">
-
-        </section>
-
-
-        <!-- EMERGENCY CONTACTS -->
-
-        <section class="emergency-banner">
-
-            <i data-lucide="shield-alert"
-               aria-hidden="true"></i>
-
-            <h2>In immediate danger?</h2>
-
-            <p>
-                Move to a safer place if possible
-                and contact emergency services.
-            </p>
-
-            <p>
-                The following emergency numbers
-                apply to Switzerland.
-                If you are in another country,
-                contact your local emergency service.
-            </p>
-
-            <div class="emergency-buttons">
-
-                <a href="tel:112"
-                   class="emergency-button">
-
-                    <i data-lucide="phone"
-                       aria-hidden="true"></i>
-
-                    Emergency — 112
-
-                </a>
-
-                <a href="tel:117"
-                   class="emergency-button">
-
-                    <i data-lucide="shield"
-                       aria-hidden="true"></i>
-
-                    Police — 117
-
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- WHERE CAN YOU TURN -->
-
-        <div class="center">
-
-            <p class="label">
-                TAKING THE FIRST STEP
-            </p>
-
-            <h2>Where can you turn?</h2>
-
-            <p>
-                There are different people who
-                may be able to help you.
-            </p>
-
-        </div>
-
-        <div class="grid">
-
-            <article class="card">
-
-                <i data-lucide="users"
-                   aria-hidden="true"></i>
-
-                <h3>A trusted adult</h3>
-
-                <p>
-                    Speak to a safe parent, caregiver,
-                    relative, teacher or another
-                    adult you trust.
-                </p>
-
-                <p class="example">
-
-                    <strong>You could say:</strong>
-
-                    “Something is happening that
-                    makes me feel unsafe.
-                    Can you help me?”
-
-                </p>
-
-            </article>
-
-            <article class="card">
-
-                <i data-lucide="school"
-                   aria-hidden="true"></i>
-
-                <h3>School support</h3>
-
-                <p>
-                    A trusted teacher, school nurse,
-                    counsellor or safeguarding staff
-                    member may help you access support.
-                </p>
-
-                <p>
-                    You can ask what information
-                    they may need to share to
-                    help keep you safe.
-                </p>
-
-            </article>
-
-            <article class="card">
-
-                <i data-lucide="heart-pulse"
-                   aria-hidden="true"></i>
-
-                <h3>Health professionals</h3>
-
-                <p>
-                    A doctor or qualified counsellor
-                    can help with physical or
-                    emotional concerns.
-                </p>
-
-                <p>
-                    They can also explain available
-                    treatment and support options.
-                </p>
-
-            </article>
-
-        </div>
-
-
-        <!-- SUPPORT ORGANISATIONS -->
-
-        <section class="panel" id="resources">
-
-            <p class="label">
-                TRUSTED RESOURCES
-            </p>
-
-            <h2>Support services</h2>
-
-            <p>
-                Explore organisations that provide
-                information, assistance and support.
-            </p>
-
-            <div class="grid">
-
-
-                <!-- PRO JUVENTUTE -->
-
-                <article class="card resource-card">
-
-                    <i data-lucide="phone"
-                       aria-hidden="true"></i>
-
-                    <h3>Pro Juventute</h3>
-
-                    <p class="phone-number">147</p>
-
-                    <p>
-                        Support for children and
-                        young people in Switzerland.
-                    </p>
-
-                    <p>
-                        <a href="tel:147">
-                            Call 147
-                        </a>
-                    </p>
-
-                    <a href="https://www.147.ch/"
-                       class="button"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        Visit 147.ch ↗
-
-                    </a>
-
-                </article>
-
-
-                <!-- VICTIM SUPPORT -->
-
-                <article class="card resource-card">
-
-                    <i data-lucide="hand-heart"
-                       aria-hidden="true"></i>
-
-                    <h3>Victim Support Switzerland</h3>
-
-                    <p>
-                        Information and assistance
-                        for people affected by crime,
-                        including violence.
-                    </p>
-
-                    <p>
-                        Find information about
-                        victim support services
-                        in your canton.
-                    </p>
-
-                    <a href="https://www.opferhilfe-schweiz.ch/"
-                       class="button"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        Find Support ↗
-
-                    </a>
-
-                </article>
-
-
-                <!-- INTERNATIONAL SUPPORT -->
-
-                <article class="card resource-card">
-
-                    <i data-lucide="globe"
-                       aria-hidden="true"></i>
-
-                    <h3>Child Helpline International</h3>
-
-                    <p>
-                        An international network
-                        of child helplines.
-                    </p>
-
-                    <p>
-                        Explore available services
-                        for children and young people
-                        in different countries.
-                    </p>
-
-                    <a href="https://childhelplineinternational.org/"
-                       class="button"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        Explore Helplines ↗
-
-                    </a>
-
-                </article>
-
-            </div>
-
-            <p class="notice">
-                Check each organisation's website
-                for current contact options,
-                languages and availability.
-            </p>
-
-        </section>
-
-
-        <!-- SUPPORTING A FRIEND -->
-
-        <section class="split">
-
-            <div>
-
-                <p class="label">
-                    BE THERE FOR SOMEONE
-                </p>
-
-                <h2>How can you support a friend?</h2>
-
-                <p>
-                    You do not need to be an expert
-                    to provide meaningful support.
-                    Listening and responding with
-                    respect can make a difference.
-                </p>
-
-                <ul class="support-list">
-
-                    <li>
-
-                        <i data-lucide="ear"
-                           aria-hidden="true"></i>
-
-                        <span>
-                            Listen without judgement
-                            and take their concerns seriously.
-                        </span>
-
-                    </li>
-
-                    <li>
-
-                        <i data-lucide="heart"
-                           aria-hidden="true"></i>
-
-                        <span>
-                            Remind them that the person
-                            causing harm is responsible.
-                        </span>
-
-                    </li>
-
-                    <li>
-
-                        <i data-lucide="hand"
-                           aria-hidden="true"></i>
-
-                        <span>
-                            Respect their boundaries
-                            and do not pressure them
-                            to share details.
-                        </span>
-
-                    </li>
-
-                    <li>
-
-                        <i data-lucide="users"
-                           aria-hidden="true"></i>
-
-                        <span>
-                            Encourage them to contact
-                            a trusted adult or professional.
-                        </span>
-
-                    </li>
-
-                    <li>
-
-                        <i data-lucide="shield"
-                           aria-hidden="true"></i>
-
-                        <span>
-                            Avoid confronting the person
-                            causing harm alone.
-                        </span>
-
-                    </li>
-
-                    <li>
-
-                        <i data-lucide="alert-circle"
-                           aria-hidden="true"></i>
-
-                        <span>
-                            If someone is in immediate
-                            danger, seek urgent assistance.
-                        </span>
-
-                    </li>
-
-                </ul>
-
-            </div>
-
-            <img src="images/effects.png"
-                 class="content-image"
-                 alt="Friends supporting a distressed teenager"
-                 loading="lazy"
-                 decoding="async">
-
-        </section>
-
-
-        <!-- DIGITAL SAFETY -->
-
-        <section class="panel peach">
-
-            <i data-lucide="shield-check"
-               class="safety-icon"
-               aria-hidden="true"></i>
-
-            <p class="label">
-                STAYING SAFE ONLINE
-            </p>
-
-            <h2>Digital safety matters</h2>
-
-            <p>
-                If someone monitors your phone,
-                computer or online activity,
-                consider using a safer device
-                to seek support.
-            </p>
-
-            <p>
-                Avoid making changes that could
-                increase your risk. A trusted adult
-                or specialist support service
-                can help you consider safer options.
-            </p>
-
-            <p>
-                Online harassment should be taken
-                seriously, even when it does not
-                involve physical contact.
-            </p>
-
-        </section>
-
-
-        <!-- INTERACTIVE FAQ -->
-
-        <section class="faq-section">
-
-            <p class="label">
-                ANSWERING YOUR QUESTIONS
-            </p>
-
-            <h2>Frequently asked questions</h2>
-
-            <p>
-                Select a question to reveal the answer.
-            </p>
-
-
-            <details>
-
-                <summary>
-                    Do I need proof before asking for help?
-                </summary>
-
-                <p>
-                    No. You can talk about your concerns
-                    even if you are unsure how to
-                    describe what has happened.
-                    A trusted adult or support service
-                    can help you understand your options.
-                </p>
-
-            </details>
-
-
-            <details>
-
-                <summary>
-                    What if I am worried about confidentiality?
-                </summary>
-
-                <p>
-                    You can ask a professional or
-                    trusted adult to explain their
-                    confidentiality rules and when
-                    they may need to share information
-                    to protect someone's safety.
-                </p>
-
-            </details>
-
-
-            <details>
-
-                <summary>
-                    What if the first person does not help?
-                </summary>
-
-                <p>
-                    Consider speaking to another
-                    trusted adult or professional
-                    support service.
-                    Your concerns deserve to be heard
-                    and taken seriously.
-                </p>
-
-            </details>
-
-
-            <details>
-
-                <summary>
-                    Can boys experience gender-based violence?
-                </summary>
-
-                <p>
-                    Yes. People of any gender can
-                    experience GBV, although women
-                    and girls are disproportionately affected.
-                    Everyone deserves appropriate support.
-                </p>
-
-            </details>
-
-
-            <details>
-
-                <summary>
-                    Can I ask for help on behalf of a friend?
-                </summary>
-
-                <p>
-                    Yes. You can seek guidance
-                    from a trusted adult or support
-                    organisation if you are concerned
-                    about someone else's safety.
-                    Avoid sharing unnecessary private
-                    details and seek urgent help
-                    if someone is in immediate danger.
-                </p>
-
-            </details>
-
-        </section>
-
-
-        <!-- FINAL MESSAGE -->
-
-        <section class="banner">
-
-            <h2>Every voice matters.</h2>
-
-            <p>
-                Creating safer communities begins
-                with awareness, equality, respect
-                and supporting one another.
-            </p>
-
-            <p>
-                Everyone deserves dignity and safety.
-            </p>
-
-            <a href="index.html" class="button">
-                Return Home →
-            </a>
-
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <h2>Awareness begins with understanding.</h2>
-
-        <a href="index.html">Home</a>
-
-        <a href="understanding.html">Understanding</a>
-
-        <a href="recognising.html">Recognising</a>
-
-        <a href="effects.html">Effects</a>
-
-        <a href="help.html">Get Help</a>
-
-        <p>
-            GBV Awareness | Year 11 Personal Project 2026
-        </p>
-
-        <p>
-            This website provides educational
-            information and is not an emergency
-            response or professional counselling service.
-        </p>
-
-    </footer>
-
-
-    <!-- ACTIVATE ICONS -->
-
-    <script>
-
-        if (window.lucide) {
-            lucide.createIcons();
-        }
-
-    </script>
+</section>
+
+<section class="notice">
+    <strong>About this website:</strong>
+    This website was created as a Year 11 educational
+    Personal Project for teenagers aged 13–18.
+    It does not provide professional medical, legal
+    or emergency assistance.
+</section>
+
+</main>
+
+<footer>
+    <strong>GBV Awareness</strong>
+    <p>Recognise it. Challenge it. Change it.</p>
+    <p>Year 11 Personal Project | 2026</p>
+    <a href="index.html">Return to homepage</a>
+</footer>
+
+<script>
+if (window.lucide) {
+    lucide.createIcons();
+}
+</script>
 
 </body>
-
 </html>
