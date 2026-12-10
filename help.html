@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,75 +12,74 @@
 :root {
     --purple: #800080;
     --lavender: #F5EEFA;
-    --soft-purple: #B89BD9;
     --orange: #F6A65B;
-    --peach: #FFF3E7;
-    --white: #FFFFFF;
-    --text: #333333;
 }
 
 * { box-sizing: border-box; }
 
 body {
     margin: 0;
-    font-family: Inter, Arial, sans-serif;
     background: var(--lavender);
-    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+    color: #333;
     line-height: 1.7;
 }
 
-h1, h2, h3 {
-    font-family: Poppins, sans-serif;
+h1,h2,h3 {
     color: var(--purple);
-    line-height: 1.25;
+    font-family: Poppins, Arial, sans-serif;
+    line-height: 1.3;
 }
-
-h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
-h2 { font-size: 2rem; }
 
 nav {
     background: var(--purple);
-    padding: 18px 5%;
+    padding: 20px 5%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
     gap: 20px;
 }
 
 .logo {
-    color: white;
-    font-size: 23px;
-    font-weight: 700;
     display: flex;
     align-items: center;
     gap: 12px;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
 }
+
+.logo svg { width: 32px; height: 40px; }
 
 .nav-links {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 22px;
 }
 
 .nav-links a {
     color: white;
     text-decoration: none;
-    font-size: 14px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    font-size: 14px;
 }
 
-.nav-links svg { width: 17px; }
-.nav-links a:hover { color: var(--orange); }
+.nav-links svg {
+    width: 18px;
+    height: 18px;
+}
 
 .nav-links .help-link {
     background: var(--orange);
     color: #333;
     padding: 10px 18px;
     border-radius: 8px;
+    font-weight: bold;
 }
 
 main {
@@ -90,71 +88,71 @@ main {
     padding: 30px;
 }
 
-section { margin: 45px 0; }
-
-.hero {
+.hero,.split {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
+    grid-template-columns: 1.1fr 1fr;
     gap: 40px;
-    padding: 35px 0;
+    align-items: center;
+    padding: 45px 0;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem,5vw,4rem);
+    font-weight: 800;
 }
 
 .hero-image {
     width: 100%;
     height: auto;
+    max-width: 550px;
+    margin: auto;
     object-fit: contain;
 }
 
-.eyebrow {
+.label {
     color: var(--purple);
     font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 3px;
-}
-
-.subtitle {
-    font-size: 21px;
-    font-weight: 600;
-    color: var(--purple);
-}
-
-.emergency {
-    background: var(--peach);
-    border-left: 6px solid var(--orange);
-    padding: 30px;
-    border-radius: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
 
 .panel {
     background: white;
-    padding: 35px;
     border-radius: 18px;
+    padding: 35px;
+    margin: 30px 0;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+    margin: 25px 0;
 }
 
 .card {
     background: white;
-    padding: 28px;
     border-radius: 16px;
+    border-top: 4px solid var(--purple);
+    padding: 25px;
 }
 
-.card-icon {
-    color: var(--purple);
-    width: 42px;
-    height: 42px;
+.card:nth-child(even) {
+    border-color: var(--orange);
 }
 
-.number {
-    font-size: 35px;
-    font-weight: 800;
+.card svg {
     color: var(--purple);
-    font-family: Poppins, sans-serif;
+    width: 35px;
+    height: 35px;
+}
+
+.emergency {
+    background: #FFF3E7;
+    border-left: 5px solid var(--orange);
+    padding: 25px;
+    border-radius: 12px;
+    margin: 30px 0;
 }
 
 .button {
@@ -164,54 +162,45 @@ section { margin: 45px 0; }
     padding: 12px 22px;
     border-radius: 8px;
     text-decoration: none;
-    font-weight: 600;
-    margin: 5px 0;
-}
-
-.button:hover {
-    background: #650065;
+    font-weight: bold;
 }
 
 .resource {
-    background: white;
-    border-left: 5px solid var(--soft-purple);
-    padding: 25px;
+    background: var(--lavender);
     border-radius: 12px;
+    padding: 22px;
     margin: 18px 0;
 }
 
-.resource:nth-of-type(even) {
-    border-left-color: var(--orange);
+.resource a {
+    color: var(--purple);
+    font-weight: bold;
 }
 
-.resource h3 { margin-top: 0; }
+.number {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--purple);
+}
 
 details {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    margin: 15px 0;
+    border-bottom: 1px solid #D9C4EC;
+    padding: 18px 0;
 }
 
 summary {
-    color: var(--purple);
-    font-weight: 600;
     cursor: pointer;
-}
-
-.notice {
-    background: var(--peach);
-    padding: 20px;
-    border-radius: 12px;
-    border-left: 5px solid var(--orange);
+    font-weight: bold;
+    color: var(--purple);
 }
 
 .banner {
     background: var(--purple);
     color: white;
-    text-align: center;
-    padding: 45px 30px;
     border-radius: 18px;
+    text-align: center;
+    padding: 40px;
+    margin: 35px 0;
 }
 
 .banner h2 { color: white; }
@@ -223,30 +212,41 @@ summary {
 
 a { color: var(--purple); }
 
-footer {
-    background: var(--purple);
-    color: white;
-    padding: 35px;
-    text-align: center;
-}
-
-footer a { color: white; }
-
-:focus-visible {
-    outline: 3px solid #D47B25;
+a:focus-visible,summary:focus-visible {
+    outline: 3px solid #A05AB0;
     outline-offset: 4px;
 }
 
-@media (max-width: 800px) {
-    .hero { grid-template-columns: 1fr; }
-    .grid { grid-template-columns: repeat(2, 1fr); }
-    nav { justify-content: center; }
-    .nav-links { justify-content: center; }
+footer {
+    background: var(--purple);
+    color: white;
+    text-align: center;
+    padding: 35px;
 }
 
-@media (max-width: 500px) {
+@media(max-width:800px) {
+
+    .hero,.split {
+        grid-template-columns: 1fr;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    nav,.nav-links {
+        justify-content: center;
+    }
+}
+
+@media(max-width:480px) {
+
     main { padding: 20px; }
-    .grid { grid-template-columns: 1fr; }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
     .panel { padding: 22px; }
 }
 </style>
@@ -254,322 +254,443 @@ footer a { color: white; }
 
 <body>
 
-<nav aria-label="Main navigation">
-    <div class="logo">
-        <svg width="28" height="34" viewBox="0 0 100 120"
-             aria-hidden="true">
-            <path fill="white"
-              d="M30 57 C-2 0 102 -8 70 57 L27 115
-                 L10 97 L60 35 C72 12 28 12 40 35
-                 L90 97 L70 115 Z"/>
-        </svg>
-        GBV Awareness
-    </div>
+<nav>
 
-    <div class="nav-links">
-        <a href="index.html"><i data-lucide="house"></i>Home</a>
-        <a href="understanding.html"><i data-lucide="book-open"></i>Understanding</a>
-        <a href="recognising.html"><i data-lucide="eye"></i>Recognising</a>
-        <a href="effects.html"><i data-lucide="heart-pulse"></i>Effects</a>
-        <a href="help.html" class="help-link"
-           aria-current="page"><i data-lucide="info"></i>Get Help</a>
-    </div>
+<a class="logo" href="index.html">
+    <svg viewBox="0 0 100 120" aria-hidden="true">
+        <path fill="white"
+        d="M30 57 C-2 0 102 -8 70 57 L27 115
+        L10 97 L60 35 C72 12 28 12 40 35
+        L90 97 L70 115 Z"/>
+    </svg>
+    GBV Awareness
+</a>
+
+<div class="nav-links">
+
+    <a href="index.html">
+        <i data-lucide="house"></i>Home
+    </a>
+
+    <a href="understanding.html">
+        <i data-lucide="book-open"></i>Understanding
+    </a>
+
+    <a href="recognising.html">
+        <i data-lucide="eye"></i>Recognising
+    </a>
+
+    <a href="effects.html">
+        <i data-lucide="heart-pulse"></i>Effects
+    </a>
+
+    <a href="help.html" class="help-link" aria-current="page">
+        <i data-lucide="info"></i>Get Help
+    </a>
+
+</div>
 </nav>
 
 <main>
 
 <section class="hero">
-    <div>
-        <p class="eyebrow">SUPPORT STARTS HERE</p>
-        <h1>You are not alone.</h1>
-        <p class="subtitle">Everyone deserves safety, dignity and respect.</p>
-        <p>
-            Speaking about gender-based violence can be difficult.
-            Whether you are experiencing harmful behaviour or
-            concerned about someone else, support is available.
-        </p>
-        <a href="#resources" class="button">Find support resources</a>
-    </div>
 
-    <img src="support.webp"
-         class="hero-image"
-         alt="Teenagers receiving support from friends and a professional">
+<div>
+
+    <p class="label">SUPPORT BEGINS WITH A CONVERSATION</p>
+
+    <h1>You are not alone.</h1>
+
+    <h2>Everyone deserves safety, respect and support.</h2>
+
+    <p>
+        Experiencing or witnessing gender-based violence
+        can be difficult and confusing.
+        Trusted people and professional organisations
+        can provide guidance and support.
+    </p>
+
+    <a href="#resources" class="button">
+        Find support
+    </a>
+
+</div>
+
+<img src="images/support.webp.png"
+     class="hero-image"
+     alt="Teenagers receiving support from a trusted professional">
+
 </section>
 
 <section class="emergency">
+
     <h2>Are you in immediate danger?</h2>
+
     <p>
-        If you are in immediate danger, move to a safer place
-        if possible and contact your local emergency services.
+        If you or someone else is in immediate danger,
+        move to a safer place if possible and contact
+        local emergency services.
     </p>
+
     <p>
-        In Switzerland and other European countries,
-        you can call <strong>112</strong> for emergency assistance.
+        In Switzerland, call
+        <a href="tel:112"><strong>112</strong></a>
+        for emergencies or
+        <a href="tel:117"><strong>117</strong></a>
+        for the police.
     </p>
-    <a href="tel:112" class="button">Call 112</a>
+
     <p>
-        If you are elsewhere, use the emergency number
-        for your country.
+        If you are in another country, use the
+        emergency number for your location.
     </p>
+
 </section>
 
 <section>
-    <p class="eyebrow">TAKING THE FIRST STEP</p>
-    <h2>How to seek support</h2>
 
-    <div class="grid">
+<p class="label">TAKING THE FIRST STEP</p>
 
-        <article class="card">
-            <div class="number">01</div>
-            <h3>Recognise the situation</h3>
-            <p>
-                Take your feelings and concerns seriously.
-                Harmful behaviour does not need to leave
-                physical injuries to deserve attention.
-            </p>
-        </article>
+<h2>Who can you speak to?</h2>
 
-        <article class="card">
-            <div class="number">02</div>
-            <h3>Speak to someone you trust</h3>
-            <p>
-                Consider talking to a trusted adult,
-                teacher, counsellor, family member
-                or healthcare professional.
-            </p>
-        </article>
+<div class="grid">
 
-        <article class="card">
-            <div class="number">03</div>
-            <h3>Find professional support</h3>
-            <p>
-                Support organisations can help you understand
-                your options and identify appropriate next steps.
-            </p>
-        </article>
+<article class="card">
 
-    </div>
+    <i data-lucide="users"></i>
+
+    <h3>A trusted adult</h3>
+
+    <p>
+        A parent, guardian, relative or another adult
+        you trust may help you access appropriate support.
+    </p>
+
+</article>
+
+<article class="card">
+
+    <i data-lucide="school"></i>
+
+    <h3>Someone at school</h3>
+
+    <p>
+        A trusted teacher, counsellor, school nurse
+        or safeguarding staff member may help you
+        understand your options.
+    </p>
+
+</article>
+
+<article class="card">
+
+    <i data-lucide="heart-pulse"></i>
+
+    <h3>A healthcare professional</h3>
+
+    <p>
+        Doctors and other healthcare professionals
+        can provide medical care, guidance and referrals
+        to appropriate services.
+    </p>
+
+</article>
+
+</div>
+
+</section>
+
+<section class="panel" id="resources">
+
+<p class="label">TRUSTED SUPPORT</p>
+
+<h2>Support organisations and resources</h2>
+
+<div class="resource">
+
+    <h3>147 – Pro Juventute, Switzerland</h3>
+
+    <p>
+        Support and advice for children and young people
+        experiencing difficulties or needing someone to talk to.
+    </p>
+
+    <p class="number">
+        <a href="tel:147">147</a>
+    </p>
+
+    <a href="https://www.147.ch/"
+       target="_blank"
+       rel="noopener noreferrer">
+        Visit 147 →
+    </a>
+
+</div>
+
+<div class="resource">
+
+    <h3>Victim Support Switzerland</h3>
+
+    <p>
+        Information about assistance, counselling
+        and support for people affected by crime.
+    </p>
+
+    <a href="https://www.opferhilfe-schweiz.ch/"
+       target="_blank"
+       rel="noopener noreferrer">
+        Visit Victim Support Switzerland →
+    </a>
+
+</div>
+
+<div class="resource">
+
+    <h3>Childline South Africa</h3>
+
+    <p>
+        Support for children and young people
+        experiencing abuse or other difficulties.
+    </p>
+
+    <p class="number">
+        <a href="tel:116">116</a>
+    </p>
+
+    <a href="https://www.childlinesa.org.za/"
+       target="_blank"
+       rel="noopener noreferrer">
+        Visit Childline South Africa →
+    </a>
+
+</div>
+
+<div class="resource">
+
+    <h3>UN Women</h3>
+
+    <p>
+        Educational information about gender equality
+        and preventing violence against women and girls.
+    </p>
+
+    <a href="https://www.unwomen.org/"
+       target="_blank"
+       rel="noopener noreferrer">
+        Visit UN Women →
+    </a>
+
+</div>
+
+<div class="resource">
+
+    <h3>World Health Organization</h3>
+
+    <p>
+        Research and information about violence,
+        health consequences and prevention.
+    </p>
+
+    <a href="https://www.who.int/"
+       target="_blank"
+       rel="noopener noreferrer">
+        Visit WHO →
+    </a>
+
+</div>
+
+</section>
+
+<section class="split">
+
+<img src="images/solidarity.webp.png"
+     class="hero-image"
+     alt="Young people standing together in solidarity"
+     loading="lazy">
+
+<div>
+
+    <p class="label">BE THERE FOR OTHERS</p>
+
+    <h2>How can you support a friend?</h2>
+
+    <p>
+        Supporting someone does not mean you need
+        to solve everything yourself.
+        You can listen, respect their boundaries
+        and help them find appropriate support.
+    </p>
+
+    <p>
+        Avoid confronting someone who is causing harm
+        if doing so could put you or your friend in danger.
+    </p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Helpful ways to respond</h2>
+
+<div class="grid">
+
+<article class="card">
+
+    <i data-lucide="ear"></i>
+
+    <h3>Listen without judgement</h3>
+
+    <p>
+        Give the person time to speak.
+        Avoid blaming them or demanding personal details.
+    </p>
+
+</article>
+
+<article class="card">
+
+    <i data-lucide="heart-handshake"></i>
+
+    <h3>Show understanding</h3>
+
+    <p>
+        Take their concerns seriously and remind them
+        that they deserve safety and respect.
+    </p>
+
+</article>
+
+<article class="card">
+
+    <i data-lucide="shield-check"></i>
+
+    <h3>Encourage safe support</h3>
+
+    <p>
+        Help them find a trusted adult or professional.
+        If someone is in immediate danger, seek urgent help.
+    </p>
+
+</article>
+
+</div>
+
 </section>
 
 <section class="panel">
-    <h2>Who can you talk to?</h2>
 
-    <div class="grid">
+<p class="label">COMMON QUESTIONS</p>
 
-        <article>
-            <i data-lucide="users" class="card-icon"></i>
-            <h3>A trusted adult</h3>
-            <p>
-                Someone who listens to you, takes your concerns
-                seriously and helps you access support safely.
-            </p>
-        </article>
+<h2>Frequently asked questions</h2>
 
-        <article>
-            <i data-lucide="school" class="card-icon"></i>
-            <h3>School support</h3>
-            <p>
-                A teacher, school counsellor, nurse or
-                safeguarding staff member.
-            </p>
-        </article>
+<details>
 
-        <article>
-            <i data-lucide="stethoscope" class="card-icon"></i>
-            <h3>A healthcare professional</h3>
-            <p>
-                A doctor or other qualified professional
-                who can provide appropriate care and guidance.
-            </p>
-        </article>
+    <summary>What if I am unsure whether something is abuse?</summary>
 
-    </div>
+    <p>
+        You do not need to be certain before seeking advice.
+        Speaking to a trusted adult or support organisation
+        can help you understand what is happening.
+    </p>
 
-    <div class="notice">
-        You can ask a professional about confidentiality
-        and when they may need to share information to
-        protect someone's safety.
-    </div>
-</section>
+</details>
 
-<section class="hero">
-    <img src="solidarity.webp"
-         class="hero-image"
-         alt="A diverse group of young people supporting one another"
-         loading="lazy">
+<details>
 
-    <div>
-        <p class="eyebrow">BE THERE FOR OTHERS</p>
-        <h2>How to support a friend</h2>
-        <ul>
-            <li>Listen without judgement.</li>
-            <li>Take their concerns seriously.</li>
-            <li>Avoid blaming them for what happened.</li>
-            <li>Do not pressure them to share personal details.</li>
-            <li>Encourage them to seek appropriate support.</li>
-            <li>Involve a trusted adult if someone's safety is at risk.</li>
-        </ul>
-        <p>
-            Avoid confronting the person causing harm if doing
-            so could put you or your friend in danger.
-        </p>
-    </div>
-</section>
+    <summary>Can boys and men experience GBV?</summary>
 
-<section id="resources">
-    <p class="eyebrow">FIND THE RIGHT SUPPORT</p>
-    <h2>Support organisations</h2>
+    <p>
+        Yes. People of any gender can experience GBV.
+        Everyone deserves appropriate support.
+    </p>
 
-    <article class="resource">
-        <h3>147 — Pro Juventute</h3>
-        <p><strong>Switzerland | Children and teenagers</strong></p>
-        <p>
-            Counselling and support for young people experiencing
-            difficulties, violence, emotional distress or other concerns.
-        </p>
-        <a href="tel:147" class="button">Call 147</a>
-        <a href="https://www.147.ch/"
-           class="button" target="_blank"
-           rel="noopener noreferrer">Visit website</a>
-    </article>
+</details>
 
-    <article class="resource">
-        <h3>Victim Support Switzerland</h3>
-        <p><strong>Switzerland | Victim support</strong></p>
-        <p>
-            Information about counselling, assistance and
-            support services for people affected by crime.
-        </p>
-        <a href="https://www.opferhilfe-schweiz.ch/"
-           class="button" target="_blank"
-           rel="noopener noreferrer">Visit website</a>
-    </article>
+<details>
 
-    <article class="resource">
-        <h3>Childline South Africa</h3>
-        <p><strong>South Africa | Children and young people</strong></p>
-        <p>
-            Support for children and teenagers experiencing
-            abuse, violence or difficult personal circumstances.
-        </p>
-        <a href="https://www.childlinesa.org.za/"
-           class="button" target="_blank"
-           rel="noopener noreferrer">Visit website</a>
-    </article>
+    <summary>What if my friend asks me to keep everything secret?</summary>
 
-    <article class="resource">
-        <h3>Child Helpline International</h3>
-        <p><strong>International | Find local support</strong></p>
-        <p>
-            A directory of child helplines in different
-            countries around the world.
-        </p>
-        <a href="https://childhelplineinternational.org/helplines/"
-           class="button" target="_blank"
-           rel="noopener noreferrer">Find a helpline</a>
-    </article>
+    <p>
+        Respect their privacy where possible.
+        However, if someone is in danger, it is important
+        to involve a trusted adult or appropriate professional.
+        Explain why you are seeking help.
+    </p>
 
-    <article class="resource">
-        <h3>UN Women</h3>
-        <p><strong>International | Educational information</strong></p>
-        <p>
-            Information about gender equality, violence
-            prevention and women's rights.
-            This is an educational resource rather than
-            an emergency helpline.
-        </p>
-        <a href="https://www.unwomen.org/en"
-           class="button" target="_blank"
-           rel="noopener noreferrer">Learn more</a>
-    </article>
+</details>
 
-</section>
+<details>
 
-<section>
-    <p class="eyebrow">COMMON QUESTIONS</p>
-    <h2>Frequently asked questions</h2>
+    <summary>Does abuse have to leave physical injuries?</summary>
 
-    <details>
-        <summary>What if I am unsure whether something is abuse?</summary>
-        <p>
-            You do not need to be certain before asking for support.
-            A trusted adult or qualified professional can help
-            you understand your concerns.
-        </p>
-    </details>
+    <p>
+        No. Emotional, psychological, economic,
+        sexual and digital abuse may occur without
+        visible physical injuries.
+    </p>
 
-    <details>
-        <summary>Can boys and men experience GBV?</summary>
-        <p>
-            Yes. People of any gender can experience GBV.
-            Everyone deserves to be treated with dignity
-            and to have access to appropriate support.
-        </p>
-    </details>
+</details>
 
-    <details>
-        <summary>What if the abuse happens online?</summary>
-        <p>
-            Online abuse should be taken seriously.
-            Consider speaking to a trusted adult and using
-            platform reporting or blocking features if it is safe.
-            Do not redistribute private or intimate images.
-        </p>
-    </details>
+<details>
 
-    <details>
-        <summary>What if I am afraid to tell someone?</summary>
-        <p>
-            It can be difficult to speak about harmful experiences.
-            You can begin by choosing someone you trust
-            or contacting a professional support service.
-        </p>
-    </details>
+    <summary>What if someone monitors my phone?</summary>
 
-    <details>
-        <summary>What if a friend asks me to keep abuse secret?</summary>
-        <p>
-            Respect their privacy, but do not promise complete
-            secrecy when someone may be in danger.
-            A trusted adult or professional can help you
-            respond safely.
-        </p>
-    </details>
+    <p>
+        If possible, use a safer device that the person
+        cannot access, or speak to a trusted person in private.
+        Avoid making changes that could increase your risk.
+    </p>
+
+</details>
+
+<details>
+
+    <summary>Is this website a professional support service?</summary>
+
+    <p>
+        No. This website was created for a Year 11
+        Personal Project and provides educational information.
+        It does not provide counselling, medical advice
+        or emergency assistance.
+    </p>
+
+</details>
 
 </section>
 
 <section class="banner">
-    <h2>Every voice matters.</h2>
-    <p>
-        Creating a safer world begins with respecting boundaries,
-        challenging harmful attitudes and supporting one another.
-    </p>
-    <a href="recognising.html#wall" class="button">
-        Challenge the Wall of Silence
-    </a>
-</section>
 
-<section class="notice">
-    <strong>About this website:</strong>
-    This website was created as a Year 11 educational
-    Personal Project for teenagers aged 13–18.
-    It does not provide professional medical, legal
-    or emergency assistance.
+    <h2>Every voice matters.</h2>
+
+    <p>
+        Together, we can promote equality,
+        safety, respect and understanding.
+    </p>
+
+    <a href="index.html" class="button">
+        Return to homepage →
+    </a>
+
 </section>
 
 </main>
 
 <footer>
+
     <strong>GBV Awareness</strong>
+
     <p>Recognise it. Challenge it. Change it.</p>
+
     <p>Year 11 Personal Project | 2026</p>
-    <a href="index.html">Return to homepage</a>
+
+    <p>Educational information only.</p>
+
 </footer>
 
 <script>
-if (window.lucide) {
-    lucide.createIcons();
-}
+if(window.lucide) lucide.createIcons();
 </script>
 
 </body>
